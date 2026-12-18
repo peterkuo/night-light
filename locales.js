@@ -31,9 +31,14 @@ const messages = {
     "mushroom": "Mushroom",
     "paper": "Paper lantern",
     "linen": "Pleated linen",
-    "candle": "Candle",
+    "candle": "Glass candle",
     "arch": "Arch",
-    "stones": "Pebbles"
+    "stones": "Pebbles",
+    "edison": "Vintage bulb",
+    "crescent": "Crescent moon",
+    "ghost": "Little ghost",
+    "cabin": "Wooden cottage",
+    "crystal": "Crystal ball"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -65,9 +70,14 @@ const messages = {
     "mushroom": "蘑菇燈",
     "paper": "和紙燈",
     "linen": "褶布檯燈",
-    "candle": "燭光燈",
+    "candle": "玻璃燭光燈",
     "arch": "拱門燈",
-    "stones": "疊石燈"
+    "stones": "疊石燈",
+    "edison": "復古鎢絲燈",
+    "crescent": "彎月燈",
+    "ghost": "小幽靈燈",
+    "cabin": "小木屋燈",
+    "crystal": "水晶球燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -99,9 +109,14 @@ const messages = {
     "mushroom": "蘑菇灯",
     "paper": "和纸灯",
     "linen": "褶布台灯",
-    "candle": "烛光灯",
+    "candle": "玻璃烛光灯",
     "arch": "拱门灯",
-    "stones": "叠石灯"
+    "stones": "叠石灯",
+    "edison": "复古钨丝灯",
+    "crescent": "弯月灯",
+    "ghost": "小幽灵灯",
+    "cabin": "小木屋灯",
+    "crystal": "水晶球灯"
   },
   "ja": {
     "name": "日本語",
@@ -133,9 +148,14 @@ const messages = {
     "mushroom": "きのこ",
     "paper": "和紙",
     "linen": "プリーツ",
-    "candle": "キャンドル",
+    "candle": "グラスキャンドル",
     "arch": "アーチ",
-    "stones": "積み石"
+    "stones": "積み石",
+    "edison": "レトロ電球",
+    "crescent": "三日月",
+    "ghost": "おばけ",
+    "cabin": "小さな木の家",
+    "crystal": "水晶玉"
   },
   "ko": {
     "name": "한국어",
@@ -167,9 +187,14 @@ const messages = {
     "mushroom": "버섯",
     "paper": "종이등",
     "linen": "주름 갓",
-    "candle": "촛불",
+    "candle": "유리컵 양초",
     "arch": "아치",
-    "stones": "조약돌"
+    "stones": "조약돌",
+    "edison": "빈티지 전구",
+    "crescent": "초승달",
+    "ghost": "꼬마 유령",
+    "cabin": "통나무집",
+    "crystal": "수정구슬"
   },
   "es": {
     "name": "Español",
@@ -201,9 +226,14 @@ const messages = {
     "mushroom": "Seta",
     "paper": "Farol de papel",
     "linen": "Lino plisado",
-    "candle": "Vela",
+    "candle": "Vela en vaso",
     "arch": "Arco",
-    "stones": "Piedras"
+    "stones": "Piedras",
+    "edison": "Bombilla antigua",
+    "crescent": "Luna creciente",
+    "ghost": "Fantasmita",
+    "cabin": "Cabaña",
+    "crystal": "Bola de cristal"
   },
   "pt": {
     "name": "Português",
@@ -235,9 +265,14 @@ const messages = {
     "mushroom": "Cogumelo",
     "paper": "Lanterna de papel",
     "linen": "Linho plissado",
-    "candle": "Vela",
+    "candle": "Vela no copo",
     "arch": "Arco",
-    "stones": "Seixos"
+    "stones": "Seixos",
+    "edison": "Lâmpada antiga",
+    "crescent": "Lua crescente",
+    "ghost": "Fantasminha",
+    "cabin": "Cabana",
+    "crystal": "Bola de cristal"
   },
   "fr": {
     "name": "Français",
@@ -269,9 +304,14 @@ const messages = {
     "mushroom": "Champignon",
     "paper": "Lanterne en papier",
     "linen": "Lin plissé",
-    "candle": "Bougie",
+    "candle": "Bougie en verre",
     "arch": "Arche",
-    "stones": "Galets"
+    "stones": "Galets",
+    "edison": "Ampoule rétro",
+    "crescent": "Croissant de lune",
+    "ghost": "Petit fantôme",
+    "cabin": "Chalet",
+    "crystal": "Boule de cristal"
   },
   "de": {
     "name": "Deutsch",
@@ -303,9 +343,14 @@ const messages = {
     "mushroom": "Pilz",
     "paper": "Papierlaterne",
     "linen": "Plisseeschirm",
-    "candle": "Kerze",
+    "candle": "Kerze im Glas",
     "arch": "Bogen",
-    "stones": "Kieselsteine"
+    "stones": "Kieselsteine",
+    "edison": "Glühbirne",
+    "crescent": "Mondsichel",
+    "ghost": "Kleiner Geist",
+    "cabin": "Holzhütte",
+    "crystal": "Kristallkugel"
   },
   "it": {
     "name": "Italiano",
@@ -337,9 +382,14 @@ const messages = {
     "mushroom": "Fungo",
     "paper": "Lanterna di carta",
     "linen": "Lino plissettato",
-    "candle": "Candela",
+    "candle": "Candela in vetro",
     "arch": "Arco",
-    "stones": "Ciottoli"
+    "stones": "Ciottoli",
+    "edison": "Lampadina rétro",
+    "crescent": "Luna crescente",
+    "ghost": "Fantasmino",
+    "cabin": "Baita",
+    "crystal": "Sfera di cristallo"
   },
   "ru": {
     "name": "Русский",
@@ -371,9 +421,14 @@ const messages = {
     "mushroom": "Гриб",
     "paper": "Фонарик",
     "linen": "Плиссе",
-    "candle": "Свеча",
+    "candle": "Свеча в стакане",
     "arch": "Арка",
-    "stones": "Галька"
+    "stones": "Галька",
+    "edison": "Ретролампа",
+    "crescent": "Полумесяц",
+    "ghost": "Привидение",
+    "cabin": "Домик",
+    "crystal": "Хрустальный шар"
   },
   "tr": {
     "name": "Türkçe",
@@ -405,9 +460,14 @@ const messages = {
     "mushroom": "Mantar",
     "paper": "Kâğıt fener",
     "linen": "Pileli keten",
-    "candle": "Mum",
+    "candle": "Camda mum",
     "arch": "Kemer",
-    "stones": "Çakıl taşları"
+    "stones": "Çakıl taşları",
+    "edison": "Nostaljik ampul",
+    "crescent": "Hilal",
+    "ghost": "Küçük hayalet",
+    "cabin": "Ahşap kulübe",
+    "crystal": "Kristal küre"
   },
   "ar": {
     "name": "العربية",
@@ -439,9 +499,14 @@ const messages = {
     "mushroom": "فطر",
     "paper": "فانوس ورقي",
     "linen": "كتان مطوي",
-    "candle": "شمعة",
+    "candle": "شمعة في كأس",
     "arch": "قوس",
-    "stones": "حصى"
+    "stones": "حصى",
+    "edison": "مصباح قديم",
+    "crescent": "هلال",
+    "ghost": "شبح صغير",
+    "cabin": "كوخ خشبي",
+    "crystal": "كرة بلورية"
   },
   "hi": {
     "name": "हिन्दी",
@@ -473,9 +538,14 @@ const messages = {
     "mushroom": "मशरूम",
     "paper": "कागज़ की लालटेन",
     "linen": "चुन्नटदार कपड़ा",
-    "candle": "मोमबत्ती",
+    "candle": "काँच में मोमबत्ती",
     "arch": "मेहराब",
-    "stones": "कंकड़"
+    "stones": "कंकड़",
+    "edison": "पुराना बल्ब",
+    "crescent": "चाँद का टुकड़ा",
+    "ghost": "नन्हा भूत",
+    "cabin": "लकड़ी का घर",
+    "crystal": "क्रिस्टल की गेंद"
   },
   "bn": {
     "name": "বাংলা",
@@ -507,9 +577,14 @@ const messages = {
     "mushroom": "মাশরুম",
     "paper": "কাগজের লণ্ঠন",
     "linen": "ভাঁজ করা কাপড়",
-    "candle": "মোমবাতি",
+    "candle": "কাচের পাত্রে মোমবাতি",
     "arch": "খিলান",
-    "stones": "নুড়ি"
+    "stones": "নুড়ি",
+    "edison": "পুরোনো বাল্ব",
+    "crescent": "বাঁকা চাঁদ",
+    "ghost": "ছোট ভূত",
+    "cabin": "কাঠের ঘর",
+    "crystal": "স্ফটিকের গোলক"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -541,9 +616,14 @@ const messages = {
     "mushroom": "Jamur",
     "paper": "Lentera kertas",
     "linen": "Linen berlipit",
-    "candle": "Lilin",
+    "candle": "Lilin dalam gelas",
     "arch": "Lengkung",
-    "stones": "Kerikil"
+    "stones": "Kerikil",
+    "edison": "Bohlam antik",
+    "crescent": "Bulan sabit",
+    "ghost": "Hantu kecil",
+    "cabin": "Pondok kayu",
+    "crystal": "Bola kristal"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -575,9 +655,14 @@ const messages = {
     "mushroom": "Nấm",
     "paper": "Đèn lồng giấy",
     "linen": "Vải xếp ly",
-    "candle": "Nến",
+    "candle": "Nến trong ly",
     "arch": "Vòm",
-    "stones": "Đá cuội"
+    "stones": "Đá cuội",
+    "edison": "Bóng đèn cổ",
+    "crescent": "Trăng khuyết",
+    "ghost": "Ma nhỏ",
+    "cabin": "Nhà gỗ",
+    "crystal": "Cầu pha lê"
   },
   "th": {
     "name": "ไทย",
@@ -609,9 +694,14 @@ const messages = {
     "mushroom": "เห็ด",
     "paper": "โคมกระดาษ",
     "linen": "ผ้าจีบ",
-    "candle": "เทียน",
+    "candle": "เทียนในแก้ว",
     "arch": "ซุ้มโค้ง",
-    "stones": "หินซ้อน"
+    "stones": "หินซ้อน",
+    "edison": "หลอดไส้โบราณ",
+    "crescent": "จันทร์เสี้ยว",
+    "ghost": "ผีน้อย",
+    "cabin": "กระท่อมไม้",
+    "crystal": "ลูกแก้วคริสตัล"
   }
 };
 

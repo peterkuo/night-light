@@ -9,7 +9,11 @@ const finishes = {
 };
 
 // Contact-shadow widths relative to the lamp canvas.
-const bases = {opal:116, moon:94, mushroom:72, paper:83, linen:99, candle:109, arch:145, stones:123};
+const bases = {
+  opal:116, candle:117, edison:119, moon:94, crescent:115,
+  ghost:140, cabin:147, crystal:105, mushroom:72,
+  paper:83, linen:99, arch:145, stones:123
+};
 
 function restore(data, now) {
   const end = Number.isSafeInteger(data?.end) && data.end > 0 ? data.end : 0;

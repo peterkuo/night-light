@@ -11,7 +11,7 @@ const sleep = el('sleep');
 const canvas = el('glass');
 const panel = el('panel');
 const models = el('models');
-canvas.width = Math.min(960, Math.max(660, Math.round(canvas.clientWidth * devicePixelRatio)));
+canvas.width = Math.min(1120, Math.max(840, Math.round(canvas.clientWidth * devicePixelRatio)));
 canvas.height = Math.round(canvas.width * .92);
 drawTable(el('grain'));
 let painted;
@@ -24,6 +24,43 @@ try {
 
 const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
+
+// The glass stays still. Only the part of the canvas near the wick is animated.
+const flame = el('flame');
+const fire = flame.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0, lastPaint = 0;
+
+function renderFire(time) {
+  fire.clearRect(0,0,flame.width,flame.height);
+  fire.save();
+  fire.scale(flame.width/600,flame.height/500);
+  fire.translate(-200,-100);
+  drawFlame(fire,time,state.color);
+  fire.restore();
+}
+
+function animateFire(now) {
+  if (now-lastPaint >= 1000/25) {
+    renderFire(now/1000);
+    lastPaint = now;
+  }
+  frame = requestAnimationFrame(animateFire);
+}
+
+function syncFire() {
+  const active = state.on && state.model === 'candle' && !document.hidden;
+  flame.hidden = !active;
+  if (!active || still.matches) {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (active) renderFire(0);
+  } else if (!frame) {
+    renderFire(performance.now()/1000);
+    frame = requestAnimationFrame(animateFire);
+  }
+}
+still.addEventListener('change',syncFire);
 
 function showNotice() {
   const message = state.on && unavailable ? t.warning : '';
@@ -82,9 +119,9 @@ function paint() {
   const {on, brightness, color, model} = state;
   document.body.classList.toggle('off', !on);
   lamp.setAttribute('aria-pressed', String(on));
-  const key = color + model + (model === 'candle' && !on ? '-out' : '');
+  const key = color + model;
   if (painted !== key) {
-    renderLamp(canvas,model,color,on);
+    renderLamp(canvas,model,color,false);
     painted = key;
     lamp.dataset.model = model;
     lamp.style.setProperty('--base', bases[model] + '%');
@@ -98,6 +135,7 @@ function paint() {
     }
     document.body.style.setProperty('--tint', finishes[color][0].join(' '));
   }
+  syncFire();
   dimmer.value = brightness;
   dimmer.style.setProperty('--position', (brightness - 1) / 99 * 100 + '%');
   document.body.style.setProperty('--level', on ? brightness / 100 : 0);
@@ -225,6 +263,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 function resume() {
   tick();
+  syncFire();
   keepAwake();
 }
 document.addEventListener('visibilitychange', resume);
