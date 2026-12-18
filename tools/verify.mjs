@@ -139,6 +139,22 @@ test('flame tip moves to both sides smoothly within the glass', () => {
   assert.ok(left < -25 && right > 25);
 });
 
+test('round votive sways around two thirds of the full glass height', () => {
+  const {bowl,bowlTip,flamePose,silhouettes}=runInNewContext(
+    read('shades.js') + '\n({bowl,bowlTip,flamePose,silhouettes})'
+  );
+  const [left,top,right,bottom]=silhouettes.votive;
+  const height=(bottom-top)*980/(right-left);
+  assert.ok(Math.abs(bowl.bottom-bowl.top-height)<1);
+  let total=0;
+  for(let i=0;i<1500;i++) {
+    const ratio=(915-bowlTip(flamePose(i/25).height))/height;
+    assert.ok(Math.abs(ratio-2/3)<.017);
+    total+=ratio;
+  }
+  assert.ok(Math.abs(total/1500-2/3)<.001);
+});
+
 test('Help distinguishes manual website updates from fixed offline files', () => {
   const page = read('index.html');
   const file = read('offline.html');

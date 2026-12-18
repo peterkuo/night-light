@@ -1552,26 +1552,51 @@ function flamePose(time) {
   };
 }
 
-// The two walls compress and invert the same flame. The glass is widest
-// near y=515, so the reflected tips sweep inward as they descend.
-function bowlReflections(ctx,light,edge,core,energy,texture,{lean,bend,height}) {
-  const shift=lean*.52+bend*.38;
+// Measure the whole bowl, including its foot. The first few rows of the
+// flame fade to transparent, so place its visible edge at two thirds.
+const bowl = {top:19, bottom:915, wick:691, reflectionWidth:78};
+function bowlTip(height) {
+  return bowl.bottom-(bowl.bottom-bowl.top)*2/3-(height-263);
+}
+
+// Warp a copy of each flame row along the glass before compositing it.
+// Reuse the buffers to avoid hundreds of Canvas draw calls per frame.
+function curvedFlame(side,start,length) {
+  const {width,height,data}=wickField.pixels;
+  const pad=width;
+  const {canvas,ctx,pixels}=wickField.reflection ??= createFlameField(width+2*pad,height);
+  const source=new Uint32Array(data.buffer);
+  const target=new Uint32Array(pixels.data.buffer);
+  target.fill(0);
+  for(let row=0;row<height;row++) {
+    const y=start+length*(1-(row+.5)/height);
+    const arc=side*(y-513)**2/510;
+    const offset=pad+Math.round(arc*width/bowl.reflectionWidth);
+    target.set(source.subarray(row*width,(row+1)*width),row*canvas.width+offset);
+  }
+  ctx.putImageData(pixels,0,0);
+  return canvas;
+}
+
+function bowlReflections(ctx,light,edge,core,energy,{lean,bend},h) {
+  const shift=lean*.32+bend*.27;
   for (const side of [-1,1]) {
-    const power=energy*(.61+side*lean*.003);
-    const length=height*(.59+side*.035)+side*bend;
+    const power=energy*(.79+side*lean*.0027);
+    const length=h*(.56+side*.014)+side*bend*.45;
+    const start=430+side*shift*.48;
+    const x=500+side*396-shift;
+    light(x,start+78,88,180,edge,power*.53);
+    light(x,start+79,43,122,'255,150,38',power*.55);
+    // Flip both axes. The outer interface adds a dimmer, offset glint.
+    const curved=curvedFlame(side,start,length);
+    const width=bowl.reflectionWidth*3;
     ctx.save();
-    ctx.translate(500+side*392-shift*.65,490+side*shift*.53);
-    ctx.rotate(side*.24);
-    light(0,60,93,168,edge,power*.58);
-    light(0,47,32,108,'255,167,53',power*.9);
-    // Compress the live flame along the glass and invert its tip.
-    ctx.save();
-    ctx.transform(-.44,0,side*.13,-1,-side*.13*length,length);
-    ctx.globalAlpha=power*.66;
-    ctx.drawImage(texture,-84,0,168,length);
-    ctx.restore();
-    light(0,44,8,57,core,power*.76);
-    light(23*side+shift*.2,52,6,67,core,power*.98);
+    ctx.translate(x,start+length);
+    ctx.scale(-1,-1);
+    ctx.globalAlpha=power*.76;
+    ctx.drawImage(curved,-width/2,0,width,length);
+    ctx.globalAlpha=power*.28;
+    ctx.drawImage(curved,-width/2-side*21,0,width,length);
     ctx.restore();
     light(500+side*200+shift,86,78,7,core,power*.62);
     light(500+side*244-shift,817,86,21,edge,power*.69);
@@ -1641,21 +1666,26 @@ function drawFlame(ctx,time,color,roundCup=false) {
   };
   ctx.save();
   ctx.globalCompositeOperation='lighter';
+  const wick=roundCup ? bowl.wick : candleGlass.wick;
+  const tip=roundCup ? bowlTip(height) : candleTip(height);
+  // Allow for the faint first 2% of the larger, tapered flame.
+  const h=(23+wick-tip)/(roundCup ? .98 : 1);
+  const center=wick*.6+tip*.4;
   if (roundCup) {
-    light(500+drift,603,388,352,edge,.56*energy);
-    light(500+drift,608,165,211,'255,134,26',.59*energy);
-    light(500+drift,639,85,143,core,.46*energy);
-    bowlReflections(ctx,light,edge,core,energy,texture,pose);
+    light(500+drift,center,402,389,edge,.56*energy);
+    light(500+drift,center,191,308,'255,134,26',.59*energy);
+    light(500+drift,center+28,109,242,core,.46*energy);
+    bowlReflections(ctx,light,edge,core,energy,pose,h);
     light(500+drift*.45,730,168,26,core,.61*energy);
     light(500+drift,812,43,82,edge,.49*energy);
     light(500+drift,881,108,12,core,.56*energy);
     light(500+drift*1.9,964,284,111,edge,.39*energy);
     light(500+drift,952,69,75,core,.26*energy);
     ctx.globalCompositeOperation='source-over';
-    ctx.translate(500,691);
+    ctx.translate(500,wick);
+    ctx.scale(1.58,1);
   } else {
-    const {pool,wick}=candleGlass;
-    const center=wick*.6+candleTip(height)*.4;
+    const {pool}=candleGlass;
     light(500+drift,center,322,352,edge,.46*energy);
     light(500+drift,center,157,259,edge,.69*energy);
     light(500+drift,center+18,95,209,core,.48*energy);
@@ -1687,7 +1717,6 @@ function drawFlame(ctx,time,color,roundCup=false) {
     ctx.translate(501,wick);
     ctx.scale(1.36,1);
   }
-  const h=roundCup ? height*.74 : 23+candleGlass.wick-candleTip(height);
   ctx.drawImage(texture,-84,23-h,168,h);
   light(0,9,16,26,'73,40,41',.72);
   light(0,0,8,7,'255,94,10',.98);
