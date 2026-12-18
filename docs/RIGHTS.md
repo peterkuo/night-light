@@ -1,12 +1,16 @@
 # webNightLight 素材與授權
 
-2026-12-18 本機盤點。TaiOne 僅作個人筆名與著作權署名。公開前依共用庫 legal.md 至智慧局檢索 webNightLight 與 TaiOne 相關商標線索（02553111、02520391）及同名產品，確認使用情境與正式站服務條款。這次尚未進行發布前外部查核。
+2026-12-18 首次發布前盤點。
+
+- [智慧局商標檢索系統](https://cloud.tipo.gov.tw/S282/S282WV1/) 文字近似搜尋 webNightLight 回傳 11 筆，未見完全相同的文字。案號查詢顯示「TaiOne設計字」02553111（第 009、020 類）、02520391（第 042 類）皆為有效註冊案。產品只使用 webNightLight 名稱及燈具圖示。TaiOne 限純文字筆名、作者與著作權署名，避免暗示合作或背書。檢索結果有地域及時間限制，不代表排除所有權利風險。
+- 已核對 [OpenAI 使用條款](https://openai.com/policies/terms-of-use/) 的內容條款。生成圖片可能與他人輸出相似，保留來源和提示，僅就可授權範圍隨本專案散布。自有程式與文件依 [MIT](https://opensource.org/license/mit) 授權。
+- 已核對 [GitHub 服務條款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) 及 [Pages 限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)。原始碼和素材公開，網站為免費靜態工具，沒有交易或登入流程。
 
 | 內容與來源 | 權利人與授權 | 修改與散布條件 | 聲明位置 |
 | --- | --- | --- | --- |
 | webapp-kit 的工具、語言偵測、安裝、離線、共用翻譯與寄語 | TaiOne，MIT | 沿用並修改，可商用及再散布，保留著作權與授權全文 | LICENSE、offline.html |
 | 本專案新增的介面、程式、文件、18 語系燈具文字、手繪 SVG 路徑和程式生成燈具、PNG 圖示 | TaiOne，MIT | 以 lamp.js、shades.js 與 tools/icons.mjs 製作燈具合成、調色、燭火和壁爐動態光影、桌面紋理、備援圖形與主畫面圖示，散布同上 | LICENSE、offline.html |
-| 20 款透明燈具圖片 | 以 OpenAI 內建 imagegen 生成，保留原始提示見下方 | lamps/ 下所有圖片，原尺寸轉 WebP 並內嵌於單檔。公開前另核對適用的生成服務條款與商標風險 | 本文件 |
+| 20 款透明燈具圖片 | 以 OpenAI 內建 imagegen 生成，保留原始提示見下方 | lamps/ 下所有圖片，原尺寸轉 WebP 並內嵌於單檔。授權核對見上方紀錄 | 本文件 |
 
 字型由使用者裝置提供。20 張圖片隨專案打包，不從外站載入。沒有內嵌外部字型、音效、追蹤碼或第三方執行套件。Node.js、Git、Edge 與 Playwright 僅用於開發、測試，未打包。設定與到期時間只存於使用者瀏覽器。
 

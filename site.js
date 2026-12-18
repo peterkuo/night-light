@@ -1,5 +1,18 @@
 'use strict';
 
+// An explicit language URL has its own canonical entry. A saved preference
+// never changes the public address of the automatic language page.
+const canonical = document.createElement('link');
+canonical.rel = 'canonical';
+function setCanonical() {
+  const root = document.querySelector('link[hreflang="x-default"]').href;
+  const locale = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  canonical.href = locale ? root + '?lang=' + locale : root;
+}
+setCanonical();
+document.head.appendChild(canonical);
+document.getElementById('language').addEventListener('change', setCanonical);
+
 // Keep a lit lamp and any running timer uninterrupted. Apply on the next launch.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const button = document.getElementById('update');

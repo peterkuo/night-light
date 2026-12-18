@@ -6,6 +6,8 @@
 - 修改後執行 `node tools/offline.mjs`、`node --test tools/verify.mjs` 及產品測試，確認離線檔與來源同步。用 `node tools/preview.mjs` 預覽。按階段本機存檔。
 - 收到明確「存檔並發布」才依共用流程發布。確認該 App 的 GitHub 目的地、隱私、授權與 Pages 設定，乾淨的 main 使用 `node tools/publish.mjs`，不可跳過版本更新。另行等待 Pages 部署並核對線上版號及離線檔。
 
+- 使用者已確認公開儲存庫 [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight) 與 [正式網站](https://peterkuo.github.io/webNightLight/)，Pages 從 main 根目錄部署。發布後比對提交、版號與單檔，附正式網址及已核對的 QR Code。
+
 ## 本專案特有需求
 
 - 讓手機和平板像一盞安定、極簡的床頭燈。主畫面整個燈景只切換開關。燈具重心偏下，有桌面承托。選項一律收進齒輪設定，保留低調版號。直放、橫放、平放都要容易操作。細節優先看手機直立效果，橫向加大燈具，保留底部桌面。只有玻璃燭杯與壁爐的火焰、火星、飛灰和局部反光輕柔變化，尊重減少動態效果，切到背景或熄燈後停止。避免聲響、整頁閃動、強制導覽或過亮的初始畫面。

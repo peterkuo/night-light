@@ -1,6 +1,6 @@
 # webNightLight 接手紀錄
 
-2026-12-18。本機 main，v001，源自相鄰 webapp-kit 的 tools/new.mjs。使用者要一盞適合手機、平板的實體感小夜燈，重視 KISS、安心與穩定。專案獨立，未改 webTimer 或共用庫。已同步 webapp-kit 的手動更新規則、快取流程、說明與 18 語系。此次僅本機預覽，不產生 QR Code。
+2026-12-18。本機 main，v001，源自相鄰 webapp-kit 的 tools/new.mjs。使用者要一盞適合手機、平板的實體感小夜燈，重視 KISS、安心與穩定。專案獨立，未改 webTimer 或共用庫。已同步 webapp-kit 的手動更新規則、快取流程、說明與 18 語系。首次發布依下方已確認的目的地辦理。
 
 ## 目前設計
 
@@ -21,7 +21,7 @@ node tools/preview.mjs 4890
 ```
 
 - [本機預覽](http://127.0.0.1:4890/)。這版另用 4890，避免前一版 4889 同版號的快取。開發中若同版號有舊快取，換連接埠測試。
-- Node.js 24.20.0，22 項通過。新增減少動態下的壁爐手動播放、重載、各燈獨立、暫停及回前景測試。涵蓋語言、下載、授權、版本、快取清單、設定防呆、逾期、倒數、四款燈色、20 款燈型、移除拱門與森林露營燈後的舊設定相容性及火焰位移範圍。
+- Node.js 24.20.0，23 項通過，包含 19 個語言與自動入口、網站地圖和單檔排除正式站標記。新增減少動態下的壁爐手動播放、重載、各燈獨立、暫停及回前景測試。涵蓋語言、下載、授權、版本、快取清單、設定防呆、逾期、倒數、四款燈色、20 款燈型、移除拱門與森林露營燈後的舊設定相容性及火焰位移範圍。
 - Windows Edge 159.0.4402.55 無頭模式，Playwright 實測整片開關、20 款縮圖切換及保存、點外側收起面板、調光、換色、定時與取消、重載、模擬時鐘跳過截止時間後回前景熄燈。模擬儲存被拒、常亮失敗、系統釋放及前景重取。檢查自動語言、首選不支援、手選保存、網址覆寫、阿拉伯文方向。
 - 桌面模擬 32 組視窗，含 320×568、390×844、768×1024、800×1280 及橫向。18 語系皆測一般尺寸與模擬安全區（直向上下 47/34、橫向左右各 44 底部 21 CSS px），核對控制位置、文字溢出與對話框。以非透明像素邊界驗證 20 款燈未被直橫向安全區裁切。
 - Edge 模擬 Control+S、Meta+S 與按鈕下載，三者皆與 offline.html 位元組一致。把下載檔單獨放入暫存資料夾，以新的離線瀏覽器環境 file:// 開啟，驗證開關、20 款燈的四種光色、語言、重載、MIT 和無網路請求。另驗證一般網頁斷網快取重開與語言網址、延遲載入水晶球後主燈與縮圖更新，以及 320×480 縮圖捲至選取燈型。兩種離線情境都以畫布像素比對確認兩款燭火、左右杯壁、蠟面、壁爐左右與中間火光、桌面反光隨時間變動，模擬減少動態效果時靜止，模擬隱藏、回前景及熄燈時正確停止或恢復。在獨立本機伺服器模擬新版，確認啟動、復線、回前景不查版，無新版有提示，故意讓一張圖失敗後保留原版。定時中更新成功不重載，當頁下載保留原版，重開套用新版並保留定時與燈型。
@@ -36,4 +36,6 @@ node tools/preview.mjs 4890
 
 ## 發布
 
-目前無遠端、未公開。正式 GitHub 擁有者、可見性、Pages 來源及網址尚未確認。未配置 GoatCounter、Search Console、正式網址標記和網站地圖。明確要求發布後先確認目的地、商標與服務條款、英文 About、README 網址及索引設定，依共用流程在乾淨 main 執行 `node tools/publish.mjs`，比對 HEAD、遠端 main、Pages 部署和線上版號。
+- 使用者已確認建立公開的 [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight)，origin 使用 HTTPS，Pages 來源為 main 根目錄。[正式入口](https://peterkuo.github.io/webNightLight/) 和 GitHub 英文 About 已設定。商標及授權查核見 docs/RIGHTS.md。
+- 首次發布 v001。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
+- 已配置自動與 18 語系共 19 個入口、hreflang、依網址語言指定 canonical 及 [sitemap.xml](https://peterkuo.github.io/webNightLight/sitemap.xml)。未配置 GoatCounter、Search Console，未提交網站地圖，未確認收錄。待有此專案的資料再個別設定。

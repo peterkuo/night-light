@@ -1,6 +1,6 @@
 # webNightLight
 
-[Open the local preview](http://127.0.0.1:4890/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
+[Open webNightLight](https://peterkuo.github.io/webNightLight/) · [Standalone HTML](https://peterkuo.github.io/webNightLight/offline.html)
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
@@ -29,7 +29,7 @@ Choose **Settings → ? → Check and update** to check for a new version. The s
 
 ## Language and privacy
 
-Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe in Settings. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, lamp style, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No analytics, accounts or external assets are used.
+Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe in Settings. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, lamp style, animation preferences, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No analytics, accounts or external assets are used.
 
 ## Local development
 
@@ -41,9 +41,11 @@ node --test tools/verify.mjs
 node tools/preview.mjs 4890
 ```
 
+[Open the local preview](http://127.0.0.1:4890/) after starting the server.
+
 The 20 transparent WebP images in `lamps/` are included in the web cache and the standalone copy. If you change a lamp, check the silhouette bounds and flame alignment in `shades.js`. Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.
 
-For an authorized release, confirm the GitHub origin and Pages settings first. Run `node tools/publish.mjs` on a clean main branch. It checks the remote revision, sets the release number, rebuilds the standalone page, runs tests, pushes and verifies the remote commit. Verify Pages and the live version separately.
+GitHub Pages serves the root of `main` in [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight). For an authorized release, confirm the GitHub origin and Pages settings first. Run `node tools/publish.mjs` on a clean main branch. It checks the remote revision, sets the release number, rebuilds the standalone page, runs tests, pushes and verifies the remote commit. Verify Pages and the live version separately.
 
 ## Author and license
 

@@ -21,6 +21,17 @@ test('18 languages, complete labels and primary language fallback', () => {
   assert.equal(detectLanguage([], 'fr-CA'),'fr');
 });
 
+test('Pages language links and sitemap cover every entry and stay out of the download', () => {
+  const root = 'https://peterkuo.github.io/webNightLight/';
+  const expected = [root,...Object.keys(messages).map(code=>root+'?lang='+code)];
+  const links = [...read('index.html').matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
+  assert.deepEqual(links.map(m=>m[2]),expected);
+  assert.deepEqual(links.map(m=>m[1]),['x-default',...Object.keys(messages).map(code=>
+    ({'zh-TW':'zh-Hant','zh-CN':'zh-Hans'})[code] || code)]);
+  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);
+  assert.ok(!read('offline.html').includes(root));
+});
+
 test('one portable file with same version and full license', () => {
   const html = read('offline.html');
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
