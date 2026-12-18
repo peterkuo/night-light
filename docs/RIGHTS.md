@@ -21,7 +21,7 @@ Create a premium photoreal product cutout of ONE glowing snow globe nightlight, 
 
 ### 其餘 19 款
 
-沿用內建 imagegen，每款獨立生成一次，透明背景。以下共同提示的最後一行接上每款的英文描述。
+沿用內建 imagegen，每款先獨立生成，高玻璃燭杯另以原圖修改蠟面，透明背景。以下共同提示的最後一行接上每款的英文描述。
 
 ```text
 Use case: product-mockup
@@ -60,6 +60,13 @@ A real glowing antique tungsten Edison filament lamp on a very short cylindrical
 #### lamps/candle.webp
 
 Single clear cylindrical heavy hand-blown glass tumbler candle, approximately 1.2 times as tall as wide. Plain transparent glass with a slightly rounded thick clear foot, polished thin oval lip, gentle warm highlights on both sides. Bottom HALF filled with smooth warm pale ivory wax, softly glowing from inside like an LED light, with a shallow melt pool. The TOP HALF is entirely empty transparent glass. A single short black cotton wick sticks up 2 cm from the center of the flat wax surface. Essential: wick is unlit. NO flame, NO smoke, NO top lid, no decorations, no base, no printed label. A living flame will be added later by our renderer.
+
+高玻璃燭杯再用內建 imagegen 編輯上一步的透明原圖，保留透明度並以原尺寸轉成 WebP。燭火和反光是在程式中繪製的。
+
+```text
+Use case: precise-object-edit
+Image 1 is the edit target, an unlit glass candle for a bedside app. Change only the fill level and wick height. Reduce the visible wax to just over HALF of its current amount. The wax surface must now lie TWO THIRDS of the way down from the top of the glass, leaving the upper TWO THIRDS pure clear transparent empty glass. Leave a low layer of warmly glowing buttercream ivory wax at the base across the full width of this cylindrical glass, with its smooth elliptical surface and subtle golden highlights. A short fine black cotton wick rises vertically from the center of that lowered wax pool by about 5% of the glass height. Wick UNLIT. No flame, no smoke. Keep this exact same glass, shape and proportions, thick clear base, warm gold glass edge highlights, lighting, center, straight-on camera, realistic luxury product photography. Entire candle visible. True transparent background with alpha also through the clear empty upper part of glass, no external glow, no shadow, no floor, no text, no other objects. Square cutout.
+```
 
 #### lamps/fireplace.webp
 

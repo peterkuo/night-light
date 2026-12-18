@@ -219,7 +219,7 @@ test('light groups stay adjacent and each image has measured bounds', () => {
     'opal', 'paper', 'linen', 'mushroom', 'stones',
     'edison', 'lantern', 'votive', 'candle', 'fireplace',
     'oldhouse', 'cabin', 'crystal', 'moon', 'crescent',
-    'bunny', 'cat', 'ghost', 'toast', 'bear'
+    'bunny', 'cat', 'bear', 'ghost', 'toast'
   ]);
   for (const lang of Object.values(messages)) assert.ok(!Object.hasOwn(lang,'camp'));
   const {restore} = createRequire(import.meta.url)('../lamp.js');

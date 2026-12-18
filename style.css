@@ -224,7 +224,7 @@ pre { white-space: pre-wrap }
 #models canvas { width: 80%; max-width: clamp(40px, (var(--sheet) - 237px) / 4, 54px) }
 #models button[aria-pressed=true] { border-color: #ffcc8c; box-shadow: inset 0 0 0 1px #ffcc8c }
 body:has(#panel[open]) header { display: none }
-#lamp[data-model="linen"], #lamp[data-model="candle"], #lamp[data-model="mushroom"] { --source: .52 }
+#lamp[data-model="linen"], #lamp[data-model="mushroom"] { --source: .52 }
 #lamp[data-model="linen"] .table { filter: brightness(1.32) }
 #lamp[data-model="fireplace"] .light { opacity: min(.58,var(--level) * .76) }
 #lamp[data-model="edison"] { --source: .51 }
@@ -247,6 +247,7 @@ body:has(#panel[open]) header { display: none }
     --size: min(var(--span) * 1.045, var(--room) * .75, 870px);
   }
 }
+#lamp[data-model="candle"] { --source: .42 }
 #lamp[data-model="candle"] .light { opacity: min(.84, var(--level) * 1.25) }
 #lamp[data-model="candle"] .table { filter: brightness(.84) }
 body:has(#panel[open]) #lamp {
