@@ -4,56 +4,294 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="webNightLight — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#191411">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Turn your phone or tablet into a dimmable bedside lamp with four light colors and a sleep timer. Works offline.">
   <title>webNightLight</title>
   <meta name="robots" content="noindex">
   <style>
-:root { font: 100%/1.5 system-ui,sans-serif; background:#f5f3ec; color:#2c382f }
-* { box-sizing:border-box }
-body { margin:0; padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #100e0d;
+  color: #f7e9d7;
+  --tint: 255 170 87;
+  --level: .55;
+  --intensity: .85;
+  --usable-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --diameter: min(76vw, 51dvh, 490px, var(--usable-height) - 20dvh - 150px);
+  --pad: clamp(14px,3vw,40px);
+  --fade: 320ms ease;
+}
+html { overflow: auto }
+body {
+  overflow: clip;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #080808;
+}
+body::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(ellipse at 50% 40%, #3d2b1e, #1d1713 60%, #100f0f);
+  opacity: min(1, var(--level) * 3);
+  transition: opacity var(--fade);
+}
+/* Keep the controls legible when the pool of light fills a tablet screen. */
+body::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(#0b0908aa, transparent 18%, transparent 60%, #0b0908aa 85%);
+  opacity: clamp(0, (var(--level) - .55) * 2.22, 1);
+  transition: opacity var(--fade);
+}
+button, select, input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button { display: grid; place-items: center; min-width: 44px; min-height: 44px; touch-action: manipulation }
+:focus-visible, .globe:focus-within { outline: 2px solid #ffdeae; outline-offset: 3px }
+svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none }
+header {
+  display: flex;
+  align-items: center;
+  margin: clamp(6px,2vh,24px) var(--pad) 0;
+  color: #dcc9b6;
+  z-index: 1;
+}
+.mark { color: #ffcf91; width: 27px; height: 27px }
+h1 { margin: 0 0 0 9px; font-size: clamp(15px,2vw,18px); font-weight: 500; letter-spacing: .015em }
+#version { font: 12px ui-monospace, monospace; color: #bda893; margin: 3px auto 0 9px }
+.globe, #help { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50% }
+#language { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+option { color: #f6eadd; background: #27211d }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; direction: ltr }
+.scene {
+  flex: 1; display: grid; place-items: center;
+  width: 100%; min-height: calc(var(--diameter) * 1.03);
+}
+.stage { position: relative; width: var(--diameter); aspect-ratio: 1 / .92 }
+.light, .pool, .pool::after, .pool::before {
+  position: absolute;
+  pointer-events: none;
+  left: 50%; top: 43%;
+  transform: translate(-50%,-50%);
+  z-index: -1;
+}
+.light {
+  width: 350%; height: 350%;
+  background: radial-gradient(ellipse, rgb(var(--tint) / 1) 11%, rgb(var(--tint) / .51) 21%, rgb(var(--tint) / .14) 38%, transparent 66%);
+  opacity: var(--level);
+  scale: var(--spread, 1);
+  transform-origin: 0 0;
+  transition: opacity var(--fade), scale var(--fade);
+}
+.pool {
+  top: 91%; width: 310%; height: 54%;
+  background: radial-gradient(ellipse, rgb(var(--tint) / .56), rgb(var(--tint) / .19) 31%, transparent 67%);
+  opacity: var(--level);
+  transition: opacity var(--fade);
+}
+.pool::before {
+  content: ""; width: 75%; height: 49%; top: 54%;
+  background: radial-gradient(ellipse, rgb(var(--tint) / .67), transparent 68%);
+}
+.pool::after {
+  content: ""; width: 35%; height: 48%; top: 56%;
+  background: radial-gradient(ellipse, #120905 28%, rgb(29 11 2 / .74) 39%, transparent 70%);
+}
+#lamp { width: 100%; height: 100%; position: absolute; border-radius: 44%; user-select: none; -webkit-user-select: none }
+#glass { width: 100%; height: 100%; opacity: var(--intensity); transition: opacity var(--fade) }
+.switch {
+  position: absolute; left: 50%; top: 88.5%; translate: -50% -50%;
+  display: grid; place-items: center;
+  width: 12.5%; aspect-ratio: 1; border-radius: 50%;
+  color: #fff1bd;
+  background: linear-gradient(150deg,#dea971,#9d642f 55%,#c58b4c);
+  box-shadow: 0 1px 1px 1px #ffdf9a91, 0 -1px 1px 1px #61350f, inset 0 0 0 2px #663d22, inset 0 3px 2px #ffda9e;
+  filter: brightness(calc(.33 + .8 * var(--intensity)));
+  transition: filter var(--fade);
+}
+.switch svg { width: 52%; height: 52%; stroke-width: 2; filter: drop-shadow(0 0 3px #ffbf65) }
+#lamp:active .switch { scale: .94 }
+.controls {
+  width: min(calc(100% - 36px), 408px);
+  position: relative;
+  display: grid;
+  gap: clamp(12px,2.7dvh,30px);
+  margin: clamp(14px,3.8dvh,44px) 0 clamp(56px,10dvh,120px);
+}
+.dimmer, .row, #colors, #timer { display: flex; align-items: center }
+.dimmer, .row { justify-content: space-between; gap: clamp(10px,4vw,22px) }
+.dimmer { padding-inline: 6px; color: #ecd4b5 }
+.dimmer svg { flex: none }
+.dimmer svg:last-child { width: 28px; height: 28px }
+input {
+  appearance: none; flex: 1; min-width: 0; height: 46px;
+  background: linear-gradient(to right, #ffc887 var(--position), #fff0d238 var(--position)) center / 100% 5px no-repeat;
+  touch-action: pan-y;
+}
+main:has(input:active) { --fade: 0s }
+input::-webkit-slider-thumb {
+  appearance: none; border: none; width: 26px; height: 26px; border-radius: 50%;
+  background: #ffebcf; box-shadow: 0 1px 5px #170c05a1, 0 0 14px #ffc37b40;
+}
+input::-moz-range-thumb {
+  border: none; width: 26px; height: 26px; border-radius: 50%;
+  background: #ffebcf; box-shadow: 0 1px 5px #170c05a1, 0 0 14px #ffc37b40;
+}
+#colors { justify-content: space-between; flex: 1; max-width: 230px }
+#colors button { width: 46px; height: 48px; border-radius: 50% }
+#colors button::before {
+  content: ""; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--chip); box-shadow: inset 0 1px 3px #fff5, 0 0 12px color-mix(in srgb,var(--chip) 18%, transparent);
+}
+#colors [aria-pressed=true]::before { outline: 2px solid var(--chip); outline-offset: 4px }
+#amber { --chip: #ff934f }
+#warm { --chip: #ffca88 }
+#cream { --chip: #fff0ce }
+#cool { --chip: #c7e2ff }
+#timer {
+  justify-content: center; gap: 9px; border: 1px solid #ebd3b44a;
+  width: clamp(108px,31vw,132px); height: 46px; border-radius: 28px;
+  background: #fddcaf0b; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+#timer svg { width: 21px; height: 21px }
+#timer.active { color: #ffd29c; border-color: #ffc485aa }
+#notice { position: absolute; top: calc(100% + 8px); width: 100%; color: #ddc4ab; font-size: 13px; text-align: center }
+header, .controls { opacity: min(1, .59 + var(--level) * 1.5); transition: opacity var(--fade) }
+.off header, .off .controls { opacity: .46 }
+.off .switch { filter: brightness(.25) }
+.off .switch svg { color: #fff; filter: none }
+dialog {
+  background: #261f1a; color: #f8e8d5; width: min(92vw,440px); max-height: 86dvh;
+  border: 1px solid #ffdaa535; border-radius: 24px; padding: 0 24px 24px;
+  overscroll-behavior: contain; overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #080604ad }
+form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; padding: 12px 0; background: #261f1a }
+h2 { font-size: 20px; margin: 0 }
+.close { font-size: 28px; margin-inline-end: -10px }
+p { font-size: 15px; margin: 0 0 16px; color: #ddcbbb }
+h3 { font-size: 16px; margin-bottom: 4px }
+footer { padding-top: 16px; border-top: 1px solid #fff2 }
+a, summary { color: #ffd09d; cursor: pointer }
+pre { white-space: pre-wrap }
+#durations { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#durations button, #cancel { background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 15px; min-height: 54px }
+#cancel { width: 100%; margin-top: 12px; color: #ffcf98 }
+#cancel[hidden] { display: none }
+#sleep p { margin: 18px 0 0 }
+@media (hover:hover) {
+  .globe:hover, #help:hover, #timer:hover, dialog button:hover { background-color: #ffffff14 }
+  #colors button:hover::before { scale: 1.07 }
+}
+@media (max-width: 370px) {
+  #timer { font-size: 13px; gap: 4px; width: 94px }
+  #colors button { width: 44px }
+  .row { gap: 7px }
+  #version { margin-left: 5px; font-size: 11px }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  :root { --diameter: min(40vw, 65dvh, var(--usable-height) - 80px); --pad: max(8px,2vw) }
+  header { margin-top: 3px }
+  main { flex-direction: row; padding: 0 3vw 4vh 1vw; gap: 2vw }
+  .scene { width: auto; min-width: 0 }
+  .stage { max-width: 100% }
+  body::after {
+    background: linear-gradient(#0b0908c9, #0b09082e 22%, transparent 36%),
+      radial-gradient(ellipse 35% 95% at 60% 50%, #0b0908a8 18%, transparent 100%);
+  }
+  .controls { width: clamp(275px,51%,408px); margin: 0; gap: 16px }
+  .dimmer, .row { gap: 6px }
+  #colors button { width: 44px }
+  #timer { width: clamp(88px,16vw,120px); font-size: 13px; gap: 4px }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .controls { margin: 8px 0 50px; gap: 6px }
+  :root { --diameter: min(71vw, 50dvh, var(--usable-height) - 225px) }
+}
+@media (prefers-reduced-motion: reduce) { :root { --fade: 0s } }
 </style>
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">webNightLight</strong>
-      <small id="version" dir="ltr"></small>
+  <header dir="ltr">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M13 4a12.5 12.5 0 1 0 15 16A12 12 0 0 1 13 4Z"/>
+      <path fill="currentColor" stroke="none" d="M22 2q.6 5.4 5.8 6-5.2.6-5.8 6-.7-5.4-6-6 5.3-.6 6-6Z"/>
+    </svg>
+    <h1>webNightLight</h1>
+    <small id="version"></small>
+    <div class="globe">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
       <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
-    </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
+    </div>
+    <button id="help" aria-label="Help" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.3.8-1.7 1.3-1.7 2.4M12 17h.01" stroke-width="1.9"/></svg>
+    </button>
+  </header>
+  <main>
+    <div class="scene">
+      <div class="stage">
+        <div class="light" aria-hidden="true"></div>
+        <div class="pool" aria-hidden="true"></div>
+        <button id="lamp" aria-label="Lamp" aria-pressed="true">
+          <canvas id="glass" aria-hidden="true"></canvas>
+          <span class="switch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9m-5.6-6a9 9 0 1 0 11.2 0"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <section class="controls" dir="ltr">
+      <div class="dimmer">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="4"/><path d="M14 4v2m0 16v2M4 14h2m16 0h2M7 7l1.5 1.5m11 11L21 21M7 21l1.5-1.5m11-11L21 7"/></svg>
+        <input id="brightness" type="range" min="1" max="100" value="55" aria-label="Brightness">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6"/><path d="M14 1v3m0 20v3M1 14h3m20 0h3M5 5l2 2m14 14 2 2M5 23l2-2M21 7l2-2"/></svg>
+      </div>
+      <div class="row">
+        <div id="colors" role="group" aria-label="Light color">
+          <button id="amber" aria-label="Amber" aria-pressed="false"></button>
+          <button id="warm" aria-label="Warm" aria-pressed="true"></button>
+          <button id="cream" aria-label="Soft white" aria-pressed="false"></button>
+          <button id="cool" aria-label="Cool white" aria-pressed="false"></button>
+        </div>
+        <button id="timer" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M9 2h6m-3 0v3.8m6.2 2.3 1.9-1.9M12 14V9.5"/></svg>
+          <span dir="auto"></span>
+        </button>
+      </div>
+      <div id="notice" dir="auto" role="status"></div>
     </section>
-    <button id="reset" data-text="clear">Clear</button>
   </main>
-  <dialog aria-labelledby="guide">
+  <dialog id="sleep" aria-labelledby="sleepTitle">
+    <form method="dialog">
+      <h2 id="sleepTitle" data-text="sleep">Sleep timer</h2>
+      <button class="close" aria-label="Close">×</button>
+    </form>
+    <div id="durations" dir="ltr"></div>
+    <button id="cancel" data-text="cancel">Cancel timer</button>
+    <p data-text="limit"></p>
+  </dialog>
+  <dialog id="info" aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <button class="close" aria-label="Close">×</button>
     </form>
+    <p data-text="usage"></p>
+    <p data-text="limit"></p>
     <footer>
       <p data-text="author"></p>
       <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
@@ -96,7 +334,19 @@ const messages = {
     "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
     "download": "Download offline HTML",
     "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
-    "clear": "Clear"
+    "lamp": "Lamp",
+    "brightness": "Brightness",
+    "colors": "Light color",
+    "amber": "Amber",
+    "warm": "Warm",
+    "cream": "Soft white",
+    "cool": "Cool white",
+    "timer": "Timer",
+    "sleep": "Sleep timer",
+    "cancel": "Cancel timer",
+    "usage": "Tap the lamp to switch it on or off. Slide to dim it or choose a color. The timer switches the lamp off silently. Switching off clears the timer.",
+    "limit": "This changes the light on the page. Adjust screen brightness on your device. Keep the page visible. Locking the screen or switching apps may interrupt the light or delay the timer.",
+    "warning": "Your screen may turn off automatically."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -108,7 +358,19 @@ const messages = {
     "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
     "download": "下載離線版 HTML",
     "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
-    "clear": "清除"
+    "lamp": "小夜燈",
+    "brightness": "亮度",
+    "colors": "光色",
+    "amber": "琥珀光",
+    "warm": "暖黃光",
+    "cream": "暖白光",
+    "cool": "冷白光",
+    "timer": "定時",
+    "sleep": "定時關燈",
+    "cancel": "取消定時",
+    "usage": "點一下燈就能開關。滑動調整亮度，點色球換光色。定時到點會安靜熄燈，提前關燈也會取消定時。",
+    "limit": "這裡只調整網頁發出的光，螢幕亮度請在裝置上調整。請保持畫面開啟，鎖屏或切換 App 可能中斷照明或延遲關燈。",
+    "warning": "無法保持常亮，螢幕可能會自動關閉。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -120,7 +382,19 @@ const messages = {
     "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
     "download": "下载离线版 HTML",
     "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
-    "clear": "清除"
+    "lamp": "小夜灯",
+    "brightness": "亮度",
+    "colors": "光色",
+    "amber": "琥珀光",
+    "warm": "暖黄光",
+    "cream": "暖白光",
+    "cool": "冷白光",
+    "timer": "定时",
+    "sleep": "定时关灯",
+    "cancel": "取消定时",
+    "usage": "轻触灯即可开关。滑动调节亮度，点色块换光色。到时会静音关灯，提前关灯会取消定时。",
+    "limit": "这里只调整网页的光亮，屏幕亮度请在设备上调节。请保持页面可见，锁屏或切换应用可能中断照明或延迟关灯。",
+    "warning": "无法保持常亮，屏幕可能会自动关闭。"
   },
   "ja": {
     "name": "日本語",
@@ -132,7 +406,19 @@ const messages = {
     "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
     "download": "オフライン版 HTML を保存",
     "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
-    "clear": "クリア"
+    "lamp": "ナイトライト",
+    "brightness": "明るさ",
+    "colors": "光の色",
+    "amber": "琥珀色",
+    "warm": "電球色",
+    "cream": "温白色",
+    "cool": "昼光色",
+    "timer": "タイマー",
+    "sleep": "消灯タイマー",
+    "cancel": "タイマーを解除",
+    "usage": "ランプをタップして点灯・消灯します。スライダーで明るさを調整し、丸いボタンで色を選べます。タイマーは音を鳴らさずに消灯します。手動で消灯するとタイマーも解除されます。",
+    "limit": "画面自体の明るさは端末で調整してください。ページを表示したままにしてください。画面のロックやアプリの切り替えで、照明が中断したり消灯が遅れたりする場合があります。",
+    "warning": "画面が自動で消えることがあります。"
   },
   "ko": {
     "name": "한국어",
@@ -144,7 +430,19 @@ const messages = {
     "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
     "download": "오프라인 HTML 다운로드",
     "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
-    "clear": "초기화"
+    "lamp": "무드등",
+    "brightness": "밝기",
+    "colors": "조명 색상",
+    "amber": "호박색",
+    "warm": "따뜻한 노란색",
+    "cream": "따뜻한 흰색",
+    "cool": "차가운 흰색",
+    "timer": "타이머",
+    "sleep": "취침 타이머",
+    "cancel": "타이머 취소",
+    "usage": "램프를 탭해서 켜거나 끄세요. 슬라이더로 밝기를 조절하고 동그란 버튼으로 색을 고르세요. 시간이 되면 소리 없이 꺼집니다. 직접 끄면 타이머도 취소됩니다.",
+    "limit": "화면 자체의 밝기는 기기에서 조절하세요. 페이지를 계속 열어 두세요. 화면을 잠그거나 앱을 전환하면 조명이 꺼지거나 타이머가 지연될 수 있습니다.",
+    "warning": "화면이 자동으로 꺼질 수 있습니다."
   },
   "es": {
     "name": "Español",
@@ -156,7 +454,19 @@ const messages = {
     "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
     "download": "Descargar HTML sin conexión",
     "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
-    "clear": "Borrar"
+    "lamp": "Lámpara",
+    "brightness": "Brillo",
+    "colors": "Color de la luz",
+    "amber": "Ámbar",
+    "warm": "Cálido",
+    "cream": "Blanco suave",
+    "cool": "Blanco frío",
+    "timer": "Tiempo",
+    "sleep": "Temporizador de apagado",
+    "cancel": "Cancelar temporizador",
+    "usage": "Toca la lámpara para encenderla o apagarla. Desliza para ajustar el brillo y toca un color para elegirlo. Se apaga sin sonido al terminar el tiempo. Apagarla antes cancela el temporizador.",
+    "limit": "Ajusta el brillo de la pantalla en tu dispositivo. Mantén la página visible. Bloquear la pantalla o cambiar de aplicación puede interrumpir la luz o retrasar el apagado.",
+    "warning": "La pantalla podría apagarse sola."
   },
   "pt": {
     "name": "Português",
@@ -168,7 +478,19 @@ const messages = {
     "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
     "download": "Baixar HTML para uso offline",
     "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
-    "clear": "Limpar"
+    "lamp": "Lâmpada",
+    "brightness": "Brilho",
+    "colors": "Cor da luz",
+    "amber": "Âmbar",
+    "warm": "Quente",
+    "cream": "Branco suave",
+    "cool": "Branco frio",
+    "timer": "Tempo",
+    "sleep": "Temporizador de desligamento",
+    "cancel": "Cancelar temporizador",
+    "usage": "Toque na lâmpada para ligar ou desligar. Deslize para ajustar o brilho ou toque numa cor. A luz apaga-se sem som no fim do tempo. Desligar antes cancela o temporizador.",
+    "limit": "Ajuste o brilho do dispositivo nas definições do sistema. Mantenha a página visível. Bloquear o dispositivo ou mudar de aplicação pode interromper a luz ou atrasar o temporizador.",
+    "warning": "A tela pode apagar automaticamente."
   },
   "fr": {
     "name": "Français",
@@ -180,7 +502,19 @@ const messages = {
     "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
     "download": "Télécharger le fichier HTML hors ligne",
     "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
-    "clear": "Effacer"
+    "lamp": "Lampe",
+    "brightness": "Luminosité",
+    "colors": "Couleur de la lumière",
+    "amber": "Ambre",
+    "warm": "Chaud",
+    "cream": "Blanc doux",
+    "cool": "Blanc froid",
+    "timer": "Minuteur",
+    "sleep": "Minuteur de veille",
+    "cancel": "Annuler le minuteur",
+    "usage": "Touchez la lampe pour l’allumer ou l’éteindre. Faites glisser le curseur pour régler la lumière ou touchez une couleur. La lampe s’éteint en silence à la fin du délai. L’éteindre avant annule le minuteur.",
+    "limit": "Réglez la luminosité de l’écran sur votre appareil. Gardez cette page visible. Verrouiller l’écran ou changer d’application peut interrompre l’éclairage ou retarder l’extinction.",
+    "warning": "L’écran peut s’éteindre tout seul."
   },
   "de": {
     "name": "Deutsch",
@@ -192,7 +526,19 @@ const messages = {
     "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
     "download": "HTML für die Offline-Nutzung laden",
     "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
-    "clear": "Löschen"
+    "lamp": "Nachtlicht",
+    "brightness": "Helligkeit",
+    "colors": "Lichtfarbe",
+    "amber": "Bernstein",
+    "warm": "Warm",
+    "cream": "Warmweiß",
+    "cool": "Kaltweiß",
+    "timer": "Timer",
+    "sleep": "Einschlaftimer",
+    "cancel": "Timer abbrechen",
+    "usage": "Tippe auf die Lampe, um sie ein- oder auszuschalten. Stelle die Helligkeit mit dem Regler ein und wähle eine Farbe. Der Timer schaltet das Licht lautlos aus. Manuelles Ausschalten beendet den Timer.",
+    "limit": "Die Bildschirmhelligkeit stellst du am Gerät ein. Lass die Seite sichtbar. Eine Bildschirmsperre oder ein App-Wechsel kann das Licht unterbrechen oder das Ausschalten verzögern.",
+    "warning": "Das Display kann sich selbst ausschalten."
   },
   "it": {
     "name": "Italiano",
@@ -204,7 +550,19 @@ const messages = {
     "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
     "download": "Scarica HTML per l’uso offline",
     "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
-    "clear": "Azzera"
+    "lamp": "Lampada",
+    "brightness": "Luminosità",
+    "colors": "Colore della luce",
+    "amber": "Ambra",
+    "warm": "Caldo",
+    "cream": "Bianco tenue",
+    "cool": "Bianco freddo",
+    "timer": "Timer",
+    "sleep": "Timer di spegnimento",
+    "cancel": "Annulla timer",
+    "usage": "Tocca la lampada per accenderla o spegnerla. Regola la luminosità con il cursore o tocca un colore. Alla scadenza la luce si spegne in silenzio. Spegnerla prima annulla il timer.",
+    "limit": "Regola la luminosità dello schermo sul dispositivo. Tieni la pagina visibile. Bloccare lo schermo o cambiare app può interrompere la luce o ritardare lo spegnimento.",
+    "warning": "Lo schermo potrebbe spegnersi da solo."
   },
   "ru": {
     "name": "Русский",
@@ -216,7 +574,19 @@ const messages = {
     "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
     "download": "Скачать HTML для работы офлайн",
     "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
-    "clear": "Сброс"
+    "lamp": "Ночник",
+    "brightness": "Яркость",
+    "colors": "Цвет света",
+    "amber": "Янтарный",
+    "warm": "Тёплый",
+    "cream": "Мягкий белый",
+    "cool": "Холодный белый",
+    "timer": "Таймер",
+    "sleep": "Таймер сна",
+    "cancel": "Отменить таймер",
+    "usage": "Коснитесь ночника, чтобы включить или выключить его. Настройте яркость ползунком или выберите цвет. По таймеру свет погаснет без звука. Если выключить свет раньше, таймер отменится.",
+    "limit": "Яркость экрана регулируется на устройстве. Оставьте страницу открытой на экране. Блокировка экрана или смена приложения может прервать освещение или задержать выключение.",
+    "warning": "Экран может погаснуть автоматически."
   },
   "tr": {
     "name": "Türkçe",
@@ -228,7 +598,19 @@ const messages = {
     "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
     "download": "Çevrimdışı HTML dosyasını indir",
     "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
-    "clear": "Sıfırla"
+    "lamp": "Gece lambası",
+    "brightness": "Parlaklık",
+    "colors": "Işık rengi",
+    "amber": "Kehribar",
+    "warm": "Sıcak",
+    "cream": "Yumuşak beyaz",
+    "cool": "Soğuk beyaz",
+    "timer": "Sayaç",
+    "sleep": "Uyku zamanlayıcısı",
+    "cancel": "Zamanlayıcıyı iptal et",
+    "usage": "Açmak veya kapatmak için lambaya dokunun. Parlaklığı kaydırarak ayarlayın veya bir renk seçin. Süre dolunca ışık sessizce söner. Erken kapatırsanız zamanlayıcı iptal edilir.",
+    "limit": "Ekran parlaklığını cihazdan ayarlayın. Sayfayı görünür tutun. Ekranı kilitlemek veya uygulama değiştirmek ışığı kesebilir veya kapanmayı geciktirebilir.",
+    "warning": "Ekran kendiliğinden kapanabilir."
   },
   "ar": {
     "name": "العربية",
@@ -240,7 +622,19 @@ const messages = {
     "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
     "download": "تنزيل ملف HTML للعمل دون اتصال",
     "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
-    "clear": "مسح"
+    "lamp": "مصباح ليلي",
+    "brightness": "السطوع",
+    "colors": "لون الضوء",
+    "amber": "كهرماني",
+    "warm": "دافئ",
+    "cream": "أبيض ناعم",
+    "cool": "أبيض بارد",
+    "timer": "المؤقت",
+    "sleep": "مؤقت النوم",
+    "cancel": "إلغاء المؤقت",
+    "usage": "المس المصباح لتشغيله أو إطفائه. اسحب لضبط السطوع أو اختر لونًا. ينطفئ الضوء بصمت عند انتهاء الوقت. إطفاؤه يدويًا يلغي المؤقت.",
+    "limit": "اضبط سطوع الشاشة من جهازك. أبقِ الصفحة ظاهرة. قد يؤدي قفل الشاشة أو تبديل التطبيقات إلى انقطاع الضوء أو تأخير الإطفاء.",
+    "warning": "قد تنطفئ الشاشة تلقائيًا."
   },
   "hi": {
     "name": "हिन्दी",
@@ -252,7 +646,19 @@ const messages = {
     "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
     "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
     "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
-    "clear": "रीसेट"
+    "lamp": "नाइट लैंप",
+    "brightness": "चमक",
+    "colors": "रोशनी का रंग",
+    "amber": "अंबर",
+    "warm": "गर्म पीला",
+    "cream": "हल्का सफ़ेद",
+    "cool": "ठंडा सफ़ेद",
+    "timer": "टाइमर",
+    "sleep": "स्लीप टाइमर",
+    "cancel": "टाइमर रद्द करें",
+    "usage": "लैंप चालू या बंद करने के लिए उसे छुएँ। चमक बदलने के लिए स्लाइड करें या कोई रंग चुनें। समय पूरा होने पर लैंप बिना आवाज़ के बंद हो जाता है। पहले बंद करने पर टाइमर रद्द हो जाता है।",
+    "limit": "स्क्रीन की चमक डिवाइस पर बदलें। पेज खुला रखें। स्क्रीन लॉक करने या ऐप बदलने पर रोशनी बंद हो सकती है या टाइमर में देरी हो सकती है।",
+    "warning": "स्क्रीन अपने आप बंद हो सकती है।"
   },
   "bn": {
     "name": "বাংলা",
@@ -264,7 +670,19 @@ const messages = {
     "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
     "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
     "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
-    "clear": "মুছুন"
+    "lamp": "রাতের বাতি",
+    "brightness": "উজ্জ্বলতা",
+    "colors": "আলোর রং",
+    "amber": "অ্যাম্বার",
+    "warm": "উষ্ণ হলুদ",
+    "cream": "কোমল সাদা",
+    "cool": "শীতল সাদা",
+    "timer": "টাইমার",
+    "sleep": "ঘুমের টাইমার",
+    "cancel": "টাইমার বাতিল করুন",
+    "usage": "জ্বালাতে বা নেভাতে বাতিতে ট্যাপ করুন। উজ্জ্বলতা বদলাতে স্লাইড করুন বা রং বেছে নিন। সময় শেষ হলে বাতি নিঃশব্দে নিভবে। আগে নিভিয়ে দিলে টাইমার বাতিল হবে।",
+    "limit": "স্ক্রিনের উজ্জ্বলতা ডিভাইসে বদলান। পেজটি দৃশ্যমান রাখুন। স্ক্রিন লক করলে বা অ্যাপ বদলালে আলো নিভে যেতে পারে বা টাইমারে দেরি হতে পারে।",
+    "warning": "স্ক্রিন নিজে থেকে বন্ধ হতে পারে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -276,7 +694,19 @@ const messages = {
     "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
     "download": "Unduh HTML untuk penggunaan offline",
     "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
-    "clear": "Hapus"
+    "lamp": "Lampu malam",
+    "brightness": "Kecerahan",
+    "colors": "Warna cahaya",
+    "amber": "Kuning ambar",
+    "warm": "Hangat",
+    "cream": "Putih lembut",
+    "cool": "Putih dingin",
+    "timer": "Pewaktu",
+    "sleep": "Pewaktu tidur",
+    "cancel": "Batalkan pewaktu",
+    "usage": "Ketuk lampu untuk menyalakan atau mematikannya. Geser untuk mengatur kecerahan atau pilih warna. Lampu mati tanpa suara saat waktu habis. Mematikannya lebih awal membatalkan pewaktu.",
+    "limit": "Atur kecerahan layar di perangkat. Biarkan halaman tetap terlihat. Mengunci layar atau berpindah aplikasi dapat menghentikan cahaya atau menunda pewaktu.",
+    "warning": "Layar dapat mati secara otomatis."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -288,7 +718,19 @@ const messages = {
     "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
     "download": "Tải tệp HTML dùng ngoại tuyến",
     "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
-    "clear": "Xóa"
+    "lamp": "Đèn ngủ",
+    "brightness": "Độ sáng",
+    "colors": "Màu ánh sáng",
+    "amber": "Hổ phách",
+    "warm": "Vàng ấm",
+    "cream": "Trắng dịu",
+    "cool": "Trắng lạnh",
+    "timer": "Hẹn giờ",
+    "sleep": "Hẹn giờ tắt đèn",
+    "cancel": "Hủy hẹn giờ",
+    "usage": "Chạm vào đèn để bật hoặc tắt. Trượt để chỉnh độ sáng hoặc chọn màu. Đèn sẽ tự tắt mà không phát ra âm thanh khi hết giờ. Tắt đèn sớm sẽ hủy hẹn giờ.",
+    "limit": "Chỉnh độ sáng màn hình trên thiết bị. Giữ trang này hiển thị. Khóa màn hình hoặc chuyển ứng dụng có thể làm gián đoạn ánh sáng hoặc khiến đèn tắt muộn.",
+    "warning": "Màn hình có thể tự tắt."
   },
   "th": {
     "name": "ไทย",
@@ -300,7 +742,19 @@ const messages = {
     "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
     "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
     "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
-    "clear": "ล้าง"
+    "lamp": "โคมไฟ",
+    "brightness": "ความสว่าง",
+    "colors": "สีของแสง",
+    "amber": "สีอำพัน",
+    "warm": "สีเหลืองนวล",
+    "cream": "สีขาวนวล",
+    "cool": "สีขาวเย็น",
+    "timer": "ตั้งเวลา",
+    "sleep": "ตั้งเวลาปิดไฟ",
+    "cancel": "ยกเลิกการตั้งเวลา",
+    "usage": "แตะโคมไฟเพื่อเปิดหรือปิด เลื่อนเพื่อปรับความสว่างหรือเลือกสี เมื่อครบเวลาไฟจะดับเองโดยไม่มีเสียง หากปิดไฟก่อนจะยกเลิกการตั้งเวลา",
+    "limit": "ปรับความสว่างหน้าจอที่อุปกรณ์ เปิดหน้านี้ค้างไว้ การล็อกหน้าจอหรือเปลี่ยนแอปอาจทำให้ไฟดับหรือปิดช้ากว่าที่ตั้งไว้",
+    "warning": "หน้าจออาจดับเองโดยอัตโนมัติ"
   }
 };
 
@@ -325,26 +779,243 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
+// RGB values at the rim and in the brightest part of the opal glass.
+const finishes = {
+  amber: [[255,121,45], [255,208,125]],
+  warm:  [[255,170,87], [255,245,208]],
+  cream: [[255,213,151], [255,254,241]],
+  cool:  [[144,183,235], [240,250,255]]
+};
+
+function restore(data, now) {
+  const end = Number.isSafeInteger(data?.end) && data.end > 0 ? data.end : 0;
+  const on = data?.on !== false && (!end || end > now);
+  return {
+    on, end: on ? end : 0,
+    color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
+    brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100
+      ? data.brightness : 55
+  };
+}
+
+function timeLeft(end, now) {
+  const seconds = Math.max(0, Math.ceil((end - now) / 1000));
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+// Render at a fixed resolution only on first paint and when the tint changes.
+// The icon generator uses the same profile, measured in units of lamp width.
+function drawLamp(buffer, width, height, color) {
+  const [edge, center] = finishes[color];
+  const {abs, pow, sqrt, sin, cos, exp, asin, min, max} = Math;
+  const clamp = n => min(1, max(0, n));
+  let seed = 327;
+  const grain = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296 - .5;
+  for (let row = 0; row < height; row++) {
+    const y = (row + .5) / width;
+    const v = (y - .394) / (y < .394 ? .39 : .349);
+    const radius = .496 * pow(max(0, 1 - pow(abs(v), 2.38)), 1 / 2.38);
+    const line = grain();
+    for (let col = 0; col < width; col++) {
+      const x = (col + .5) / width - .5;
+      const i = 4 * (row * width + col);
+      const u = x / .327;
+      const round = sqrt(max(0, 1 - u*u));
+      const bevel = .018 * (1 - sqrt(max(0,1 - pow(abs(u),28))));
+      const top = .668 + .05 * round;
+      const bottom = .867 + .049 * round - bevel;
+      const noise = grain();
+      const base = abs(u) < 1 && y > top && y <= bottom;
+      if (base) {
+        // Turned oak with long fibres bending around the cylinder.
+        const a = asin(u);
+        const t = y - top;
+        const d = bottom - y;
+        const h = y - .048 * round + .003 * sin(a*4 + 18*y) + .002*cos(a*11 - 23*y);
+        const ring = h*262 + 1.4*sin(h*118+2*a) + .25*sin(680*h + 3*a);
+        const wood = 6*sin(ring) - 15*pow(.5 + .5*cos(ring*1.13+a),9)
+          + 4*sin(h*1450 + 2*sin(a*7)) + 4*line + 12*noise + 5*sin(a*9+h*39);
+        const shade = (.63 + .41*round - .09*u + .06*cos(4*a)) *
+          (1 - .39*exp(-t*80) - .36*exp(-d*110) - .25*t);
+        const glint = 32*exp(-abs(t-.012)*210) + 15*exp(-d*45);
+        for (let k=0;k<3;k++) {
+          buffer[i+k] = (([188,126,74][k] + wood) * shade + glint) *
+            (.68 + .32*edge[k]/[255,170,87][k]);
+        }
+      } else if (abs(x) < radius) {
+        // Narrow vertical flutes wrap around the dome and converge at the crown.
+        const z = x / radius;
+        const depth = sqrt(1 - z*z);
+        const theta = asin(z);
+        const phase = theta * 62;
+        const flute = cos(phase);
+        const crease = pow(.5 - .5*flute, 5);
+        const rim = (radius - abs(x)) * min(1, radius*3);
+
+        const bloom = exp(-4.5*x*x - 5*(y-.36)**2);
+        const heat = clamp(.02 + 1.12*bloom + .16*depth - .32*abs(v)**3 - .17*z*z);
+        const reflection = (6*flute - 14*crease - 5*sin(phase)*z) * (1.3-.64*bloom)
+          + 14*exp(-rim*80) + 19*exp(-abs(y-.01)*90) + noise*4;
+        for (let k=0;k<3;k++) {
+          buffer[i+k] = edge[k] + (center[k]-edge[k])*heat + reflection;
+        }
+      } else continue;
+      buffer[i+3] = base
+        ? 255 * clamp(width * min(.327 - abs(x), bottom - y))
+        : 255 * clamp(width * (radius - abs(x)) * min(1, radius * 2.5));
+    }
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { drawLamp, restore, timeLeft, finishes };
+</script>
+<script>
+'use strict';
+
 const el = id => document.getElementById(id);
 const storageKey = 'webNightLight.language';
+const lampKey = 'webNightLight.lamp';
 const language = el('language');
-const dialog = document.querySelector('dialog');
+const dimmer = el('brightness');
+const lamp = el('lamp');
+const timer = el('timer');
+const sleep = el('sleep');
+const canvas = el('glass');
+const context = canvas.getContext('2d');
+canvas.width = Math.min(960, Math.max(600, Math.round(lamp.clientWidth * devicePixelRatio)));
+canvas.height = Math.round(canvas.width * .92);
+const picture = context.createImageData(canvas.width, canvas.height);
+let painted;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
+let saved;
+try {
+  choice ||= matchLanguage(localStorage.getItem(storageKey));
+  saved = JSON.parse(localStorage.getItem(lampKey));
+} catch {}
+
+const state = restore(saved, Date.now());
+let t, interval, sentinel, pending = false, unavailable = false;
+
+function showNotice() {
+  el('notice').textContent = state.on && unavailable ? t.warning : '';
+}
+
+async function keepAwake() {
+  const needed = () => state.on && !document.hidden;
+  if (!needed()) {
+    const old = sentinel;
+    sentinel = null;
+    if (old) await old.release().catch(() => {});
+    return;
+  }
+  if (pending || sentinel) return;
+  pending = true;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (!needed()) {
+      await lock.release();
+      return;
+    }
+    sentinel = lock;
+    unavailable = lock.released;
+    lock.addEventListener('release', () => {
+      if (sentinel !== lock) return;
+      sentinel = null;
+      unavailable = true;
+      showNotice();
+    });
+  } catch {
+    unavailable = true;
+  } finally {
+    pending = false;
+    showNotice();
+  }
+}
+
+function tick() {
+  const now = Date.now();
+  if (state.end && state.end <= now) {
+    setPower(false);
+    return;
+  }
+  const text = state.end ? timeLeft(state.end, now) : t.timer;
+  const label = timer.querySelector('span');
+  if (label.textContent !== text) label.textContent = text;
+  timer.setAttribute('aria-label', state.end ? t.sleep + ' ' + text : t.sleep);
+  el('cancel').hidden = !state.end;
+  timer.classList.toggle('active', !!state.end);
+}
+
+function paint() {
+  const {on, brightness, color} = state;
+  document.body.classList.toggle('off', !on);
+  lamp.setAttribute('aria-pressed', String(on));
+  if (painted !== color) {
+    drawLamp(picture.data, canvas.width, canvas.height, color);
+    context.putImageData(picture, 0, 0);
+    painted = color;
+    for (const button of el('colors').children) {
+      button.setAttribute('aria-pressed', String(button.id === color));
+    }
+    document.body.style.setProperty('--tint', finishes[color][0].join(' '));
+  }
+  dimmer.value = brightness;
+  dimmer.style.setProperty('--position', (brightness - 1) / 99 * 100 + '%');
+  document.body.style.setProperty('--level', on ? brightness / 100 : 0);
+  document.body.style.setProperty('--spread', 1 + Math.max(0, (brightness - 55) / 45) ** 2 * .65);
+  document.body.style.setProperty('--intensity', on ? .14 + .86 * (1 - (1 - brightness / 100) ** 2.8) : .062);
+  showNotice();
+}
+
+function commit() {
+  try { localStorage.setItem(lampKey, JSON.stringify(state)); } catch {}
+  paint();
+  clearInterval(interval);
+  if (state.end) interval = setInterval(tick, 500);
+  tick();
+  keepAwake();
+}
+
+function setPower(on) {
+  state.on = on;
+  if (!on) {
+    state.end = 0;
+    for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  }
+  commit();
+}
+
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
 
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
+  t = messages[code];
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
+  for (const id of ['language','help','lamp','brightness','colors', ...Object.keys(finishes)]) {
+    el(id).setAttribute('aria-label', t[id]);
+  }
+  for (const button of document.querySelectorAll('.close')) button.setAttribute('aria-label', t.close);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  el('durations').replaceChildren();
+  for (const minutes of [15, 30, 60, 120]) {
+    const button = document.createElement('button');
+    button.textContent = new Intl.NumberFormat(code, {style:'unit',unit:'minute'}).format(minutes);
+    button.onclick = () => {
+      state.end = Date.now() + minutes * 60000;
+      sleep.close();
+      setPower(true);
+    };
+    el('durations').append(button);
+  }
+  tick();
+  showNotice();
 }
+
 language.onchange = () => {
   choice = matchLanguage(language.value);
   try {
@@ -358,16 +1029,43 @@ language.onchange = () => {
   }
   translate();
 };
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => el('info').showModal();
+lamp.onclick = () => setPower(!state.on);
+dimmer.oninput = () => {
+  state.brightness = dimmer.valueAsNumber;
+  if (state.on) paint();
+  else setPower(true);
+};
+dimmer.onchange = commit;
+for (const button of el('colors').children) {
+  button.onclick = () => {
+    state.color = button.id;
+    setPower(true);
+  };
+}
+timer.onclick = () => sleep.showModal();
+el('cancel').onclick = () => {
+  sleep.close();
+  state.end = 0;
+  commit();
+};
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  };
+}
+function resume() {
+  tick();
+  keepAwake();
+}
+document.addEventListener('visibilitychange', resume);
+window.addEventListener('pageshow', resume);
 translate();
-
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+commit();
 </script>
 </body>
 </html>

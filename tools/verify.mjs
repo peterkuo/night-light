@@ -55,3 +55,43 @@ test('cache and home screen assets are local', () => {
   assert.equal(manifest.start_url,'./');
   for (const icon of manifest.icons) assert.ok(files.has(icon.src), icon.src);
 });
+
+const { restore, timeLeft, drawLamp, finishes } = createRequire(import.meta.url)('../lamp.js');
+
+test('gentle first light and safe defaults for invalid settings', () => {
+  const defaults = {on:true, color:'warm', brightness:55, end:0};
+  assert.deepEqual(restore(null, 1000), defaults);
+  assert.deepEqual(restore({color:'constructor',brightness:101,end:'bad'}, 1000), defaults);
+  assert.deepEqual(restore({color:['cool'],brightness:0}, 1000), defaults);
+});
+
+test('a deadline survives reload and expires even while the page was asleep', () => {
+  const running = {on:true, color:'amber', brightness:1, end:10000};
+  assert.deepEqual(restore(running, 9999), running);
+  const off = {...running, on:false, end:0};
+  assert.deepEqual(restore(running, 10000), off);
+  assert.deepEqual(restore(running, 30000), off);
+  assert.deepEqual(restore({...running, on:false}, 5000), off);
+  assert.deepEqual(restore(off, 5000), off);
+});
+
+test('remaining minutes and seconds use the deadline and round up', () => {
+  assert.equal(timeLeft(7200000,0),'120:00');
+  assert.equal(timeLeft(60000,1),'1:00');
+  assert.equal(timeLeft(60000,1000),'0:59');
+  assert.equal(timeLeft(60000,59999),'0:01');
+  assert.equal(timeLeft(60000,65000),'0:00');
+});
+
+test('all four lamps have distinct light, a base and transparent corners', () => {
+  const colors = new Set();
+  for (const key of Object.keys(finishes)) {
+    const data = new Uint8ClampedArray(100*92*4);
+    drawLamp(data,100,92,key);
+    assert.equal(data[3],0);
+    assert.equal(data[4*8050+3],255);
+    assert.equal(data[4*4050+3],255);
+    colors.add(data.slice(4*4050,4*4050+3).join(','));
+  }
+  assert.equal(colors.size,4);
+});
