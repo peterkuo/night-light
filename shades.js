@@ -168,6 +168,46 @@ const flames = {
 };
 
 const hearthOpening = 'M189 776V458C303 238 693 238 800 458V776Z';
+const rearLogOutline = 'M185 283H805V682L748 654L743 579Q741 546 708 530L527 596L520 576L303 565Q281 576 284 625L185 668Z';
+
+const ashCount=21;
+
+// Ash cools and tumbles more slowly than sparks. Only the lightest flakes
+// rise past the arch. Fade both ends of each flight before recycling it.
+function ashFlight(i,time,wind) {
+  const {sin,cos,PI}=Math;
+  const phase=i*2.4;
+  const p=(time/(3.2+1.25*sin(phase)) + i*.618)%1;
+  const sway=sin(phase+8*p)+.4*cos(phase*3+15*p);
+  const lift=i%2===0 ? 515+60*cos(phase) : 325+70*cos(phase);
+  return {
+    x:500+187*cos(phase)+p*(93*sin(phase*2)+wind*31)+sway*(11+38*p),
+    y:630-lift*p*(1.34-.34*p)+7*sin(phase+p*14),
+    angle:phase+8*p+1.3*sway,
+    size:5.4+1.9*cos(phase*3),
+    alpha:sin(PI*p)*(.77+.21*cos(phase+19*p)),
+    hot:Math.max(0,1-p*1.8)
+  };
+}
+
+function drawAsh(c,time,wind) {
+  for(let i=0;i<ashCount;i++) {
+    const {x,y,angle,size,alpha,hot}=ashFlight(i,time,wind);
+    c.save();
+    c.translate(x,y);
+    c.rotate(angle);
+    c.scale(size*(.32+.64*Math.abs(Math.cos(angle))),size);
+    c.globalAlpha=alpha;
+    c.fillStyle='rgb('+(229+26*hot)+','+(213-56*hot)+','+(195-138*hot)+')';
+    c.beginPath();
+    c.moveTo(-.6,-.75);
+    c.quadraticCurveTo(.8,-1.2,.83,-.05);
+    c.lineTo(.21,1.23);
+    c.lineTo(-.75,.37);
+    c.fill();
+    c.restore();
+  }
+}
 
 // Airflow bends the tips more than the roots. Each tongue also curls at its
 // own rate, with a slower shared draft that moves the light on the hearth.
@@ -189,52 +229,72 @@ function drawFireplace(c,time,color) {
   }
   c.save();
   c.clip(new Path2D(hearthOpening));
-  spill(500+wind*51,562,377,375,heat*.54);
-  // Let the flames join into a continuous bed behind the front log.
+  spill(500+wind*51,510,377,339,heat*.36);
+  // Follow the upper edges of the two middle logs, leaving the front row
+  // visible. The V in the centre lets light through to the coals below.
   c.save();
-  c.clip(new Path2D('M190 282H802V747L715 743L701 702L510 730L272 711L258 750L194 763Z'));
+  c.clip(new Path2D('M190 280H802V708L770 700L766 646L751 625L534 642L522 692L467 668L400 648L253 615L232 631L215 685L190 706Z'));
   c.globalCompositeOperation='screen';
-  spill(508,655,321,166,.49);
+  const backLogs=new Path2D(rearLogOutline);
+  spill(508,587,315,132,.32);
   for(let i=0;i<9;i++) {
     const x=277+i*56;
     const t=time*(3.3+i*.173)+i*4.3;
-    const h=[164,246,321,193,357,268,178,281,159][i]*(1+.14*sin(t)+.07*sin(t*2.36));
+    const h=[151,199,222,186,279,235,169,177,142][i]*(1+.14*sin(t)+.07*sin(t*2.36));
     const tip=wind*37+sin(t*.85)*32+12*sin(2.07*t)+(500-x)*.12;
     const curl=39*cos(t*.94)+19*sin(t*1.56);
     c.save();
-    c.translate(x,734-15*sin(i*2.4));
+    // Split the fire between two depths to keep the upper logs legible.
+    const behind=i%2===0;
+    if (behind) c.clip(backLogs);
+    c.translate(x,behind ? 613-12*cos(i*.79) : 653-17*cos(i*.79));
     spill(0,-h*.33,122,h*.8,.12);
     for (const inner of [false,true]) {
-      const w=(inner?33:64)*(1+.16*sin(t+.82));
+      const width=(inner?34:58)*(1+.20*sin(t+.82));
       const rise=h*(inner ? .5+.13*sin(1.37*t) : 1);
       const g=c.createLinearGradient(0,25,0,-rise);
       g.addColorStop(0,'#f93c0300');
-      g.addColorStop(.32,inner?'#fffcc9dc':'rgba('+edge+',.72)');
-      g.addColorStop(.66,inner?'rgba('+core+',.49)':'#ff9322ad');
+      g.addColorStop(.18,inner?'#ffdc7bc9':'#ff5903ab');
+      g.addColorStop(.36,inner?'#fffcc9f5':'rgba('+edge+',.78)');
+      g.addColorStop(.64,inner?'rgba('+core+',.52)':'#ff7312c4');
       g.addColorStop(1,inner?'#fff7b600':'#fa641410');
       c.fillStyle=g;
-      c.beginPath();
-      c.moveTo(0,16);
-      c.bezierCurveTo(-w,13,-w+curl*.42,-rise*.25,curl-w*.61,-rise*.47);
-      c.bezierCurveTo(curl-w*.32,-rise*.66,tip-w*.31,-rise*.77,tip,-rise);
-      c.bezierCurveTo(tip-6,-rise*.74,curl+w*.67,-rise*.65,curl+w*.65,-rise*.47);
-      c.bezierCurveTo(w+curl*.94,-rise*.28,w,20,0,16);
-      c.fill();
+      // Soft boundaries and a thin curling tip around a shared hot core.
+      const layers=inner?6:9;
+      for (let j=0;j<layers;j++) {
+        const depth=j/(layers-1);
+        const w=width*(1.2-depth*.60);
+        const strand=tip+cos(t*1.2)*(depth-.5)*11;
+        c.globalAlpha=(.58+depth*2.8)/layers;
+        c.beginPath();
+        c.moveTo(0,16);
+        c.bezierCurveTo(-w,13,-w+curl*.42,-rise*.25,curl-w*.61,-rise*.47);
+        c.bezierCurveTo(curl-w*.32,-rise*.66,strand-w*.31,-rise*.77,strand,-rise);
+        c.bezierCurveTo(strand-6,-rise*.74,curl+w*.67,-rise*.65,curl+w*.65,-rise*.47);
+        c.bezierCurveTo(w+curl*.94,-rise*.28,w,20,0,16);
+        c.fill();
+      }
       if(!inner) c.scale(.79,1);
     }
     c.restore();
   }
   c.restore();
-  for(let i=0;i<16;i++) {
+  // Thin pools of firelight between the overlapping logs.
+  spill(490+wind*12,692,126,32,heat*.56);
+  spill(392,649,72,19,heat*.37);
+  spill(640,697,82,15,heat*.49);
+  spill(502+wind*28,755,245,34,heat*.34);
+  for(let i=0;i<12;i++) {
     const p=(time*(.33+i*.021)+i*.618)%1;
     const x=500+sin(i*13)*209+wind*p*33+15*sin(9*p+i);
-    const y=665-p*(210+sin(i*7)*76+112);
+    const y=602-p*(257+sin(i*7)*56);
     c.globalAlpha=sin(PI*p)**2;
-    spill(x,y,13,21,.7);
+    spill(x,y,11,17,.58);
     c.fillStyle='#ffe89e';
     c.beginPath(); c.ellipse(x,y,2,5,wind*.32,0,PI*2); c.fill();
   }
   c.restore();
+  drawAsh(c,time,wind);
   spill(495+wind*38,785,368,53,.46*heat);
   spill(500+wind*55,968,421,118,.28*heat);
 }
@@ -245,8 +305,8 @@ function drawFireplace(c,time,color) {
 const silhouettes = {
   opal:[39,87,1205,1214], paper:[49,138,1203,1193], linen:[169,23,1085,1235],
   mushroom:[45,57,1199,1216], stones:[72,58,1181,1210],
-  edison:[366,9,886,1237], lantern:[320,10,929,1242], votive:[64,139,1187,1166],
-  candle:[202,17,1051,1235], fireplace:[16,84,1238,1198],
+  edison:[363,6,888,1237], lantern:[320,10,929,1242], votive:[64,139,1187,1166],
+  candle:[202,17,1051,1235], fireplace:[14,80,1240,1198],
   oldhouse:[89,34,1164,1218], cabin:[11,48,1243,1212], crystal:[95,7,1152,1246],
   moon:[61,18,1173,1239], crescent:[143,48,1085,1220],
   bunny:[280,9,939,1244], cat:[27,171,1217,1119], bear:[159,32,1026,1224],

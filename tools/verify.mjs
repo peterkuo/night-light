@@ -253,3 +253,29 @@ test('tall candle measures wax and flame from the inside floor to the rim', () =
   }
   assert.ok(Math.abs(sum/1500-.8) < .001);
 });
+
+test('hearth ash drifts above the arch, cools and fades between flights', () => {
+  const {ashFlight, ashCount} = runInNewContext(
+    read('shades.js') + '\n({ashFlight, ashCount})'
+  );
+  let overArch = 0, inFirebox = 0;
+  for (let i=0; i<ashCount; i++) {
+    let prior = ashFlight(i,0,0), highest = prior.y;
+    for (let frame=1; frame<=150; frame++) {
+      const t = frame/25;
+      const p = ashFlight(i,t,Math.sin(t));
+      assert.ok(p.x > 0 && p.x < 1000 && p.y > 0 && p.y < 680);
+      assert.ok(p.alpha >= 0 && p.alpha <= 1 && p.hot >= 0 && p.hot <= 1);
+      if (p.y > prior.y + 100) {
+        assert.ok(prior.alpha < .08 && p.alpha < .08);
+      } else {
+        assert.ok(p.hot <= prior.hot && Math.abs(p.x-prior.x) < 25);
+      }
+      if (p.alpha > .25) highest = Math.min(highest,p.y);
+      prior = p;
+    }
+    if (highest < 280) overArch++;
+    if (highest > 300) inFirebox++;
+  }
+  assert.ok(overArch > 0 && inFirebox > 0);
+});

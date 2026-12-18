@@ -21,7 +21,7 @@ Create a premium photoreal product cutout of ONE glowing snow globe nightlight, 
 
 ### 其餘 19 款
 
-沿用內建 imagegen，每款先獨立生成，高玻璃燭杯另以原圖修改蠟面，透明背景。以下共同提示的最後一行接上每款的英文描述。
+沿用內建 imagegen，每款先獨立生成，鎢絲燈與壁爐另依原圖調整玻璃及木柴，高玻璃燭杯另以原圖修改蠟面，透明背景。以下共同提示的最後一行接上每款的英文描述。
 
 ```text
 Use case: product-mockup
@@ -57,6 +57,13 @@ Beautiful traditional antique hurricane lantern in dark cherry oxblood red ename
 
 A real glowing antique tungsten Edison filament lamp on a very short cylindrical turned dark walnut puck base with a richly detailed knurled antique brass socket. Hero is one tall, large classic pear-shaped vintage ST64 amber clear glass lightbulb standing upright with its little glass tip at top. Inside are delicate fine HAIR-THIN long glowing continuous orange-yellow incandescent tungsten filaments, elegantly zigzagging almost vertically between tiny metal hooks in a squirrel-cage configuration around a transparent stem. Realistic rich amber halo INSIDE the smoked glass bulb, clear and polished with beautiful reflections. Darker transparent bulb interior makes the fine filaments readable. No LED rods, no thick wires, no head cap, no switches.
 
+以上一版鎢絲燈為底，內建 imagegen 修改為透亮的淡金玻璃。
+
+```text
+Use case: precise-object-edit
+Image 1 is the edit target, a working antique tungsten filament lamp. Keep the exact tall pear-shaped glass silhouette with the little glass tip, the same fine luminous zigzag filaments, tiny hooks, transparent glass stem, knurled brass socket and wooden base, proportions and framing. The ONLY change is to turn its dark smoked brown glass into luminous, beautifully clean CLEAR low-iron blown glass with a light champagne tint. The lamp is ON. Bright sunny golden internal light softly fills the entire glass, including the crown and narrow neck, with the brightest fine hot creamy-white tungsten filaments still individually distinct, delicate golden refractions, thin polished white glass rim and curved soft pale reflections. The glass should read as light transmitting, sparkling clean, high key, warm and airy. No sooty or brown tinted patches, no blackened edges, no opaque or frosted glass. Keep the same photorealistic product, entire object visible centered, high resolution square composition. Preserve real transparent alpha background. No external glow, no floor, no shadow, no text, no additional objects.
+```
+
 #### lamps/candle.webp
 
 Single clear cylindrical heavy hand-blown glass tumbler candle, approximately 1.2 times as tall as wide. Plain transparent glass with a slightly rounded thick clear foot, polished thin oval lip, gentle warm highlights on both sides. Bottom HALF filled with smooth warm pale ivory wax, softly glowing from inside like an LED light, with a shallow melt pool. The TOP HALF is entirely empty transparent glass. A single short black cotton wick sticks up 2 cm from the center of the flat wax surface. Essential: wick is unlit. NO flame, NO smoke, NO top lid, no decorations, no base, no printed label. A living flame will be added later by our renderer.
@@ -78,6 +85,13 @@ Image 1 is the edit target, a real cylindrical glass candle. Edit ONLY THE WAX a
 #### lamps/fireplace.webp
 
 Single tabletop miniature rustic fireplace nightlight, front on symmetrical, very nearly square. Generous stepped dark walnut wood mantel across the top, antique hand laid warm red-brown bricks precisely detailed with mortar, handsome low projecting hearth with a stone slab. A very large arched opening almost full width (70 percent) with blackened firebrick back wall, very dark empty interior. A few dark split firewood logs laid horizontally VERY LOW in the hearth, just above the hearth lip, resting on faintly glowing orange embers. Subtle amber glow only from the embers on the dark logs and on the inner brick walls. NO flames at all, no smoke, no grille, no grate in front, no objects on the mantel. The large dark fireplace interior must be opaque and flame-free for adding procedurally animated flames later.
+
+以上一版壁爐為底，內建 imagegen 增加木柴與炭火。火焰、火星、飛灰由程式另行繪製。
+
+```text
+Use case: precise-object-edit
+Image 1 is the edit target, a handmade brick miniature fireplace lamp. Edit ONLY the firewood inside the hearth. Build a cozy, generous, natural pile of about seven split hardwood logs, horizontal and diagonal in two or three overlapping layers, with some round cut ends toward the viewer, asymmetrical and varied, occupying roughly the lower THIRD of the firebox opening. Make the stack about twice as tall as the logs in this reference. Realistic deeply textured, partially charred dark brown bark with a little gray ash dust, fine cracks glowing orange-red, and a rich, bright bed of red-gold coals tucked in the gaps. Leave a dark empty blackened back wall visible above the stack. NO visible flames, NO smoke and NO airborne sparks or flying ash as we animate all of those separately. Preserve EXACTLY the same silhouette, framing and front-on camera, brick arch, very dark opaque interior, stepped walnut wood mantel, width, stone hearth slab, bottom, original proportions, material texture and lighting. Nothing outside the opening changes. Photorealistic studio product cutout. Entire fireplace visible. Square. True transparent alpha background, no floor, no exterior shadow or glow, no other objects, no text.
+```
 
 #### lamps/oldhouse.webp
 
