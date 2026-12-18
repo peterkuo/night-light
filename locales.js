@@ -32,7 +32,6 @@ const messages = {
     "paper": "Paper lantern",
     "linen": "Pleated linen",
     "candle": "Glass candle",
-    "arch": "Arch",
     "stones": "Pebbles",
     "edison": "Vintage bulb",
     "crescent": "Crescent moon",
@@ -40,7 +39,11 @@ const messages = {
     "cabin": "Wooden cottage",
     "crystal": "Snow castle",
     "cat": "Sleeping cat",
-    "lantern": "Camping lantern"
+    "lantern": "Camping lantern",
+    "bunny": "Moon bunny",
+    "toast": "Buttered toast",
+    "fireplace": "Fireplace",
+    "oldhouse": "Vintage Taiwanese window"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -73,7 +76,6 @@ const messages = {
     "paper": "和紙燈",
     "linen": "褶布檯燈",
     "candle": "玻璃燭光燈",
-    "arch": "拱門燈",
     "stones": "疊石燈",
     "edison": "復古鎢絲燈",
     "crescent": "彎月燈",
@@ -81,7 +83,11 @@ const messages = {
     "cabin": "小木屋燈",
     "crystal": "雪地城堡水晶球",
     "cat": "瞌睡貓燈",
-    "lantern": "露營提燈"
+    "lantern": "露營提燈",
+    "bunny": "抱月小兔燈",
+    "toast": "暖呼呼吐司燈",
+    "fireplace": "壁爐小夜燈",
+    "oldhouse": "臺灣老宅窗景燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -114,7 +120,6 @@ const messages = {
     "paper": "和纸灯",
     "linen": "褶布台灯",
     "candle": "玻璃烛光灯",
-    "arch": "拱门灯",
     "stones": "叠石灯",
     "edison": "复古钨丝灯",
     "crescent": "弯月灯",
@@ -122,7 +127,11 @@ const messages = {
     "cabin": "小木屋灯",
     "crystal": "雪地城堡水晶球",
     "cat": "瞌睡猫灯",
-    "lantern": "露营提灯"
+    "lantern": "露营提灯",
+    "bunny": "抱月小兔灯",
+    "toast": "暖烘烘吐司灯",
+    "fireplace": "壁炉小夜灯",
+    "oldhouse": "台湾老宅窗景灯"
   },
   "ja": {
     "name": "日本語",
@@ -155,7 +164,6 @@ const messages = {
     "paper": "和紙",
     "linen": "プリーツ",
     "candle": "グラスキャンドル",
-    "arch": "アーチ",
     "stones": "積み石",
     "edison": "レトロ電球",
     "crescent": "三日月",
@@ -163,7 +171,11 @@ const messages = {
     "cabin": "小さな木の家",
     "crystal": "雪のお城",
     "cat": "おやすみ猫",
-    "lantern": "キャンプランタン"
+    "lantern": "キャンプランタン",
+    "bunny": "月を抱くうさぎ",
+    "toast": "バタートースト",
+    "fireplace": "暖炉",
+    "oldhouse": "台湾の古民家の窓"
   },
   "ko": {
     "name": "한국어",
@@ -196,7 +208,6 @@ const messages = {
     "paper": "종이등",
     "linen": "주름 갓",
     "candle": "유리컵 양초",
-    "arch": "아치",
     "stones": "조약돌",
     "edison": "빈티지 전구",
     "crescent": "초승달",
@@ -204,7 +215,11 @@ const messages = {
     "cabin": "통나무집",
     "crystal": "눈 내린 성",
     "cat": "자는 고양이",
-    "lantern": "캠핑 랜턴"
+    "lantern": "캠핑 랜턴",
+    "bunny": "달을 안은 토끼",
+    "toast": "버터 토스트",
+    "fireplace": "벽난로",
+    "oldhouse": "대만 옛집 창문"
   },
   "es": {
     "name": "Español",
@@ -237,7 +252,6 @@ const messages = {
     "paper": "Farol de papel",
     "linen": "Lino plisado",
     "candle": "Vela en vaso",
-    "arch": "Arco",
     "stones": "Piedras",
     "edison": "Bombilla antigua",
     "crescent": "Luna creciente",
@@ -245,7 +259,11 @@ const messages = {
     "cabin": "Cabaña",
     "crystal": "Castillo nevado",
     "cat": "Gato dormido",
-    "lantern": "Farol de camping"
+    "lantern": "Farol de camping",
+    "bunny": "Conejito con luna",
+    "toast": "Tostada con mantequilla",
+    "fireplace": "Chimenea",
+    "oldhouse": "Ventana antigua de Taiwán"
   },
   "pt": {
     "name": "Português",
@@ -278,7 +296,6 @@ const messages = {
     "paper": "Lanterna de papel",
     "linen": "Linho plissado",
     "candle": "Vela no copo",
-    "arch": "Arco",
     "stones": "Seixos",
     "edison": "Lâmpada antiga",
     "crescent": "Lua crescente",
@@ -286,7 +303,11 @@ const messages = {
     "cabin": "Cabana",
     "crystal": "Castelo de neve",
     "cat": "Gato dormindo",
-    "lantern": "Lampião de camping"
+    "lantern": "Lampião de camping",
+    "bunny": "Coelhinho com lua",
+    "toast": "Torrada com manteiga",
+    "fireplace": "Lareira",
+    "oldhouse": "Janela antiga de Taiwan"
   },
   "fr": {
     "name": "Français",
@@ -319,7 +340,6 @@ const messages = {
     "paper": "Lanterne en papier",
     "linen": "Lin plissé",
     "candle": "Bougie en verre",
-    "arch": "Arche",
     "stones": "Galets",
     "edison": "Ampoule rétro",
     "crescent": "Croissant de lune",
@@ -327,7 +347,11 @@ const messages = {
     "cabin": "Chalet",
     "crystal": "Château enneigé",
     "cat": "Chat endormi",
-    "lantern": "Lanterne de camping"
+    "lantern": "Lanterne de camping",
+    "bunny": "Lapin à la lune",
+    "toast": "Tartine beurrée",
+    "fireplace": "Cheminée",
+    "oldhouse": "Fenêtre taïwanaise rétro"
   },
   "de": {
     "name": "Deutsch",
@@ -360,7 +384,6 @@ const messages = {
     "paper": "Papierlaterne",
     "linen": "Plisseeschirm",
     "candle": "Kerze im Glas",
-    "arch": "Bogen",
     "stones": "Kieselsteine",
     "edison": "Glühbirne",
     "crescent": "Mondsichel",
@@ -368,7 +391,11 @@ const messages = {
     "cabin": "Holzhütte",
     "crystal": "Schneeschloss",
     "cat": "Schlafende Katze",
-    "lantern": "Campinglaterne"
+    "lantern": "Campinglaterne",
+    "bunny": "Mondhäschen",
+    "toast": "Buttertoast",
+    "fireplace": "Kamin",
+    "oldhouse": "Altes Fenster aus Taiwan"
   },
   "it": {
     "name": "Italiano",
@@ -401,7 +428,6 @@ const messages = {
     "paper": "Lanterna di carta",
     "linen": "Lino plissettato",
     "candle": "Candela in vetro",
-    "arch": "Arco",
     "stones": "Ciottoli",
     "edison": "Lampadina rétro",
     "crescent": "Luna crescente",
@@ -409,7 +435,11 @@ const messages = {
     "cabin": "Baita",
     "crystal": "Castello innevato",
     "cat": "Gatto che dorme",
-    "lantern": "Lanterna da campo"
+    "lantern": "Lanterna da campo",
+    "bunny": "Coniglietto con la luna",
+    "toast": "Pane tostato al burro",
+    "fireplace": "Caminetto",
+    "oldhouse": "Finestra d’epoca di Taiwan"
   },
   "ru": {
     "name": "Русский",
@@ -442,7 +472,6 @@ const messages = {
     "paper": "Фонарик",
     "linen": "Плиссе",
     "candle": "Свеча в стакане",
-    "arch": "Арка",
     "stones": "Галька",
     "edison": "Ретролампа",
     "crescent": "Полумесяц",
@@ -450,7 +479,11 @@ const messages = {
     "cabin": "Домик",
     "crystal": "Снежный замок",
     "cat": "Спящий кот",
-    "lantern": "Походный фонарь"
+    "lantern": "Походный фонарь",
+    "bunny": "Зайчик с луной",
+    "toast": "Тост с маслом",
+    "fireplace": "Камин",
+    "oldhouse": "Старинное окно Тайваня"
   },
   "tr": {
     "name": "Türkçe",
@@ -483,7 +516,6 @@ const messages = {
     "paper": "Kâğıt fener",
     "linen": "Pileli keten",
     "candle": "Camda mum",
-    "arch": "Kemer",
     "stones": "Çakıl taşları",
     "edison": "Nostaljik ampul",
     "crescent": "Hilal",
@@ -491,7 +523,11 @@ const messages = {
     "cabin": "Ahşap kulübe",
     "crystal": "Karlı şato",
     "cat": "Uyuyan kedi",
-    "lantern": "Kamp feneri"
+    "lantern": "Kamp feneri",
+    "bunny": "Ayı kucaklayan tavşan",
+    "toast": "Tereyağlı tost",
+    "fireplace": "Şömine",
+    "oldhouse": "Eski Tayvan evi penceresi"
   },
   "ar": {
     "name": "العربية",
@@ -524,7 +560,6 @@ const messages = {
     "paper": "فانوس ورقي",
     "linen": "كتان مطوي",
     "candle": "شمعة في كأس",
-    "arch": "قوس",
     "stones": "حصى",
     "edison": "مصباح قديم",
     "crescent": "هلال",
@@ -532,7 +567,11 @@ const messages = {
     "cabin": "كوخ خشبي",
     "crystal": "قلعة الثلج",
     "cat": "قطة نائمة",
-    "lantern": "فانوس التخييم"
+    "lantern": "فانوس التخييم",
+    "bunny": "أرنب يحتضن القمر",
+    "toast": "خبز محمص بالزبدة",
+    "fireplace": "مدفأة",
+    "oldhouse": "نافذة تايوانية قديمة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -565,7 +604,6 @@ const messages = {
     "paper": "कागज़ की लालटेन",
     "linen": "चुन्नटदार कपड़ा",
     "candle": "काँच में मोमबत्ती",
-    "arch": "मेहराब",
     "stones": "कंकड़",
     "edison": "पुराना बल्ब",
     "crescent": "चाँद का टुकड़ा",
@@ -573,7 +611,11 @@ const messages = {
     "cabin": "लकड़ी का घर",
     "crystal": "बर्फ़ीला महल",
     "cat": "सोती बिल्ली",
-    "lantern": "कैंप लालटेन"
+    "lantern": "कैंप लालटेन",
+    "bunny": "चाँद को थामे खरगोश",
+    "toast": "मक्खन वाला टोस्ट",
+    "fireplace": "अंगीठी",
+    "oldhouse": "ताइवान के पुराने घर की खिड़की"
   },
   "bn": {
     "name": "বাংলা",
@@ -606,7 +648,6 @@ const messages = {
     "paper": "কাগজের লণ্ঠন",
     "linen": "ভাঁজ করা কাপড়",
     "candle": "কাচের পাত্রে মোমবাতি",
-    "arch": "খিলান",
     "stones": "নুড়ি",
     "edison": "পুরোনো বাল্ব",
     "crescent": "বাঁকা চাঁদ",
@@ -614,7 +655,11 @@ const messages = {
     "cabin": "কাঠের ঘর",
     "crystal": "তুষারের দুর্গ",
     "cat": "ঘুমন্ত বিড়াল",
-    "lantern": "ক্যাম্পের লণ্ঠন"
+    "lantern": "ক্যাম্পের লণ্ঠন",
+    "bunny": "চাঁদ জড়িয়ে থাকা খরগোশ",
+    "toast": "মাখন টোস্ট",
+    "fireplace": "অগ্নিকুণ্ড",
+    "oldhouse": "তাইওয়ানের পুরোনো বাড়ির জানালা"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -647,7 +692,6 @@ const messages = {
     "paper": "Lentera kertas",
     "linen": "Linen berlipit",
     "candle": "Lilin dalam gelas",
-    "arch": "Lengkung",
     "stones": "Kerikil",
     "edison": "Bohlam antik",
     "crescent": "Bulan sabit",
@@ -655,7 +699,11 @@ const messages = {
     "cabin": "Pondok kayu",
     "crystal": "Istana salju",
     "cat": "Kucing tidur",
-    "lantern": "Lentera kemah"
+    "lantern": "Lentera kemah",
+    "bunny": "Kelinci memeluk bulan",
+    "toast": "Roti panggang mentega",
+    "fireplace": "Perapian",
+    "oldhouse": "Jendela rumah tua Taiwan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -688,7 +736,6 @@ const messages = {
     "paper": "Đèn lồng giấy",
     "linen": "Vải xếp ly",
     "candle": "Nến trong ly",
-    "arch": "Vòm",
     "stones": "Đá cuội",
     "edison": "Bóng đèn cổ",
     "crescent": "Trăng khuyết",
@@ -696,7 +743,11 @@ const messages = {
     "cabin": "Nhà gỗ",
     "crystal": "Lâu đài tuyết",
     "cat": "Mèo ngủ",
-    "lantern": "Đèn cắm trại"
+    "lantern": "Đèn cắm trại",
+    "bunny": "Thỏ ôm trăng",
+    "toast": "Bánh mì nướng bơ",
+    "fireplace": "Lò sưởi",
+    "oldhouse": "Cửa sổ nhà cổ Đài Loan"
   },
   "th": {
     "name": "ไทย",
@@ -729,7 +780,6 @@ const messages = {
     "paper": "โคมกระดาษ",
     "linen": "ผ้าจีบ",
     "candle": "เทียนในแก้ว",
-    "arch": "ซุ้มโค้ง",
     "stones": "หินซ้อน",
     "edison": "หลอดไส้โบราณ",
     "crescent": "จันทร์เสี้ยว",
@@ -737,7 +787,11 @@ const messages = {
     "cabin": "กระท่อมไม้",
     "crystal": "ปราสาทหิมะ",
     "cat": "แมวหลับ",
-    "lantern": "ตะเกียงแคมป์"
+    "lantern": "ตะเกียงแคมป์",
+    "bunny": "กระต่ายกอดจันทร์",
+    "toast": "ขนมปังปิ้งทาเนย",
+    "fireplace": "เตาผิง",
+    "oldhouse": "หน้าต่างบ้านเก่าไต้หวัน"
   }
 };
 

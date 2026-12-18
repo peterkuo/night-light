@@ -88,6 +88,78 @@ function drawFlame(ctx,time,color) {
   ctx.restore();
 }
 
+const hearthOpening = 'M193 802V420C193 170 807 170 807 420V802Z';
+
+// Airflow bends the tips more than the roots. Each tongue also curls at its
+// own rate, with a slower shared draft that moves the light on the hearth.
+function drawFireplace(c,time,color) {
+  const {sin,cos,PI}=Math;
+  const [edge,core]=finishes[color];
+  const wind=sin(1.87*time)*.68+sin(3.37*time)*.32;
+  const heat=.79+.09*sin(time*4.8)+.072*sin(time*7.13)+.05*cos(time*10.7);
+  function spill(x,y,w,h,a) {
+    c.save();
+    c.translate(x,y);
+    c.scale(w,h);
+    const g=c.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,'rgba('+edge+','+a+')');
+    g.addColorStop(1,'rgba('+edge+',0)');
+    c.fillStyle=g;
+    c.fillRect(-1,-1,2,2);
+    c.restore();
+  }
+  c.save();
+  c.clip(new Path2D(hearthOpening));
+  spill(500+wind*51,562,377,375,heat*.54);
+  // Let the flames join into a continuous bed behind the front log.
+  c.save();
+  c.clip(new Path2D('M198 235H802V728Q742 758 693 751Q690 717 670 717L343 704Q310 704 309 739Q248 706 198 727Z'));
+  c.globalCompositeOperation='screen';
+  spill(508,655,321,166,.49);
+  for(let i=0;i<9;i++) {
+    const x=277+i*56;
+    const t=time*(3.3+i*.173)+i*4.3;
+    const h=[164,246,321,193,357,268,178,281,159][i]*(1+.14*sin(t)+.07*sin(t*2.36));
+    const tip=wind*37+sin(t*.85)*32+12*sin(2.07*t)+(500-x)*.12;
+    const curl=39*cos(t*.94)+19*sin(t*1.56);
+    c.save();
+    c.translate(x,718-23*sin(i*2.4));
+    spill(0,-h*.33,122,h*.8,.12);
+    for (const inner of [false,true]) {
+      const w=(inner?33:64)*(1+.16*sin(t+.82));
+      const rise=h*(inner ? .5+.13*sin(1.37*t) : 1);
+      const g=c.createLinearGradient(0,25,0,-rise);
+      g.addColorStop(0,'#f93c0300');
+      g.addColorStop(.32,inner?'#fffcc9dc':'rgba('+edge+',.72)');
+      g.addColorStop(.66,inner?'rgba('+core+',.49)':'#ff9322ad');
+      g.addColorStop(1,inner?'#fff7b600':'#fa641410');
+      c.fillStyle=g;
+      c.beginPath();
+      c.moveTo(0,16);
+      c.bezierCurveTo(-w,13,-w+curl*.42,-rise*.25,curl-w*.61,-rise*.47);
+      c.bezierCurveTo(curl-w*.32,-rise*.66,tip-w*.31,-rise*.77,tip,-rise);
+      c.bezierCurveTo(tip-6,-rise*.74,curl+w*.67,-rise*.65,curl+w*.65,-rise*.47);
+      c.bezierCurveTo(w+curl*.94,-rise*.28,w,20,0,16);
+      c.fill();
+      if(!inner) c.scale(.79,1);
+    }
+    c.restore();
+  }
+  c.restore();
+  for(let i=0;i<16;i++) {
+    const p=(time*(.33+i*.021)+i*.618)%1;
+    const x=500+sin(i*13)*209+wind*p*33+15*sin(9*p+i);
+    const y=665-p*(210+sin(i*7)*76+112);
+    c.globalAlpha=sin(PI*p)**2;
+    spill(x,y,13,21,.7);
+    c.fillStyle='#ffe89e';
+    c.beginPath(); c.ellipse(x,y,2,5,wind*.32,0,PI*2); c.fill();
+  }
+  c.restore();
+  spill(495+wind*38,795,368,53,.46*heat);
+  spill(500+wind*55,968,421,118,.28*heat);
+}
+
 // Main lamp and thumbnails share a 1000 × 920 drawing surface and contact line.
 function renderLamp(canvas, model, color, includeFlame=true) {
   const c = canvas.getContext('2d');
@@ -694,25 +766,241 @@ function renderLamp(canvas, model, color, includeFlame=true) {
     outline('M500 790V807','#45260c',7);
   }
 
-  function arch() {
-    foot(816,423,73);
-    for(let i=0;i<5;i++) {
-      const r=405-81*i;
+  function block(x,y,w,h,r,fill) {
+    c.beginPath();
+    c.roundRect(x,y,w,h,r);
+    c.fillStyle=fill;
+    c.fill();
+  }
+
+  function bunny() {
+    // Porcelain ears and sleepy face. The crescent rests between the front paws.
+    for(const side of [-1,1]) {
+      c.save();
+      c.translate(500,0);
+      c.scale(side,1);
+      c.translate(121,200);
+      c.rotate(side>0 ? .24 : .34);
+      oval(0,0,85,191,glow(-22,-37,210,'#fffdf2',milk,rim,tint(.7)));
+      oval(0,-12,47,137,glow(3,0,148,'#f6937d','#ffb894','#ffefbb'));
+      c.restore();
+    }
+    oval(500,705,289,207,glow(482,724,291,milk,milk,rim,tint(.62)));
+    const head='M158 452C158 307 289 205 500 205S842 307 842 452C842 606 706 665 500 665S158 606 158 452Z';
+    shape(head,glow(470,386,372,'#fffef1',milk,milk,rim,tint(.72)));
+    outline(head,rgb(core,.44),4);
+    for(const side of [-1,1]) {
+      c.save(); c.translate(500,0); c.scale(side,1);
+      oval(221,489,61,38,glow(220,488,56,'#ff8871b5','#ff907300'));
+      outline('M100 428q38 42 79 -5','#502e29',13);
+      outline('M0 493q24 29 45 2','#6f3727',8);
+      c.restore();
+    }
+    shape('M481 474Q500 463 519 474Q526 481 500 496Q474 481 481 474','#9a5744');
+    oval(500,721,298,279,glow(500,712,277,'#ffad2f','#f599218c','#ee750000'));
+    const arc='M468 541C315 581 304 787 466 839Q609 885 682 730Q691 702 666 713C525 778 435 667 487 566Q497 539 468 541Z';
+    outline(arc,'#af550a69',12);
+    shape(arc,glow(472,718,186,'#fffef1','#ffef94','#ffbd37','#ff9026'));
+    outline('M468 558Q372 594 381 689','#fffbce',7);
+    star(567,619,51,down(570,96,'#fffc9c','#ffa118'));
+    for(const side of [-1,1]) {
+      c.save(); c.translate(500,0); c.scale(side,1);
+      oval(205,841,109,73,glow(176,810,126,'#fffee8',milk,rim,tint(.65)));
+      c.translate(206,672); c.rotate(-.6);
+      oval(0,0,99,62,glow(-35,-18,146,'#fffdea',milk,rim,tint(.63)));
+      c.restore();
+    }
+  }
+
+  function toast() {
+    const crust='M120 421C-32 303 54 84 272 51Q493 2 717 53C939 96 1009 303 876 419L874 789Q874 912 754 912H246Q120 912 120 797Z';
+    shape(crust,across(60,881,'#b46a2c','#ffb852','#e78b33','#ab4819','#672609'));
+    shape(crust,down(24,891,'#fff1b483','#bf4a1400','#9a430623','#42100aaa'));
+    c.save();
+    c.translate(12,10);
+    c.scale(.94,.978);
+    shape(crust,glow(479,433,533,'#ffe398','#ffdd76','#ffb347','#d0651a','#863808'));
+    outline(crust,'#ffcf7656',6);
+    const crumb='M172 396C54 298 89 137 280 104Q500 57 714 107C897 142 951 303 818 396V777Q818 860 731 860H259Q172 860 172 773Z';
+    shape(crumb,glow(470,458,482,'#fffef0',milk,milk,rim,'#d97816'));
+    c.save();
+    c.clip(new Path2D(crumb));
+    for(let i=0;i<2450;i++) {
+      const x=70+random()*860,y=80+random()*796;
+      const r=1+random()**16*9;
+      oval(x,y,r,r*.88,down(y-r,2*r,'#99440437','#b45c0016','#ffffdc80'));
+    }
+    c.restore();
+    for(const side of [-1,1]) {
+      c.save(); c.translate(500,0); c.scale(side,1);
+      oval(203,612,56,32,'#ff84614f');
+      oval(147,533,28,42,glow(134,510,64,'#784328','#452115','#28120f'));
+      oval(139,516,8,10,'#fff8df');
+      c.restore();
+    }
+    outline('M449 585Q500 656 551 585','#572616',14);
+    c.translate(500,299);
+    c.rotate(-.21);
+    block(-107,-83,214,187,48,'#db7b1744');
+    block(-99,-88,198,178,39,down(-87,178,'#ffc830','#ec880f'));
+    block(-99,-95,198,163,37,down(-95,163,'#fff9a2','#ffe257','#ffcb31'));
+    outline('M-88 -49Q-88 -82 -56 -82H10','#fffed3',9);
+    c.restore();
+  }
+
+  function fireplace() {
+    // Firebrick with a recessed opening, radial voussoirs and a walnut mantel.
+    const wood=down(68,99,'#ffc381','#975331','#542713','#b27448','#4e2414','#27140f');
+    block(85,130,830,698,5,'#613426');
+    for(let row=0;row<10;row++) {
+      const y=131+row*69;
+      for(let x=85-(row%2)*83;x<915;x+=166) {
+        const start=Math.max(85,x), width=Math.min(915,x+166)-start;
+        block(start+2,y,width-4,65,5,down(y,65,'#df9765',random()>.48?'#ae5133':'#98432a','#75301d','#501e15'));
+        for(let i=0;i<45;i++) {
+          c.fillStyle=random()>.5?'#ffce731f':'#3d090e38';
+          c.fillRect(start+random()*(width-15),y+random()*63,random()*15,random()*3);
+        }
+      }
+    }
+    for(let i=0;i<15;i++) {
+      const a=PI+i*PI/15, b=a+PI/15-.012;
+      const point=(angle,r,h)=>[500+r*cos(angle),420+h*sin(angle)];
       c.beginPath();
-      c.moveTo(500-r,819);
-      c.lineTo(500-r,475);
-      c.arc(500,475,r,PI,2*PI);
-      c.lineTo(500+r,819);
-      c.quadraticCurveTo(500,846,500-r,819);
-      c.fillStyle=across(500-r,2*r,tint(.69),rim,milk,rim,tint(.72));
+      c.moveTo(...point(a,307,185));
+      c.lineTo(...point(a,406,264));
+      c.lineTo(...point(b,406,264));
+      c.lineTo(...point(b,307,185));
+      c.closePath();
+      c.fillStyle=down(160,245,'#713522','#a7512b','#d16e36');
       c.fill();
-      c.strokeStyle=rgb(core,.48);
-      c.lineWidth=6;
-      c.stroke();
-      c.lineWidth=14;
-      c.strokeStyle=tint(.32,.19);
+      c.strokeStyle='#502016';
+      c.lineWidth=5;
       c.stroke();
     }
+    block(28,68,944,62,13,wood);
+    block(62,130,876,32,8,wood);
+    block(90,161,820,43,0,down(161,43,'#24080094','#2a100000'));
+    shape(hearthOpening,glow(500,669,428,'#d94707','#7f240a','#33120b','#110905'));
+    outline(hearthOpening,'#30150f',15);
+    for(let i=0;i<138;i++) {
+      const x=222+random()*552,y=736+random()*55;
+      oval(x,y,random()*17,5+random()*7,random()>.67?'#fa580d':'#47130a');
+    }
+    for(const [x,y,a] of [[421,679,.23],[605,671,-.29],[497,752,.04]]) {
+      c.save(); c.translate(x,y); c.rotate(a);
+      block(-188,-41,376,82,26,down(-41,82,'#ffab4d','#973a0c','#401a0f','#210d0a','#4b170b'));
+      for(let i=0;i<67;i++) {
+        const u=-161+random()*288,v=random()*70-36;
+        outline('M'+u+' '+v+'q17 -5 29 1l23 -4',random()>.83?'#ff6f1da8':'#1d0907a3',random()*6);
+      }
+      for(const s of [-1,1]) {
+        oval(171*s,0,22,39,across(171*s-22,44,'#35120a','#934019','#421709'));
+        for(let j=1;j<4;j++) oval(171*s,0,21-j*5,37-j*8,j%2?'#30120b':'#622209');
+      }
+      c.restore();
+    }
+    block(55,798,890,42,7,down(798,42,'#e6a761','#71341c','#2b130a'));
+    block(27,840,946,72,11,down(840,72,'#bf8049','#7f4121','#482213','#35190f','#71371c'));
+    if(includeFlame) drawFireplace(c,0,color);
+  }
+
+  function oldhouse() {
+    // Glazed green tile, coloured transom panes and a pressed begonia pattern.
+    const teak=across(114,772,'#351f16','#944b23','#522916','#8b482a','#3b2014');
+    block(61,55,878,783,12,'#403c2f');
+    for(let j=0;j<16;j++) for(let i=0;i<9;i++) {
+      const y=60+48*j;
+      block(65+i*97,y,93,44,4,down(y,44,'#9aab84',random()>.5?'#3c6a61':'#4e7565','#27514c','#17332e'));
+    }
+    block(34,33,932,51,9,down(33,51,'#b3926f','#675447','#41332a','#22170c'));
+    block(114,103,772,719,6,teak);
+    block(135,124,730,680,3,'#341f11');
+    for(let i=0;i<7;i++) {
+      const x=149+i*102;
+      const hue=['#3aa594','#e38935','#bb4732','#ffb94b','#bb4732','#e38935','#3aa594'][i];
+      block(x,136,90,98,3,glow(x+45,184,69,milk,hue,'#623316'));
+      outline('M'+(x+45)+' 138l44 47 -44 47 -44 -47Z','#572e19',8);
+      oval(x+45,185,11,11,milk);
+    }
+    block(148,264,704,542,2,glow(475,523,459,'#fffce3',milk,rim,tint(.67)));
+    c.save(); c.clip();
+    for(let j=0;j<11;j++) for(let i=0;i<14;i++) {
+      c.save();
+      c.translate(151+i*56+j%2*28,268+j*56);
+      c.rotate(PI/4);
+      for(let k=0;k<4;k++) {
+        c.rotate(PI/2);
+        outline('M0 0C-29 -31 28 -31 0 0','#7c42142b',3);
+        outline('M0 2C-26 -29 26 -29 0 2','#fffde680',3.2);
+      }
+      oval(0,0,3,3,'#fffdea9c');
+      c.restore();
+    }
+    for(let i=0;i<3700;i++) {
+      c.fillStyle=random()>.48?'#fffde24d':'#783e101b';
+      c.fillRect(148+random()*704,264+random()*542,2,random()*10);
+    }
+    c.restore();
+    block(478,262,44,538,0,across(478,44,'#593318','#a66634','#3f1c0b','#78441e','#402110'));
+    block(126,239,748,23,0,down(239,23,'#a36b3b','#3a210f'));
+    // Mirrored iron scrolls and a central four-petal flower on each sash.
+    function iron(path,w=12) {
+      outline(path,'#2d1b0d',w+3);
+      outline(path,'#23413a',w);
+      c.save(); c.translate(-2,-2);
+      outline(path,'#aeb28b91',2.4);
+      c.restore();
+    }
+    for(const x of [312,688]) {
+      c.save(); c.translate(x,531);
+      for(const s of [-1,1]) {
+        c.save(); c.scale(s,1);
+        iron('M114 -266V265M0 -267V-117M0 117V265');
+        iron('M0 -110C0 -204 110 -240 114 -162C115 -107 55 -116 69 -151');
+        iron('M0 110C0 204 110 240 114 162C115 107 55 116 69 151');
+        c.restore();
+      }
+      for(let j=0;j<4;j++) {
+        iron('M0 0C-113 -145 113 -145 0 0',10);
+        c.rotate(PI/2);
+      }
+      oval(0,0,21,21,bronze(-21,42));
+      c.restore();
+    }
+    // Hand-drawn 春 on red paper keeps the same brush strokes in every locale.
+    shape('M500 415L601 516L500 617L399 516Z',down(415,201,'#ec4f23','#b8130c','#831008'));
+    outline('M500 425L591 516L500 607L409 516Z','#ffaf50',3);
+    outline('M466 480L532 477M467 497L531 494M448 515L550 511M503 458Q495 518 452 536M511 511Q530 532 549 538M478 531L479 569M478 532L522 530L520 568M480 548L518 546M480 566L519 564','#ffda77',8);
+    // Speckled terrazzo ledge with a terracotta pot of red flowers.
+    block(21,803,958,109,9,down(803,109,'#d6b381','#8d816b','#6a6254','#493e35'));
+    for(let i=0;i<1903;i++) {
+      const x=26+random()*948,y=811+random()*95;
+      oval(x,y,1+random()*5,1+random()*3,random()>.5?'#f9efbe63':'#2e151577');
+    }
+    outline('M29 828H972','#dfc8a7a1',5);
+    oval(251,809,128,13,'#31170a7d');
+    for(let i=0;i<26;i++) {
+      c.save(); c.translate(243,705);
+      c.rotate((random()-.5)*2.8);
+      const h=59+random()*110;
+      outline('M0 0V-'+h,'#414321',5);
+      c.translate(0,-h);
+      shape('M0 45Q-62 -1 0 -55Q58 -22 0 45',across(-28,56,'#2b361e','#779032','#344b1d','#1c321b'));
+      outline('M0 34V-42','#a8b45377',3);
+      c.restore();
+    }
+    for(const [x,y] of [[153,597],[229,523],[319,563],[247,612]]) {
+      for(let i=0;i<5;i++) {
+        oval(x+19*cos(1.257*i),y+19*sin(1.257*i),17,16,down(y-29,60,'#ff7851','#d92a17','#9e1012'));
+      }
+      oval(x,y,8,8,'#ffcd44');
+    }
+    const clay=across(142,201,'#592411','#c35f32','#dc8350','#942f16','#4e2214');
+    shape('M151 702H331L313 795Q311 821 169 805Z',clay);
+    block(140,679,204,41,8,clay);
+    outline('M148 685H336','#ffbe8d92',5);
+    outline('M157 723H325','#4a1e1296',8);
   }
 
   function stones() {
@@ -730,7 +1018,7 @@ function renderLamp(canvas, model, color, includeFlame=true) {
     }
   }
 
-  const draw = {moon,mushroom,paper,linen,candle,arch,stones,edison,crescent,ghost,cabin,crystal,cat,lantern};
+  const draw = {moon,mushroom,paper,linen,candle,bunny,toast,fireplace,oldhouse,stones,edison,crescent,ghost,cabin,crystal,cat,lantern};
   draw[model]();
   c.restore();
   const pixels = c.getImageData(0,0,size,canvas.height);

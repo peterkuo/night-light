@@ -25,7 +25,7 @@ try {
 const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
 
-// The glass stays still. Only the flame and its reflected light are animated.
+// Reuse one overlay for moving flames and reflected light.
 const flame = el('flame');
 const fire = flame.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,7 +35,8 @@ function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
   fire.save();
   fire.scale(flame.width/1000,flame.height/1100);
-  drawFlame(fire,time,state.color);
+  if (state.model === 'fireplace') drawFireplace(fire,time,state.color);
+  else drawFlame(fire,time,state.color);
   fire.restore();
 }
 
@@ -48,7 +49,7 @@ function animateFire(now) {
 }
 
 function syncFire() {
-  const active = state.on && state.model === 'candle' && !document.hidden;
+  const active = state.on && (state.model === 'candle' || state.model === 'fireplace') && !document.hidden;
   flame.hidden = !active;
   if (!active || still.matches) {
     if (frame) cancelAnimationFrame(frame);

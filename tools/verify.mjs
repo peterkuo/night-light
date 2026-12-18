@@ -100,11 +100,17 @@ test('lamp styles are localized and older settings retain their light', () => {
   const {bases} = createRequire(import.meta.url)('../lamp.js');
   assert.equal(restore({color:'amber',brightness:18}, 0).model,'opal');
   assert.equal(restore({model:'toString'}, 0).model,'opal');
-  assert.equal(Object.keys(bases).length,15);
+  assert.equal(Object.keys(bases).length,18);
   for (const key of Object.keys(bases)) {
     assert.equal(restore({model:key}, 0).model,key);
     for (const t of Object.values(messages)) assert.ok(t[key]?.trim());
   }
+});
+
+test('retired arch falls back to opal and keeps the saved settings', () => {
+  const saved = {model:'arch',on:true,brightness:27,color:'amber',end:1234};
+  assert.deepEqual(restore(saved,10),{...saved,model:'opal'});
+  for (const t of Object.values(messages)) assert.ok(!Object.hasOwn(t,'arch'));
 });
 
 test('flame tip moves to both sides smoothly within the glass', () => {
