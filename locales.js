@@ -38,7 +38,9 @@ const messages = {
     "crescent": "Crescent moon",
     "ghost": "Little ghost",
     "cabin": "Wooden cottage",
-    "crystal": "Crystal ball"
+    "crystal": "Snow castle",
+    "cat": "Sleeping cat",
+    "lantern": "Camping lantern"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -77,7 +79,9 @@ const messages = {
     "crescent": "彎月燈",
     "ghost": "小幽靈燈",
     "cabin": "小木屋燈",
-    "crystal": "水晶球燈"
+    "crystal": "雪地城堡水晶球",
+    "cat": "瞌睡貓燈",
+    "lantern": "露營提燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -116,7 +120,9 @@ const messages = {
     "crescent": "弯月灯",
     "ghost": "小幽灵灯",
     "cabin": "小木屋灯",
-    "crystal": "水晶球灯"
+    "crystal": "雪地城堡水晶球",
+    "cat": "瞌睡猫灯",
+    "lantern": "露营提灯"
   },
   "ja": {
     "name": "日本語",
@@ -155,7 +161,9 @@ const messages = {
     "crescent": "三日月",
     "ghost": "おばけ",
     "cabin": "小さな木の家",
-    "crystal": "水晶玉"
+    "crystal": "雪のお城",
+    "cat": "おやすみ猫",
+    "lantern": "キャンプランタン"
   },
   "ko": {
     "name": "한국어",
@@ -194,7 +202,9 @@ const messages = {
     "crescent": "초승달",
     "ghost": "꼬마 유령",
     "cabin": "통나무집",
-    "crystal": "수정구슬"
+    "crystal": "눈 내린 성",
+    "cat": "자는 고양이",
+    "lantern": "캠핑 랜턴"
   },
   "es": {
     "name": "Español",
@@ -233,7 +243,9 @@ const messages = {
     "crescent": "Luna creciente",
     "ghost": "Fantasmita",
     "cabin": "Cabaña",
-    "crystal": "Bola de cristal"
+    "crystal": "Castillo nevado",
+    "cat": "Gato dormido",
+    "lantern": "Farol de camping"
   },
   "pt": {
     "name": "Português",
@@ -272,7 +284,9 @@ const messages = {
     "crescent": "Lua crescente",
     "ghost": "Fantasminha",
     "cabin": "Cabana",
-    "crystal": "Bola de cristal"
+    "crystal": "Castelo de neve",
+    "cat": "Gato dormindo",
+    "lantern": "Lampião de camping"
   },
   "fr": {
     "name": "Français",
@@ -311,7 +325,9 @@ const messages = {
     "crescent": "Croissant de lune",
     "ghost": "Petit fantôme",
     "cabin": "Chalet",
-    "crystal": "Boule de cristal"
+    "crystal": "Château enneigé",
+    "cat": "Chat endormi",
+    "lantern": "Lanterne de camping"
   },
   "de": {
     "name": "Deutsch",
@@ -350,7 +366,9 @@ const messages = {
     "crescent": "Mondsichel",
     "ghost": "Kleiner Geist",
     "cabin": "Holzhütte",
-    "crystal": "Kristallkugel"
+    "crystal": "Schneeschloss",
+    "cat": "Schlafende Katze",
+    "lantern": "Campinglaterne"
   },
   "it": {
     "name": "Italiano",
@@ -389,7 +407,9 @@ const messages = {
     "crescent": "Luna crescente",
     "ghost": "Fantasmino",
     "cabin": "Baita",
-    "crystal": "Sfera di cristallo"
+    "crystal": "Castello innevato",
+    "cat": "Gatto che dorme",
+    "lantern": "Lanterna da campo"
   },
   "ru": {
     "name": "Русский",
@@ -428,7 +448,9 @@ const messages = {
     "crescent": "Полумесяц",
     "ghost": "Привидение",
     "cabin": "Домик",
-    "crystal": "Хрустальный шар"
+    "crystal": "Снежный замок",
+    "cat": "Спящий кот",
+    "lantern": "Походный фонарь"
   },
   "tr": {
     "name": "Türkçe",
@@ -467,7 +489,9 @@ const messages = {
     "crescent": "Hilal",
     "ghost": "Küçük hayalet",
     "cabin": "Ahşap kulübe",
-    "crystal": "Kristal küre"
+    "crystal": "Karlı şato",
+    "cat": "Uyuyan kedi",
+    "lantern": "Kamp feneri"
   },
   "ar": {
     "name": "العربية",
@@ -506,7 +530,9 @@ const messages = {
     "crescent": "هلال",
     "ghost": "شبح صغير",
     "cabin": "كوخ خشبي",
-    "crystal": "كرة بلورية"
+    "crystal": "قلعة الثلج",
+    "cat": "قطة نائمة",
+    "lantern": "فانوس التخييم"
   },
   "hi": {
     "name": "हिन्दी",
@@ -545,7 +571,9 @@ const messages = {
     "crescent": "चाँद का टुकड़ा",
     "ghost": "नन्हा भूत",
     "cabin": "लकड़ी का घर",
-    "crystal": "क्रिस्टल की गेंद"
+    "crystal": "बर्फ़ीला महल",
+    "cat": "सोती बिल्ली",
+    "lantern": "कैंप लालटेन"
   },
   "bn": {
     "name": "বাংলা",
@@ -584,7 +612,9 @@ const messages = {
     "crescent": "বাঁকা চাঁদ",
     "ghost": "ছোট ভূত",
     "cabin": "কাঠের ঘর",
-    "crystal": "স্ফটিকের গোলক"
+    "crystal": "তুষারের দুর্গ",
+    "cat": "ঘুমন্ত বিড়াল",
+    "lantern": "ক্যাম্পের লণ্ঠন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -623,7 +653,9 @@ const messages = {
     "crescent": "Bulan sabit",
     "ghost": "Hantu kecil",
     "cabin": "Pondok kayu",
-    "crystal": "Bola kristal"
+    "crystal": "Istana salju",
+    "cat": "Kucing tidur",
+    "lantern": "Lentera kemah"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -662,7 +694,9 @@ const messages = {
     "crescent": "Trăng khuyết",
     "ghost": "Ma nhỏ",
     "cabin": "Nhà gỗ",
-    "crystal": "Cầu pha lê"
+    "crystal": "Lâu đài tuyết",
+    "cat": "Mèo ngủ",
+    "lantern": "Đèn cắm trại"
   },
   "th": {
     "name": "ไทย",
@@ -701,7 +735,9 @@ const messages = {
     "crescent": "จันทร์เสี้ยว",
     "ghost": "ผีน้อย",
     "cabin": "กระท่อมไม้",
-    "crystal": "ลูกแก้วคริสตัล"
+    "crystal": "ปราสาทหิมะ",
+    "cat": "แมวหลับ",
+    "lantern": "ตะเกียงแคมป์"
   }
 };
 

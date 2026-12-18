@@ -84,7 +84,7 @@ option { color: #f6eadd; background: #27211d }
   bottom: 10%; width: 205vw; height: 120vh;
   opacity: min(1, var(--level) * 1.45);
   background:
-    radial-gradient(ellipse calc(var(--size) * .74) calc(var(--size) * .70) at 50% calc(100% - var(--size) * .38),
+    radial-gradient(ellipse calc(var(--size) * .74) calc(var(--size) * .70) at 50% calc(100% - var(--size) * var(--source,.38)),
       rgb(var(--tint) / .99) 16%, rgb(var(--tint) / .42) 56%, rgb(var(--tint) / .08) 82%, transparent 100%),
     radial-gradient(ellipse calc(var(--size) * 1.62 * var(--spread)) calc(var(--size) * 1.85 * var(--spread)) at 50% calc(100% - var(--size) * .42),
       rgb(var(--tint) / .70), rgb(var(--tint) / .18) 46%, transparent 94%), #1a1513;
@@ -109,7 +109,7 @@ option { color: #f6eadd; background: #27211d }
   background: radial-gradient(ellipse, #140802 33%, #271104c9 48%, transparent 70%);
 }
 #flame {
-  position: absolute; top: 10.869565%; left: 20%; width: 60%; height: 54.347826%;
+  position: absolute; top: 0; left: 0; width: 100%; height: 119.565217%;
   opacity: var(--intensity); transition: opacity var(--fade);
 }
 #glass { top: 0; width: 100%; height: 100%; opacity: var(--intensity) }
@@ -206,7 +206,6 @@ pre { white-space: pre-wrap }
 #modelName { font-weight: 500; color: #ffcf95 }
 #models { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px }
 #models button { grid-column: span 2 }
-#models button:nth-child(6), #models button:nth-child(10) { grid-column: 2 / span 2 }
 #models button {
   background: radial-gradient(ellipse at center,#5a3e28,#181310);
   height: clamp(44px, 7.65dvh, 62px); border-radius: 13px;
@@ -218,7 +217,23 @@ body:has(#panel[open]) header { display: none }
 #lamp[data-model="linen"], #lamp[data-model="candle"], #lamp[data-model="mushroom"] { --source: .52 }
 #lamp[data-model="linen"] .table { filter: brightness(1.32) }
 #lamp[data-model="edison"] .light, #lamp[data-model="crystal"] .light { opacity: min(.84,var(--level) * 1.23) }
-#lamp[data-model="edison"] { --source: .5 }
+#lamp[data-model="edison"] { --source: .51 }
+#lamp[data-model="edison"] .light { opacity: min(.78,var(--level) * 1.03) }
+#lamp[data-model="crystal"] .light { opacity: min(.68,var(--level) * .93) }
+#lamp[data-model="cat"] .shadow { width: 145% }
+@media (orientation:portrait) {
+  /* Fit the visible glass and base, leaving room for the switch and tabletop. */
+  body:not(:has(#panel[open])) #lamp[data-model="edison"] {
+    --size: min(var(--span) * 1.39, var(--room) * .76, 952px);
+    --foot: calc(var(--room) * .128);
+  }
+  body:not(:has(#panel[open])) #lamp:is([data-model="candle"],[data-model="lantern"]) {
+    --size: min(var(--span) * 1.12, var(--room) * .75, 900px);
+  }
+  body:not(:has(#panel[open])) #lamp:is([data-model="crystal"],[data-model="moon"]) {
+    --size: min(var(--span) * 1.045, var(--room) * .75, 870px);
+  }
+}
 #lamp[data-model="candle"] .light { opacity: min(.84, var(--level) * 1.25) }
 #lamp[data-model="candle"] .table { filter: brightness(.84) }
 body:has(#panel[open]) #lamp {

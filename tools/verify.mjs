@@ -100,7 +100,7 @@ test('lamp styles are localized and older settings retain their light', () => {
   const {bases} = createRequire(import.meta.url)('../lamp.js');
   assert.equal(restore({color:'amber',brightness:18}, 0).model,'opal');
   assert.equal(restore({model:'toString'}, 0).model,'opal');
-  assert.equal(Object.keys(bases).length,13);
+  assert.equal(Object.keys(bases).length,15);
   for (const key of Object.keys(bases)) {
     assert.equal(restore({model:key}, 0).model,key);
     for (const t of Object.values(messages)) assert.ok(t[key]?.trim());

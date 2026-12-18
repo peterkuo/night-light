@@ -25,7 +25,7 @@ try {
 const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
 
-// The glass stays still. Only the part of the canvas near the wick is animated.
+// The glass stays still. Only the flame and its reflected light are animated.
 const flame = el('flame');
 const fire = flame.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,8 +34,7 @@ let frame = 0, lastPaint = 0;
 function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
   fire.save();
-  fire.scale(flame.width/600,flame.height/500);
-  fire.translate(-200,-100);
+  fire.scale(flame.width/1000,flame.height/1100);
   drawFlame(fire,time,state.color);
   fire.restore();
 }
