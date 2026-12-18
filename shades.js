@@ -48,10 +48,10 @@ function bowlReflections(ctx,light,edge,core,energy,{lean,bend,height}) {
   }
 }
 
-// Narrow the flame as it stretches and let
-// the tip curl independently of the fuller, hotter lower part.
-function drawWickFlame(ctx,light,{lean,bend,height}) {
-  const tip=lean*.89, h=height*.74;
+// Only the tip and waist follow the draft. Keep the ember on the wick.
+function drawWickFlame(ctx,light,{lean,bend,height},roundCup) {
+  const tip=lean*.89;
+  const h=roundCup ? height*.74 : 23+candleGlass.wick-candleTip(height);
   const waist=bend*.68+lean*.18;
   const flame=ctx.createLinearGradient(0,23-h,0,23);
   for (const [at,tone] of [
@@ -61,7 +61,7 @@ function drawWickFlame(ctx,light,{lean,bend,height}) {
   ctx.fillStyle=flame;
   // Build a soft edge without a full-canvas blur on each frame.
   for (let width=46; width>=24; width-=2) {
-    const r=width*195/h;
+    const r=width*(roundCup ? 195 : 360)/h;
     ctx.globalAlpha=(50-width)*.014;
     ctx.beginPath();
     ctx.moveTo(0,23);
@@ -72,9 +72,14 @@ function drawWickFlame(ctx,light,{lean,bend,height}) {
     ctx.fill();
   }
   ctx.globalAlpha=1;
-  light(waist*.73,-46,30,64,'255,255,245',.98);
+  light(waist*.73,roundCup ? -46 : -94,30,roundCup ? 64 : 117,'255,255,245',.98);
   light(0,9,19,28,'73,40,41',.78);
   light(0,0,9,8,'255,88,8',.97);
+}
+
+function candleTip(height) {
+  // A gentle variation around 80% of the inside height.
+  return candleGlass.tip-(height-263)*.86;
 }
 
 function drawFlame(ctx,time,color,roundCup=false) {
@@ -110,21 +115,23 @@ function drawFlame(ctx,time,color,roundCup=false) {
     ctx.globalCompositeOperation='source-over';
     ctx.translate(500,691);
   } else {
-    light(500+drift,473,303,292,edge,.51*energy);
-    light(500+drift,475,131,193,edge,.68*energy);
-    light(500+drift,483,73,152,core,.48*energy);
+    const {pool,wick}=candleGlass;
+    const center=wick*.6+candleTip(height)*.4;
+    light(500+drift,center,322,352,edge,.46*energy);
+    light(500+drift,center,157,259,edge,.69*energy);
+    light(500+drift,center+18,95,209,core,.48*energy);
     // Opposite walls of the curved glass catch different parts of the flame.
     for(const side of [-1,1]) {
       const x=500+side*259-drift*.74;
       const brightness=(.44+side*lean*.0028)*energy;
-      light(x,462+side*bend,35,148,edge,brightness);
-      light(x,462+side*bend,10,116,core,brightness*1.7);
-      light(x+side*18,465,4,104,core,brightness*.94);
+      light(x,center+side*bend,35,169,edge,brightness);
+      light(x,center+side*bend,10,134,core,brightness*1.7);
+      light(x+side*18,center,4,121,core,brightness*.94);
       light(x,80+side*4,57,6,core,brightness);
       // Narrow, reversed images of the flame in the two curved glass surfaces.
       ctx.save();
-      ctx.translate(x,530+side*bend*.5);
-      ctx.scale(.24,-.64);
+      ctx.translate(x,center+76+side*bend*.5);
+      ctx.scale(.27,-.88);
       ctx.beginPath();
       ctx.moveTo(0,0);
       ctx.bezierCurveTo(-66,16,-14-bend,155,-lean,height*.89);
@@ -138,19 +145,18 @@ function drawFlame(ctx,time,color,roundCup=false) {
       ctx.restore();
       light(x-drift,747,39,93,edge,brightness*.64);
     }
-    light(500+drift,617,157,25,edge,.48*energy);
-    light(500+drift*.5,620,38,9,core,.66*energy);
+    light(500+drift,pool,163,24,edge,.46*energy);
+    light(500+drift*.5,pool+4,46,9,core,.71*energy);
     light(500+drift*1.2,721,86,125,edge,.19*energy);
     light(500+drift,879,80,9,core,.42*energy);
     light(500+drift*2.3,970,296,105,edge,.34*energy);
     ctx.globalCompositeOperation='source-over';
-    light(500-lean*.74,613,40,10,'70,29,9',.48);
-    light(500+lean*.48,619,15,9,core,.93);
-    // The lower wax pool is at y=620 and its cotton wick ends at y=551.
-    ctx.translate(500,551);
-    ctx.scale(1.04,1.12);
+    light(500-lean*.63,pool,34,6,'70,29,9',.36);
+    light(500+lean*.48,pool+5,15,7,core,.93);
+    ctx.translate(501,wick);
+    ctx.scale(1.36,1);
   }
-  drawWickFlame(ctx,light,pose);
+  drawWickFlame(ctx,light,pose,roundCup);
   ctx.restore();
 }
 
@@ -240,12 +246,40 @@ const silhouettes = {
   opal:[39,87,1205,1214], paper:[49,138,1203,1193], linen:[169,23,1085,1235],
   mushroom:[45,57,1199,1216], stones:[72,58,1181,1210],
   edison:[366,9,886,1237], lantern:[320,10,929,1242], votive:[64,139,1187,1166],
-  candle:[207,23,1047,1233], fireplace:[16,84,1238,1198],
+  candle:[202,17,1051,1235], fireplace:[16,84,1238,1198],
   oldhouse:[89,34,1164,1218], cabin:[11,48,1243,1212], crystal:[95,7,1152,1246],
   moon:[61,18,1173,1239], crescent:[143,48,1085,1220],
   bunny:[280,9,939,1244], cat:[27,171,1217,1119], bear:[159,32,1026,1224],
   ghost:[117,113,1131,1169], toast:[99,56,1143,1211]
 };
+
+// Measure the interior at the centre of the elliptical rim and floor, excluding
+// the thick foot. Source landmarks are in pixels, lamp coordinates in 1000x920.
+const candleGlass = (() => {
+  const [,top,,bottom]=silhouettes.candle;
+  const scale=900/(bottom-top);
+  const y=px=>915+(px-bottom)*scale;
+  const rim=y(72), floor=y(1076);
+  const level=fraction=>floor-(floor-rim)*fraction;
+  const edge=level(.40), pool=level(.30);
+  const wick=pool-(pool-edge)*(829-765)/(829-680);
+  return {rim,floor,edge,pool,wick,tip:level(.80)};
+})();
+
+// Fit the wax shoulders and liquid pool independently. Snap shared edges to
+// physical pixels so there is no hairline gap even on the tiny thumbnails.
+function drawCandleGlass(ctx,image,x,y,scale) {
+  const {rim,floor,edge,pool}=candleGlass;
+  const rows=[[0,y],[72,rim],[680,edge],[829,pool],[1076,floor],
+    [image.naturalHeight,y+image.naturalHeight*scale]];
+  const unit=ctx.canvas.height/920;
+  const snap=value=>Math.round(value*unit)/unit;
+  const w=image.naturalWidth;
+  for (let i=1;i<rows.length;i++) {
+    const [from,a]=rows[i-1], [to,b]=rows[i];
+    ctx.drawImage(image,0,from,w,to-from,x,snap(a),w*scale,snap(b)-snap(a));
+  }
+}
 
 // Shift mostly the illuminated surfaces. Retain the grain and dark hardware.
 // The original photographic warm finish needs no readback or processing.
@@ -285,8 +319,9 @@ function renderLamp(canvas,model,color,includeFlame=true) {
   ctx.save();
   ctx.scale(canvas.width/1000,canvas.height/920);
   ctx.imageSmoothingQuality='high';
-  ctx.drawImage(image,500-(left+right)*scale/2,915-bottom*scale,
-    image.naturalWidth*scale,image.naturalHeight*scale);
+  const x=500-(left+right)*scale/2, y=915-bottom*scale;
+  if (model==='candle') drawCandleGlass(ctx,image,x,y,scale);
+  else ctx.drawImage(image,x,y,image.naturalWidth*scale,image.naturalHeight*scale);
   tintLamp(ctx,color);
   // On the main lamp these run separately, leaving the product image still.
   if (includeFlame) flames[model]?.(ctx,0,color);

@@ -1,10 +1,10 @@
 # webNightLight
 
-[Open the local preview](http://127.0.0.1:4884/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
+[Open the local preview](http://127.0.0.1:4885/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
-The 20 lamp thumbnails are arranged by style. Bedside designs include fluted glass, paper, pleated linen, a glass mushroom and glowing pebbles. The next group includes a filament bulb, a vintage lantern, a tea light in a round glass bowl, a tall glass candle with a low wax level and a brick fireplace. The Taiwanese window, wooden cottage and snow globe lead into the full moon and crescent. The moon bunny, sleeping cat, sleepy bear, ghost and toast are together at the end. On a small screen, swipe up within the thumbnails to see more lamps.
+The 20 lamp thumbnails are arranged by style. Bedside designs include fluted glass, paper, pleated linen, a glass mushroom and glowing pebbles. The next group includes a filament bulb, a vintage lantern, a tea light in a round glass bowl, a tall glass candle with a recessed pool of melted wax and a brick fireplace. The Taiwanese window, wooden cottage and snow globe lead into the full moon and crescent. The moon bunny, sleeping cat, sleepy bear, ghost and toast are together at the end. On a small screen, swipe up within the thumbnails to see more lamps.
 
 Both candle flames sway gently, casting moving reflections on the glass, wax and tabletop. In the round bowl, the curved walls catch two slender, inverted reflections of the flame. In the fireplace, flames sway independently above the logs and cast a changing glow on the hearth. All three animations stay still when your device requests reduced motion and stop when the page is hidden or the light is off.
 
@@ -36,7 +36,7 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/offline.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs 4884
+node tools/preview.mjs 4885
 ```
 
 The 20 transparent WebP images in `lamps/` are included in the web cache and the standalone copy. If you change a lamp, check the silhouette bounds and flame alignment in `shades.js`. Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.

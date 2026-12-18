@@ -227,3 +227,29 @@ test('light groups stay adjacent and each image has measured bounds', () => {
   assert.deepEqual(restore(old,10), {...old,model:'opal'});
   for(const [l,t,r,b] of Object.values(bounds)) assert.ok(l>=0 && t>=0 && r>l && b>t);
 });
+
+test('tall candle measures wax and flame from the inside floor to the rim', () => {
+  const {candleGlass, candleTip, flamePose, drawCandleGlass} = runInNewContext(
+    read('shades.js') + '\n({candleGlass, candleTip, flamePose, drawCandleGlass})'
+  );
+  const {floor, rim, pool, wick} = candleGlass;
+  const level = y => (floor-y)/(floor-rim);
+  assert.ok(0 < rim && rim < wick && wick < pool && pool < floor && floor < 915);
+  // The photo's wax edge and wick base must land on the same levels at any size.
+  for (const height of [92, 773, 1030]) {
+    const rows = new Map();
+    const ctx = {canvas:{height}, drawImage(image,x,sy,w,h,dx,dy) { rows.set(sy,dy); }};
+    const scale = 900/(1235-17);
+    drawCandleGlass(ctx,{naturalWidth:1254,naturalHeight:1254},0,915-1235*scale,scale);
+    for (const [row,target] of [[72,1],[680,.4],[829,.3],[1076,0]]) {
+      assert.ok(Math.abs(level(rows.get(row))-target)*(floor-rim)*height/920 <= .501);
+    }
+  }
+  let sum = 0;
+  for (let i=0; i<1500; i++) {
+    const tip = level(candleTip(flamePose(i/25).height));
+    assert.ok(tip > .775 && tip < .825);
+    sum += tip;
+  }
+  assert.ok(Math.abs(sum/1500-.8) < .001);
+});
