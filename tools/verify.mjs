@@ -279,3 +279,34 @@ test('hearth ash drifts above the arch, cools and fades between flights', () => 
   }
   assert.ok(overArch > 0 && inFirebox > 0);
 });
+
+test('small ash and occasional glowing cinders drift past the arch and fade', () => {
+  const {ashCount, ashFlight, cinderFlight} = runInNewContext(
+    read('shades.js') + '\n({ashCount, ashFlight, cinderFlight})'
+  );
+  for (let i=0;i<ashCount;i++) assert.ok(ashFlight(i,0,0).size < 3.3);
+  const sizes = new Set();
+  for (let cycle=0;cycle<10;cycle++) {
+    let count=0;
+    for (let i=0;i<3;i++) {
+      let previous=0, cooling=false, overArch=false;
+      for (let frame=0;frame<200;frame++) {
+        const p=cinderFlight(i,cycle*8+frame/25);
+        const glow=p?.glow ?? 0;
+        assert.ok(glow >= 0 && glow <= 1);
+        assert.ok(Math.abs(glow-previous) < .07);
+        if (glow < previous) cooling=true;
+        if (cooling) assert.ok(glow <= previous);
+        if (glow > .2 && p.y < 280) overArch=true;
+        previous=glow;
+      }
+      assert.equal(previous,0);
+      if (cooling) {
+        assert.ok(overArch);
+        count++;
+      }
+    }
+    sizes.add(count);
+  }
+  assert.deepEqual([...sizes].sort(),[2,3]);
+});

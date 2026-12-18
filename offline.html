@@ -1706,9 +1706,9 @@ const flames = {
 };
 
 const hearthOpening = 'M189 776V458C303 238 693 238 800 458V776Z';
-const rearLogOutline = 'M185 283H805V682L748 654L743 579Q741 546 708 530L527 596L520 576L303 565Q281 576 284 625L185 668Z';
+const rearLogOutline = 'M185 283H805V707L748 684L743 579Q741 546 708 530L527 596L520 576L303 565Q281 576 284 625L185 710Z';
 
-const ashCount=21;
+const ashCount=16;
 
 // Ash cools and tumbles more slowly than sparks. Only the lightest flakes
 // rise past the arch. Fade both ends of each flight before recycling it.
@@ -1722,8 +1722,8 @@ function ashFlight(i,time,wind) {
     x:500+187*cos(phase)+p*(93*sin(phase*2)+wind*31)+sway*(11+38*p),
     y:630-lift*p*(1.34-.34*p)+7*sin(phase+p*14),
     angle:phase+8*p+1.3*sway,
-    size:5.4+1.9*cos(phase*3),
-    alpha:sin(PI*p)*(.77+.21*cos(phase+19*p)),
+    size:2.4+.85*cos(phase*3),
+    alpha:sin(PI*p)*(.63+.21*cos(phase+19*p)),
     hot:Math.max(0,1-p*1.8)
   };
 }
@@ -1747,11 +1747,125 @@ function drawAsh(c,time,wind) {
   }
 }
 
-// Airflow bends the tips more than the roots. Each tongue also curls at its
-// own rate, with a slower shared draft that moves the light on the hearth.
-function drawFireplace(c,time,color) {
-  const {sin,cos,PI}=Math;
+// A tile of smooth noise at several scales supplies both the rising draft
+// and the finer eddies. Reuse the tile and pixel buffer for every frame.
+function createHearthField() {
+  const canvas=document.createElement('canvas');
+  canvas.width=256;
+  canvas.height=144;
+  const ctx=canvas.getContext('2d');
+  const pixels=ctx.createImageData(canvas.width,canvas.height);
+  const tile=new Float32Array(256*256);
+  let seed=137;
+  for(let step=32;step>=1;step/=2) {
+    const side=256/step;
+    const knots=Float32Array.from({length:side*side},
+      ()=>((seed=Math.imul(seed,16807)) / 2147483648));
+    for(let y=0;y<256;y++) {
+      const a=(y/step|0)*side, b=(a+side)%knots.length;
+      const v=(y%step)/step, fy=v*v*(3-2*v);
+      for(let x=0;x<256;x++) {
+        const l=x/step|0, r=(l+1)%side;
+        const u=(x%step)/step, fx=u*u*(3-2*u);
+        const top=knots[a+l]*(1-fx)+knots[a+r]*fx;
+        const bottom=knots[b+l]*(1-fx)+knots[b+r]*fx;
+        tile[y*256+x]+=(top*(1-fy)+bottom*fy)*step/32;
+      }
+    }
+  }
+  function noise(x,y) {
+    const i=Math.floor(x), j=Math.floor(y);
+    const a=(j&255)*256, b=((j+1)&255)*256, l=i&255, r=(i+1)&255;
+    x-=i; y-=j;
+    return (tile[a+l]*(1-x)+tile[a+r]*x)*(1-y)+(tile[b+l]*(1-x)+tile[b+r]*x)*y;
+  }
+  return {canvas,ctx,pixels,noise};
+}
+
+let hearthField;
+function paintFire(c,time,wind,color,front) {
+  const {canvas,ctx,pixels,noise}=hearthField ??= createHearthField();
+  const {width,height,data}=pixels;
   const [edge,core]=finishes[color];
+  const offset=front ? 117 : 0;
+  const tick=time*(front ? 51 : 61);
+  const pulse=.045*Math.sin(3.4*time+offset)+.025*Math.sin(6.71*time);
+  let index=0;
+  for(let row=0;row<height;row++) {
+    const rise=1-row/height;
+    const y=row*.8+tick;
+    const drift=wind*rise*15;
+    const twist=y*.83+time*3.1+offset;
+    const cooling=rise*(front ? 1.24 : 1.48);
+    for(let col=0;col<width;col++) {
+      const bend=noise(col*.54+offset,twist);
+      const x=col+drift+bend*(6+rise*27);
+      const fuel=noise(x*1.52+offset,y*.44+time*4+10*bend);
+      const wisps=noise(x*3.25+offset,y*1.21+fuel*13);
+      // A broad bed behind the logs and smaller jets through the gaps.
+      const radius=Math.abs((x-128)/128);
+      const plume=front ? Math.abs(x-125)/160 : radius*radius;
+      const heat=.72+pulse-cooling-plume*.5+
+        fuel*.41+wisps*.14+bend*.10;
+      const opacity=Math.min(1,Math.max(0,heat*4.35+.16),row*.15,
+        (height-row)*.06,col*.045,(width-col)*.045);
+      const hot=Math.min(1,Math.max(0,heat*(front ? 1.27 : 1.45)));
+      data[index++]=255-(255-edge[0])*(1-hot);
+      data[index++]=53+(edge[1]-53)*Math.min(1,hot*2)+
+        (core[1]-edge[1])*Math.max(0,hot*2-1);
+      data[index++]=10+(core[2]-10)*hot*hot*hot;
+      data[index++]=opacity*(front ? 214 : 253);
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+  if(front) c.drawImage(canvas,256,406,478,283);
+  else c.drawImage(canvas,200,269,600,420);
+}
+
+// Short, irregular groups of glowing cinders. Slowing the ascent leaves
+// time to cool from gold through red to darkness in front of the arch.
+function cinderFlight(i,time) {
+  const {sin,cos}=Math;
+  const cycle=Math.floor(time/8);
+  const start=cycle*8+.85+.72*sin(3.8*cycle)+i*.29;
+  const p=(time-start)/(3.8+.32*i);
+  if(p<=0 || p>=1 || (i===2 && cycle%2)) return null;
+  const phase=cycle*13.1+i*3.7;
+  const cool=Math.max(0,(p-.4)/.6);
+  return {
+    x:490+155*sin(phase+1)+p*91*cos(phase)+p*36*sin(phase+8*p),
+    y:620-(508+65*cos(phase))*(1-(1-p)**1.54)+6*sin(phase+16*p),
+    angle:.56*sin(phase+10*p),
+    glow:Math.min(1,p*6)*(1-cool*cool*(3-2*cool))
+  };
+}
+
+function drawCinders(c,time) {
+  for(let i=0;i<3;i++) {
+    const particle=cinderFlight(i,time);
+    if(!particle) continue;
+    const {x,y,angle,glow}=particle;
+    c.save();
+    c.translate(x,y);
+    c.rotate(angle);
+    c.globalAlpha=glow;
+    const halo=c.createRadialGradient(0,0,0,0,0,17);
+    halo.addColorStop(0,'#ff9c24f0');
+    halo.addColorStop(.33,'#ff4c0690');
+    halo.addColorStop(1,'#ff360000');
+    c.fillStyle=halo;
+    c.fillRect(-17,-17,34,34);
+    c.fillStyle='rgb(255,'+(47+181*glow)+','+100*glow*glow+')';
+    c.beginPath();
+    c.ellipse(0,0,1.6+glow,2+3*glow,0,0,Math.PI*2);
+    c.fill();
+    c.restore();
+  }
+}
+
+function drawFireplace(c,time,color) {
+  const {sin,cos}=Math;
+  const [edge]=finishes[color];
   const wind=sin(1.87*time)*.68+sin(3.37*time)*.32;
   const heat=.79+.09*sin(time*4.8)+.072*sin(time*7.13)+.05*cos(time*10.7);
   function spill(x,y,w,h,a) {
@@ -1767,72 +1881,28 @@ function drawFireplace(c,time,color) {
   }
   c.save();
   c.clip(new Path2D(hearthOpening));
+  spill(237,591,71,234,heat*.23-wind*.07);
+  spill(756,583,70,234,heat*.23+wind*.07);
   spill(500+wind*51,510,377,339,heat*.36);
   // Follow the upper edges of the two middle logs, leaving the front row
   // visible. The V in the centre lets light through to the coals below.
   c.save();
   c.clip(new Path2D('M190 280H802V708L770 700L766 646L751 625L534 642L522 692L467 668L400 648L253 615L232 631L215 685L190 706Z'));
+  c.save();
+  c.clip(new Path2D(rearLogOutline));
+  paintFire(c,time,wind,color,false);
+  c.restore();
   c.globalCompositeOperation='screen';
-  const backLogs=new Path2D(rearLogOutline);
-  spill(508,587,315,132,.32);
-  for(let i=0;i<9;i++) {
-    const x=277+i*56;
-    const t=time*(3.3+i*.173)+i*4.3;
-    const h=[151,199,222,186,279,235,169,177,142][i]*(1+.14*sin(t)+.07*sin(t*2.36));
-    const tip=wind*37+sin(t*.85)*32+12*sin(2.07*t)+(500-x)*.12;
-    const curl=39*cos(t*.94)+19*sin(t*1.56);
-    c.save();
-    // Split the fire between two depths to keep the upper logs legible.
-    const behind=i%2===0;
-    if (behind) c.clip(backLogs);
-    c.translate(x,behind ? 613-12*cos(i*.79) : 653-17*cos(i*.79));
-    spill(0,-h*.33,122,h*.8,.12);
-    for (const inner of [false,true]) {
-      const width=(inner?34:58)*(1+.20*sin(t+.82));
-      const rise=h*(inner ? .5+.13*sin(1.37*t) : 1);
-      const g=c.createLinearGradient(0,25,0,-rise);
-      g.addColorStop(0,'#f93c0300');
-      g.addColorStop(.18,inner?'#ffdc7bc9':'#ff5903ab');
-      g.addColorStop(.36,inner?'#fffcc9f5':'rgba('+edge+',.78)');
-      g.addColorStop(.64,inner?'rgba('+core+',.52)':'#ff7312c4');
-      g.addColorStop(1,inner?'#fff7b600':'#fa641410');
-      c.fillStyle=g;
-      // Soft boundaries and a thin curling tip around a shared hot core.
-      const layers=inner?6:9;
-      for (let j=0;j<layers;j++) {
-        const depth=j/(layers-1);
-        const w=width*(1.2-depth*.60);
-        const strand=tip+cos(t*1.2)*(depth-.5)*11;
-        c.globalAlpha=(.58+depth*2.8)/layers;
-        c.beginPath();
-        c.moveTo(0,16);
-        c.bezierCurveTo(-w,13,-w+curl*.42,-rise*.25,curl-w*.61,-rise*.47);
-        c.bezierCurveTo(curl-w*.32,-rise*.66,strand-w*.31,-rise*.77,strand,-rise);
-        c.bezierCurveTo(strand-6,-rise*.74,curl+w*.67,-rise*.65,curl+w*.65,-rise*.47);
-        c.bezierCurveTo(w+curl*.94,-rise*.28,w,20,0,16);
-        c.fill();
-      }
-      if(!inner) c.scale(.79,1);
-    }
-    c.restore();
-  }
+  paintFire(c,time,wind,color,true);
   c.restore();
   // Thin pools of firelight between the overlapping logs.
   spill(490+wind*12,692,126,32,heat*.56);
   spill(392,649,72,19,heat*.37);
   spill(640,697,82,15,heat*.49);
   spill(502+wind*28,755,245,34,heat*.34);
-  for(let i=0;i<12;i++) {
-    const p=(time*(.33+i*.021)+i*.618)%1;
-    const x=500+sin(i*13)*209+wind*p*33+15*sin(9*p+i);
-    const y=602-p*(257+sin(i*7)*56);
-    c.globalAlpha=sin(PI*p)**2;
-    spill(x,y,11,17,.58);
-    c.fillStyle='#ffe89e';
-    c.beginPath(); c.ellipse(x,y,2,5,wind*.32,0,PI*2); c.fill();
-  }
   c.restore();
   drawAsh(c,time,wind);
+  drawCinders(c,time);
   spill(495+wind*38,785,368,53,.46*heat);
   spill(500+wind*55,968,421,118,.28*heat);
 }
