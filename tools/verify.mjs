@@ -31,9 +31,11 @@ test('one portable file with same version and full license', () => {
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
 });
 
-test('globe and camp lamp are embedded in the standalone copy', () => {
+test('all selectable lights are embedded and manual updates stay web only', () => {
+  const {bases} = createRequire(import.meta.url)('../lamp.js');
   const html = read('offline.html');
-  for (const model of ['crystal','camp']) {
+  assert.doesNotMatch(html,/id="update"|id="updateStatus"|check-and-update/);
+  for (const model of Object.keys(bases)) {
     const encoded = readFileSync('lamps/'+model+'.webp').toString('base64');
     assert.ok(html.includes('id="art-'+model+'" src="data:image/webp;base64,'+encoded+'"'));
   }
@@ -91,7 +93,7 @@ test('remaining minutes and seconds use the deadline and round up', () => {
   assert.equal(timeLeft(60000,65000),'0:00');
 });
 
-test('all four lamps have distinct light, a base and transparent corners', () => {
+test('the fallback lamp has four tints, a base and transparent corners', () => {
   const colors = new Set();
   for (const key of Object.keys(finishes)) {
     const data = new Uint8ClampedArray(100*92*4);
@@ -135,4 +137,88 @@ test('flame tip moves to both sides smoothly within the glass', () => {
     prior=p;
   }
   assert.ok(left < -25 && right > 25);
+});
+
+test('Help distinguishes manual website updates from fixed offline files', () => {
+  const page = read('index.html');
+  const file = read('offline.html');
+  assert.match(page, /id="update".*data-text="checkUpdate"/);
+  assert.match(page, /data-text="updates"[\s\S]*id="offline"[\s\S]*data-text="fixedVersion"/);
+  assert.match(file, /data-text="fixedVersion"/);
+  assert.doesNotMatch(file, /data-text="updates"|serviceWorker|location\.reload|id="offline"|id="update"|\bfetch\(/);
+  for (const t of Object.values(messages)) {
+    for (const key of ['checking','latest','updated','updateFailed','checkUpdate']) assert.ok(t[key]?.trim());
+    assert.ok(t.updates.includes('HTML') && t.fixedVersion.includes('HTML'));
+  }
+  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
+});
+
+test('a download keeps the blank HTML for the displayed release', async () => {
+  const file = read('offline.html');
+  for (const match of [true,false]) {
+    const link = {href:'./offline.html'};
+    const urls = [];
+    runInNewContext(read('version.js')+'\n'+read('download.js'), {
+      document:{getElementById:()=>link,addEventListener(){}},
+      window:{caches:{}}, navigator:{serviceWorker:{ready:Promise.resolve({scope:'https://example.org/app/'})}},
+      caches:{match:async (url, options) => {
+        assert.equal(options.cacheName, 'webapp:https://example.org/app/:manual');
+        return new Response(match ? file : file.replace(read('version.js').trim(), "const RELEASE = 'other';"));
+      }},
+      URL:{createObjectURL(blob) { urls.push(blob); return 'blob:snapshot'; }}
+    });
+    // Reading a multi-megabyte Blob can span several turns of the event loop.
+    for (let i=0; i<100 && match && !urls.length; i++) {
+      await new Promise(resolve => setTimeout(resolve,10));
+    }
+    assert.equal(link.href, match ? 'blob:snapshot' : './offline.html');
+    if (match) assert.equal(await urls[0].text(), file);
+  }
+});
+
+test('opening and worker replacement keep the installed release until a manual request', async () => {
+  const events = {}, calls = [], replies = [];
+  let online = 2, installed = 2;
+  const version = n => new Response("const RELEASE = 'v00" + n + "';");
+  const cache = {
+    match:async () => version(installed),
+    addAll:async requests => {
+      calls.push('install');
+      assert.ok(requests.length > 5);
+      if (online === 4) throw Error('incomplete download');
+      installed = online;
+    }
+  };
+  const self = {registration:{scope:'https://example.org/app/'},
+    addEventListener(type, fn) { events[type] = fn; }, skipWaiting(){}, clients:{claim(){}}};
+  runInNewContext(read('sw.js'), {self, Request:class {},
+    caches:{open:async () => cache, keys:async () => ['webapp:https://example.org/other/:manual']},
+    fetch:async url => { calls.push(url); return version(online); }});
+  let ready;
+  const event = {waitUntil(p) { ready = p; }, ports:[{postMessage:n => replies.push(n)}]};
+  for (const stage of ['install','activate']) {
+    events[stage](event);
+    await ready;
+  }
+  assert.deepEqual(calls, []);
+  for (online of [2,3,4]) {
+    events.message({...event, data:'check-and-update'});
+    await ready;
+  }
+  assert.deepEqual(calls,['./version.js','./version.js','install','./version.js','install']);
+  assert.deepEqual(replies,[2,3,null]);
+  assert.equal(installed,3);
+});
+
+test('light groups stay adjacent and each image has measured bounds', () => {
+  const {bases} = createRequire(import.meta.url)('../lamp.js');
+  const bounds = runInNewContext(read('shades.js')+'\nsilhouettes');
+  const ids = Object.keys(bases);
+  assert.deepEqual(Object.keys(bounds),ids);
+  for (const group of [['camp','lantern'],['candle','fireplace'],['oldhouse','cabin','crystal'],
+    ['moon','crescent'],['bunny','cat','ghost','toast']]) {
+    const first = ids.indexOf(group[0]);
+    assert.deepEqual(ids.slice(first,first+group.length),group);
+  }
+  for(const [l,t,r,b] of Object.values(bounds)) assert.ok(l>=0 && t>=0 && r>l && b>t);
 });

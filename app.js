@@ -49,7 +49,8 @@ function animateFire(now) {
 }
 
 function syncFire() {
-  const active = state.on && (state.model === 'candle' || state.model === 'fireplace') && !document.hidden;
+  const animated = state.model === 'candle' || state.model === 'fireplace';
+  const active = state.on && animated && el('art-'+state.model).naturalWidth && !document.hidden;
   flame.hidden = !active;
   if (!active || still.matches) {
     if (frame) cancelAnimationFrame(frame);
@@ -175,11 +176,14 @@ for (const key of Object.keys(bases)) {
 // A saved style or a thumbnail can be painted before its image has loaded.
 for (const image of document.querySelectorAll('img[id^="art-"]')) {
   const model = image.id.slice(4);
-  image.addEventListener('load', () => {
+  const refresh = () => {
     if (state.model === model) renderLamp(canvas,model,state.color,false);
     const thumbnail = el(model).querySelector('canvas');
     if (thumbnail) renderLamp(thumbnail,model,'warm');
-  }, {once:true});
+    if (state.model === model) syncFire();
+  };
+  image.addEventListener('load',refresh,{once:true});
+  image.addEventListener('error',refresh,{once:true});
 }
 
 el('settings').onclick = () => {

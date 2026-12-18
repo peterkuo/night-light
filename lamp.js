@@ -8,12 +8,13 @@ const finishes = {
   cool:  [[144,183,235], [240,250,255]]
 };
 
-// Contact-shadow widths relative to the lamp canvas.
+// Settings follow this order. Each row keeps related lights together.
+// The numbers are contact-shadow widths relative to the lamp canvas.
 const bases = {
-  opal:116, crystal:117, camp:110, lantern:105, candle:117,
-  bunny:114, toast:136, fireplace:155, oldhouse:158, edison:119,
-  moon:94, crescent:115, ghost:140, cabin:147, cat:145,
-  mushroom:72, paper:83, linen:99, stones:123
+  opal:116, linen:93, paper:85, mushroom:97, stones:142,
+  camp:110, lantern:85, edison:83, candle:111, fireplace:155,
+  oldhouse:148, cabin:145, crystal:117, moon:90, crescent:113,
+  bunny:93, cat:145, ghost:138, toast:133
 };
 
 function restore(data, now) {
@@ -33,8 +34,7 @@ function timeLeft(end, now) {
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
 
-// Render at a fixed resolution only on first paint and when the tint changes.
-// The icon generator uses the same profile, measured in units of lamp width.
+// Small simplified fluted lamp for the home screen icon and missing artwork.
 function drawLamp(buffer, width, height, color) {
   const [edge, center] = finishes[color];
   const {abs, pow, sqrt, sin, cos, exp, asin, min, max} = Math;

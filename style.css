@@ -114,9 +114,9 @@ option { color: #f6eadd; background: #27211d }
 }
 #glass { top: 0; width: 100%; height: 100%; opacity: var(--intensity) }
 .switch {
-  position: absolute; left: 50%; top: 88.5%; translate: -50% -50%;
+  position: absolute; left: 50%; top: 91%; translate: -50% -50%;
   display: grid; place-items: center;
-  width: 12.5%; aspect-ratio: 1; border-radius: 50%;
+  width: 10%; aspect-ratio: 1; border-radius: 50%;
   color: #fff1bd;
   background: linear-gradient(150deg,#dea971,#9d642f 55%,#c58b4c);
   box-shadow: 0 1px 1px 1px #ffdf9a91, 0 -1px 1px 1px #61350f, inset 0 0 0 2px #663d22, inset 0 3px 2px #ffda9e;
@@ -181,6 +181,10 @@ h3 { font-size: 16px; margin-bottom: 4px }
 footer { padding-top: 16px; border-top: 1px solid #fff2 }
 a, summary { color: #ffd09d; cursor: pointer }
 pre { white-space: pre-wrap }
+#update { max-width: 100%; background: #ffd59c; color: #281b14; padding: 8px 14px; border-radius: 12px }
+#update[hidden] { display: none }
+#update:disabled { opacity: .6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; color: #ffdcaf }
 #durations { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 #durations button, #cancel { background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 15px; min-height: 54px }
 #cancel { width: 100%; margin-top: 12px; color: #ffcf98 }
@@ -236,7 +240,7 @@ body:has(#panel[open]) header { display: none }
     --foot: calc(var(--room) * .128);
   }
   body:not(:has(#panel[open])) #lamp:is([data-model="candle"],[data-model="lantern"],[data-model="bunny"]) {
-    --size: min(var(--span) * 1.12, var(--room) * .75, 900px);
+    --size: min(var(--span) * 1.23, var(--room) * .75, 900px);
   }
   body:not(:has(#panel[open])) #lamp:is([data-model="crystal"],[data-model="moon"]) {
     --size: min(var(--span) * 1.045, var(--room) * .75, 870px);
@@ -300,7 +304,8 @@ body:has(#panel[open]) #lamp {
   #panel { padding-inline: 12px }
   #models { grid-template-columns: repeat(14,minmax(0,1fr)); column-gap: 2px }
   #models button:nth-child(16) { grid-column: span 2 }
-  #models button:nth-child(15) { grid-column: 3 / span 2 }
+  /* 7 + 6 + 6 keeps the two moons together on the last row. */
+  #models button:nth-child(8), #models button:nth-child(14) { grid-column: 2 / span 2 }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --fade: 0s }
