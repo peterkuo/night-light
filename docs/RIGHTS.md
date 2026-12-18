@@ -19,7 +19,16 @@ Use case: product-mockup
 Create a premium photoreal product cutout of ONE glowing snow globe nightlight, isolated entirely on transparent alpha. Centered front view at eye level. Square. Entire object from top to bottom fully visible, almost fills the frame. A beautiful near-perfect sphere of clear pristine crystal with subtle curved white reflection arcs and a fine double glass edge. The sphere sits directly on a low turned dark walnut base with two delicate brass rings, smooth natural wood grain and no ornament. Glass orb much wider than the base. Inside it is a dreamy tactile miniature winter scene at twilight, lovingly handcrafted and realistic. Focal point: a small enchanting illuminated European castle with ivory stone walls, four asymmetrical slender slate-blue snow-capped turrets with pointed roofs, tiny golden finials, glowing honey-gold arched windows and open luminous entrance, an inviting winding path and a few lanterns leading through velvety fresh white snow. Miniature fir trees heavy with snow frame the left and right edges at different depths. Large, clear central castle and a restrained composition that reads at phone size. Soft ambient blue and lavender snowy night sky INSIDE the sphere only, sparse gently suspended tiny sparkling flakes. Warm golden light shines from the castle, spilling over the snow, with gorgeous natural contrast against deep midnight blue. Cozy, peaceful, magical bedside light at night. Sharp luxury product photography, tangible three-dimensional depth. Exterior of sphere and base is perfectly cut out. No ground, no exterior shadow or glow, no surrounding props, no writing, no label, no characters, no watermark.
 ```
 
-### 其餘 19 款
+### lamps/stones.webp
+
+內建 imagegen 生成玫瑰鹽燈，保留透明度並以原尺寸轉為 WebP。沿用舊檔名及設定鍵。
+
+```text
+Use case: product-mockup
+Create one single photorealistic Himalayan pink rock salt bedside lamp, ON, premium product cutout on a truly transparent background. A large natural uncarved solid chunk of translucent rose Himalayan salt, broad stable base with a slightly asymmetric, softly craggy rounded tapering mountain silhouette, about 1.3 times as tall as wide. Distinctive real halite crystal texture, intricate fine granular rough facets, milky white inclusions, a few delicate rose mineral veins, matte raw natural rock edges with tiny crystalline glints. Beautifully luminous from WITHIN as if a warm bulb is inside the salt, bright creamy apricot and honey gold core gently fading into saturated warm peach, coral salmon and dusky pink edges, a beautiful gradient with visible crystalline texture even over the glowing core. Realistic light scattering. Resting flush on a short round turned dark walnut wood disc base with fine wood grain and subtly rounded edges, about eight percent of total height, barely wider than salt. Calm, tactile, cozy and warm. Straight-on eye-level studio photograph, square canvas, entire lamp centered filling the frame with a small margin, fully visible including bottom. Only the object. Genuine transparent alpha cutout. No surrounding glow outside silhouette, no ground or exterior shadow, no cord, no switch, no other objects, no words or markings, no symbols, no toes of light beams, no stacked pebbles, no geometric gemstone cut, no cartoon.
+```
+
+### 其餘 18 款
 
 沿用內建 imagegen，每款先獨立生成，鎢絲燈與壁爐另依原圖調整玻璃及木柴，高玻璃燭杯另以原圖修改蠟面，透明背景。以下共同提示的最後一行接上每款的英文描述。
 
@@ -44,10 +53,6 @@ A beautiful real Japanese washi paper lantern table lamp. Gently flattened spher
 #### lamps/mushroom.webp
 
 Glossy hand-blown Murano mushroom table lamp in translucent warm milky peach and cream glass. Sculptural broad round gently domed mushroom cap with thick rolled lip glowing from within, atop a short chunky softly flaring bell-shaped base. Delicate curved swirling ribbons inside the luminous glossy glass. A single continuous midcentury art glass object. No spots, no face, no metal or wood. Photographic glass highlights and golden edge glow.
-
-#### lamps/stones.webp
-
-A luxury spa nightlight sculpture of THREE plump glowing frosted translucent alabaster river pebbles stacked on top of one another, very smooth low organically asymmetrical flattened ovals with softly rounded edges. Broadest stone rests flat at the bottom, slightly tilted medium pebble in the middle and a small round smooth pebble at top. The three ivory stone shapes each glow from within with a soft warm honey light, fine subtle natural marble veins and shadow where the stones touch, cozy and zen. No pedestal, no leaves or decorative elements.
 
 #### lamps/lantern.webp
 

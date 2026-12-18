@@ -3,43 +3,33 @@
 // Keep the wick fixed while the rising flame bends at different heights.
 function flamePose(time) {
   const {sin,cos} = Math;
-  const draft = .55 + .27*sin(1.43*time) + .18*cos(2.91*time);
+  time *= .58;
+  const draft = .47 + .21*sin(1.43*time) + .14*cos(2.91*time);
   return {
     lean: draft*(41*sin(3.1*time) + 19*sin(5.83*time+.4) + 9*cos(11.7*time)),
-    bend: 13*sin(4.02*time+1.6) + 6*cos(8.1*time),
-    height: 263 + 10*sin(4.9*time+1) + 6*cos(9.35*time) + 3*sin(15.4*time)
+    bend: 10*sin(4.02*time+1.6) + 4*cos(8.1*time),
+    height: 263 + 8*sin(4.9*time+1) + 4*cos(9.35*time) + 2*sin(15.4*time)
   };
 }
 
 // The two walls compress and invert the same flame. The glass is widest
 // near y=515, so the reflected tips sweep inward as they descend.
-function bowlReflections(ctx,light,edge,core,energy,{lean,bend,height}) {
+function bowlReflections(ctx,light,edge,core,energy,texture,{lean,bend,height}) {
   const shift=lean*.52+bend*.38;
   for (const side of [-1,1]) {
     const power=energy*(.61+side*lean*.003);
     const length=height*(.59+side*.035)+side*bend;
-    const tip=-side*24-lean*.51;
     ctx.save();
     ctx.translate(500+side*392-shift*.65,490+side*shift*.53);
     ctx.rotate(side*.24);
     light(0,60,93,168,edge,power*.58);
     light(0,47,32,108,'255,167,53',power*.9);
-    // Feather the curved image and leave a finer glint on the outer surface.
-    const reflection=ctx.createLinearGradient(0,0,0,length);
-    reflection.addColorStop(0,'rgba('+edge+',0)');
-    reflection.addColorStop(.24,'rgba('+core+','+power+')');
-    reflection.addColorStop(.57,'rgba(255,187,74,'+power*.76+')');
-    reflection.addColorStop(1,'rgba('+edge+',0)');
-    ctx.fillStyle=reflection;
-    ctx.globalAlpha=.12;
-    for (let width=25; width>=7; width-=2) {
-      ctx.beginPath();
-      ctx.moveTo(0,0);
-      ctx.bezierCurveTo(-width*1.7,22,-width-bend,length*.56,tip,length);
-      ctx.bezierCurveTo(width-bend,length*.56,width*1.7,22,0,0);
-      ctx.fill();
-    }
-    ctx.globalAlpha=1;
+    // Compress the live flame along the glass and invert its tip.
+    ctx.save();
+    ctx.transform(-.44,0,side*.13,-1,-side*.13*length,length);
+    ctx.globalAlpha=power*.66;
+    ctx.drawImage(texture,-84,0,168,length);
+    ctx.restore();
     light(0,44,8,57,core,power*.76);
     light(23*side+shift*.2,52,6,67,core,power*.98);
     ctx.restore();
@@ -48,33 +38,41 @@ function bowlReflections(ctx,light,edge,core,energy,{lean,bend,height}) {
   }
 }
 
-// Only the tip and waist follow the draft. Keep the ember on the wick.
-function drawWickFlame(ctx,light,{lean,bend,height},roundCup) {
-  const tip=lean*.89;
-  const h=roundCup ? height*.74 : 23+candleGlass.wick-candleTip(height);
-  const waist=bend*.68+lean*.18;
-  const flame=ctx.createLinearGradient(0,23-h,0,23);
-  for (const [at,tone] of [
-    [0,'#ff921100'],[.15,'#ffab31a8'],[.37,'#ffe88b'],[.61,'#fffdea'],
-    [.78,'#ffffed'],[.89,'#ffdc80'],[.96,'#7786f3ad'],[1,'#5c84ed00']
-  ]) flame.addColorStop(at,tone);
-  ctx.fillStyle=flame;
-  // Build a soft edge without a full-canvas blur on each frame.
-  for (let width=46; width>=24; width-=2) {
-    const r=width*(roundCup ? 195 : 360)/h;
-    ctx.globalAlpha=(50-width)*.014;
-    ctx.beginPath();
-    ctx.moveTo(0,23);
-    ctx.bezierCurveTo(-r*.94,21,-r*1.22+waist,-24,waist-r*.76,23-h*.52);
-    ctx.bezierCurveTo(waist-r*.36,23-h*.74,tip-6-bend*.56,23-h*.82,tip,23-h);
-    ctx.bezierCurveTo(tip+7-bend*.56,23-h*.81,waist+r*.36,23-h*.69,waist+r*.76,23-h*.52);
-    ctx.bezierCurveTo(waist+r*1.2,-24,r*.88,21,0,23);
-    ctx.fill();
+// Feed a single flame from a fixed wick. Heat rises through a much gentler
+// flow than the hearth. The base stays blue and the upper edge thins to gold.
+let wickField;
+function wickTexture(time,{lean,bend,height}) {
+  const {canvas,ctx,pixels,noise}=wickField ??= createFlameField(120,216);
+  const {width, height:rows, data}=pixels;
+  const tick=time*28;
+  let index=0;
+  for(let row=0;row<rows;row++) {
+    const rise=1-(row+.5)/rows;
+    const y=row*.43+tick;
+    const draft=noise(52+time*2,y);
+    const axis=lean*.89*rise*rise+bend*Math.sin(rise*Math.PI)*.67+
+      draft*rise*rise*13;
+    const radius=83*Math.sqrt(rise)*(1-rise)**1.04*(263/height);
+    const blue=Math.max(0,1-6.9*rise);
+    const taper=Math.min(1,rise*13,(1-rise)*5.6);
+    for(let col=0;col<width;col++) {
+      const x=(col+.5-width/2)*1.4-axis;
+      const curl=noise(x*.54+102,y*.74+draft*4);
+      const fine=noise(x*1.5+draft*9,y*1.8+curl*7);
+      const flow=curl*.19+fine*.09+draft*.09;
+      const distance=Math.abs(x+rise*rise*flow*17);
+      const body=radius*(1+flow*(.3+rise))-distance;
+      const heat=Math.min(1,Math.max(0,body/24+.39-rise*.47+flow*.48));
+      const intensity=Math.min(1,Math.max(0,body/16+.42));
+      const shadow=Math.max(0,1-rise*5-distance/14);
+      data[index++]=255-197*blue;
+      data[index++]=127+135*Math.sqrt(heat)+flow*30-155*blue;
+      data[index++]=44+204*heat*heat+blue*100;
+      data[index++]=255*taper*intensity*(1-.37*blue)*(1-shadow);
+    }
   }
-  ctx.globalAlpha=1;
-  light(waist*.73,roundCup ? -46 : -94,30,roundCup ? 64 : 117,'255,255,245',.98);
-  light(0,9,19,28,'73,40,41',.78);
-  light(0,0,9,8,'255,88,8',.97);
+  ctx.putImageData(pixels,0,0);
+  return canvas;
 }
 
 function candleTip(height) {
@@ -87,7 +85,8 @@ function drawFlame(ctx,time,color,roundCup=false) {
   const {lean,bend,height}=pose;
   const [edge,core]=finishes[color].map(v=>v.join(','));
   const drift=lean*.38+bend*.53;
-  const energy=.86+.09*Math.sin(time*4.9)+.05*Math.sin(time*7.14+2);
+  const energy=.88+.043*Math.sin(time*2.23)+.024*Math.sin(time*4.11+2);
+  const texture=wickTexture(time,pose);
   const light=(x,y,rx,ry,rgb,power)=>{
     ctx.save();
     ctx.translate(x,y);
@@ -106,7 +105,7 @@ function drawFlame(ctx,time,color,roundCup=false) {
     light(500+drift,603,388,352,edge,.56*energy);
     light(500+drift,608,165,211,'255,134,26',.59*energy);
     light(500+drift,639,85,143,core,.46*energy);
-    bowlReflections(ctx,light,edge,core,energy,pose);
+    bowlReflections(ctx,light,edge,core,energy,texture,pose);
     light(500+drift*.45,730,168,26,core,.61*energy);
     light(500+drift,812,43,82,edge,.49*energy);
     light(500+drift,881,108,12,core,.56*energy);
@@ -131,17 +130,9 @@ function drawFlame(ctx,time,color,roundCup=false) {
       // Narrow, reversed images of the flame in the two curved glass surfaces.
       ctx.save();
       ctx.translate(x,center+76+side*bend*.5);
-      ctx.scale(.27,-.88);
-      ctx.beginPath();
-      ctx.moveTo(0,0);
-      ctx.bezierCurveTo(-66,16,-14-bend,155,-lean,height*.89);
-      ctx.bezierCurveTo(12-lean,161,74,31,0,0);
-      const stripe=ctx.createLinearGradient(0,0,0,height);
-      stripe.addColorStop(0,'rgba('+core+',0)');
-      stripe.addColorStop(.34,'rgba('+core+','+brightness+')');
-      stripe.addColorStop(1,'rgba('+edge+',0)');
-      ctx.fillStyle=stripe;
-      ctx.fill();
+      ctx.scale(-.34,-.88);
+      ctx.globalAlpha=brightness*.71;
+      ctx.drawImage(texture,-84,0,168,height*.89);
       ctx.restore();
       light(x-drift,747,39,93,edge,brightness*.64);
     }
@@ -156,7 +147,10 @@ function drawFlame(ctx,time,color,roundCup=false) {
     ctx.translate(501,wick);
     ctx.scale(1.36,1);
   }
-  drawWickFlame(ctx,light,pose,roundCup);
+  const h=roundCup ? height*.74 : 23+candleGlass.wick-candleTip(height);
+  ctx.drawImage(texture,-84,23-h,168,h);
+  light(0,9,16,26,'73,40,41',.72);
+  light(0,0,8,7,'255,94,10',.98);
   ctx.restore();
 }
 
@@ -209,14 +203,8 @@ function drawAsh(c,time,wind) {
   }
 }
 
-// A tile of smooth noise at several scales supplies both the rising draft
-// and the finer eddies. Reuse the tile and pixel buffer for every frame.
-function createHearthField() {
-  const canvas=document.createElement('canvas');
-  canvas.width=256;
-  canvas.height=144;
-  const ctx=canvas.getContext('2d');
-  const pixels=ctx.createImageData(canvas.width,canvas.height);
+// All three fires sample the same seamless tile at different speeds.
+function createTurbulence() {
   const tile=new Float32Array(256*256);
   let seed=137;
   for(let step=32;step>=1;step/=2) {
@@ -241,12 +229,23 @@ function createHearthField() {
     x-=i; y-=j;
     return (tile[a+l]*(1-x)+tile[a+r]*x)*(1-y)+(tile[b+l]*(1-x)+tile[b+r]*x)*y;
   }
+  return noise;
+}
+
+let turbulence;
+function createFlameField(width,height) {
+  const canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
+  const ctx=canvas.getContext('2d');
+  const pixels=ctx.createImageData(width,height);
+  const noise=turbulence ??= createTurbulence();
   return {canvas,ctx,pixels,noise};
 }
 
 let hearthField;
 function paintFire(c,time,wind,color,front) {
-  const {canvas,ctx,pixels,noise}=hearthField ??= createHearthField();
+  const {canvas,ctx,pixels,noise}=hearthField ??= createFlameField(256,144);
   const {width,height,data}=pixels;
   const [edge,core]=finishes[color];
   const offset=front ? 117 : 0;
@@ -374,7 +373,7 @@ function drawFireplace(c,time,color) {
 // Each tuple is [left, top, right, bottom] in the original WebP.
 const silhouettes = {
   opal:[39,87,1205,1214], paper:[49,138,1203,1193], linen:[169,23,1085,1235],
-  mushroom:[45,57,1199,1216], stones:[72,58,1181,1210],
+  mushroom:[45,57,1199,1216], stones:[167,5,1053,1248],
   edison:[363,6,888,1237], lantern:[320,10,929,1242], votive:[64,139,1187,1166],
   candle:[202,17,1051,1235], fireplace:[14,80,1240,1198],
   oldhouse:[89,34,1164,1218], cabin:[11,48,1243,1212], crystal:[95,7,1152,1246],

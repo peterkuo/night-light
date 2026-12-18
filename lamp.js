@@ -11,7 +11,7 @@ const finishes = {
 // Settings follow this order. Each row keeps related lights together.
 // The numbers are contact-shadow widths relative to the lamp canvas.
 const bases = {
-  opal:116, paper:85, linen:93, mushroom:97, stones:142,
+  opal:116, paper:85, linen:93, mushroom:97, stones:101,
   edison:83, lantern:85, votive:113, candle:111, fireplace:155,
   oldhouse:148, cabin:145, crystal:117, moon:90, crescent:113,
   bunny:93, cat:145, bear:126, ghost:138, toast:133

@@ -131,7 +131,7 @@ test('flame tip moves to both sides smoothly within the glass', () => {
     const p = flamePose(i/25);
     assert.ok(p.height >= 244 && p.height <= 282);
     assert.ok(Math.abs(p.lean) < 70 && Math.abs(p.bend) < 20);
-    assert.ok(Math.abs(prior.lean-p.lean) < 20);
+    assert.ok(Math.abs(prior.lean-p.lean) < 6);
     left = Math.min(left,p.lean);
     right = Math.max(right,p.lean);
     prior=p;
@@ -248,7 +248,7 @@ test('tall candle measures wax and flame from the inside floor to the rim', () =
   let sum = 0;
   for (let i=0; i<1500; i++) {
     const tip = level(candleTip(flamePose(i/25).height));
-    assert.ok(tip > .775 && tip < .825);
+    assert.ok(tip > .78 && tip < .82);
     sum += tip;
   }
   assert.ok(Math.abs(sum/1500-.8) < .001);
@@ -309,4 +309,11 @@ test('small ash and occasional glowing cinders drift past the arch and fade', ()
     sizes.add(count);
   }
   assert.deepEqual([...sizes].sort(),[2,3]);
+});
+
+test('pink salt replaces pebbles without resetting an existing lamp or timer', () => {
+  const saved = {model:'stones', on:true, brightness:27, color:'amber', end:1234};
+  assert.deepEqual(restore(saved,10),saved);
+  assert.equal(messages.en.stones,'Pink salt lamp');
+  assert.equal(messages['zh-TW'].stones,'玫瑰鹽燈');
 });

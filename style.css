@@ -226,6 +226,8 @@ pre { white-space: pre-wrap }
 body:has(#panel[open]) header { display: none }
 #lamp[data-model="linen"], #lamp[data-model="mushroom"] { --source: .52 }
 #lamp[data-model="linen"] .table { filter: brightness(1.32) }
+#lamp[data-model="stones"] { --source: .40 }
+#lamp[data-model="stones"] .light { opacity: min(.83, var(--level) * 1.24) }
 #lamp[data-model="fireplace"] .light { opacity: min(.58,var(--level) * .76) }
 #lamp[data-model="edison"] { --source: .51 }
 #lamp[data-model="edison"] .light { opacity: min(.78,var(--level) * 1.03) }
@@ -240,7 +242,7 @@ body:has(#panel[open]) header { display: none }
     --size: min(var(--span) * 1.39, var(--room) * .76, 952px);
     --foot: calc(var(--room) * .128);
   }
-  body:not(:has(#panel[open])) #lamp:is([data-model="candle"],[data-model="lantern"],[data-model="bunny"]) {
+  body:not(:has(#panel[open])) #lamp:is([data-model="candle"],[data-model="lantern"],[data-model="stones"],[data-model="bunny"]) {
     --size: min(var(--span) * 1.23, var(--room) * .75, 900px);
   }
   body:not(:has(#panel[open])) #lamp:is([data-model="crystal"],[data-model="moon"]) {
