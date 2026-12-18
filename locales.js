@@ -44,14 +44,15 @@ const messages = {
     "toast": "Buttered toast",
     "fireplace": "Fireplace",
     "oldhouse": "Vintage Taiwanese window",
-    "camp": "Forest camp lamp",
     "updates": "The website and Home Screen app update only when you choose. Download the offline HTML first to keep this version.",
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "checkUpdate": "Check and update",
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "votive": "Glass tea light",
+    "bear": "Sleepy bear"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -96,14 +97,15 @@ const messages = {
     "toast": "暖呼呼吐司燈",
     "fireplace": "壁爐小夜燈",
     "oldhouse": "臺灣老宅窗景燈",
-    "camp": "森林露營燈",
     "updates": "網站和主畫面版都由你手動更新。想保留這一版，請在更新前下載離線 HTML。",
     "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
     "checkUpdate": "檢查並更新",
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "votive": "薄玻璃圓杯燈",
+    "bear": "睡臉小熊燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -148,14 +150,15 @@ const messages = {
     "toast": "暖烘烘吐司灯",
     "fireplace": "壁炉小夜灯",
     "oldhouse": "台湾老宅窗景灯",
-    "camp": "森林露营灯",
     "updates": "网站和主屏幕版都由你手动更新。想保留此版本，请在更新前下载离线 HTML。",
     "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
     "checkUpdate": "检查并更新",
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "votive": "薄玻璃圆杯灯",
+    "bear": "睡脸小熊灯"
   },
   "ja": {
     "name": "日本語",
@@ -200,14 +203,15 @@ const messages = {
     "toast": "バタートースト",
     "fireplace": "暖炉",
     "oldhouse": "台湾の古民家の窓",
-    "camp": "森のキャンプライト",
     "updates": "ウェブ版とホーム画面のアプリは手動で更新します。今のバージョンを残すには、更新前にオフライン用の HTML をダウンロードしてください。",
     "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
     "checkUpdate": "更新を確認して適用",
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "votive": "薄ガラスのキャンドル",
+    "bear": "おやすみくま"
   },
   "ko": {
     "name": "한국어",
@@ -252,14 +256,15 @@ const messages = {
     "toast": "버터 토스트",
     "fireplace": "벽난로",
     "oldhouse": "대만 옛집 창문",
-    "camp": "숲속 캠핑 램프",
     "updates": "웹사이트와 홈 화면 앱은 직접 업데이트합니다. 현재 버전을 보관하려면 업데이트 전에 오프라인 HTML을 다운로드하세요.",
     "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
     "checkUpdate": "확인 후 업데이트",
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "votive": "유리 티라이트",
+    "bear": "잠자는 아기 곰"
   },
   "es": {
     "name": "Español",
@@ -304,14 +309,15 @@ const messages = {
     "toast": "Tostada con mantequilla",
     "fireplace": "Chimenea",
     "oldhouse": "Ventana antigua de Taiwán",
-    "camp": "Lámpara de camping",
     "updates": "La web y la aplicación de la pantalla de inicio se actualizan manualmente. Para conservar esta versión, descarga el HTML sin conexión antes de actualizar.",
     "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
     "checkUpdate": "Buscar e instalar actualizaciones",
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "votive": "Velita en cristal",
+    "bear": "Osito dormido"
   },
   "pt": {
     "name": "Português",
@@ -356,14 +362,15 @@ const messages = {
     "toast": "Torrada com manteiga",
     "fireplace": "Lareira",
     "oldhouse": "Janela antiga de Taiwan",
-    "camp": "Luz de acampamento",
     "updates": "O site e o app na tela inicial são atualizados manualmente. Para guardar esta versão, baixe o HTML offline antes de atualizar.",
     "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
     "checkUpdate": "Verificar e atualizar",
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "votive": "Vela em copo de vidro",
+    "bear": "Ursinho dormindo"
   },
   "fr": {
     "name": "Français",
@@ -408,14 +415,15 @@ const messages = {
     "toast": "Tartine beurrée",
     "fireplace": "Cheminée",
     "oldhouse": "Fenêtre taïwanaise rétro",
-    "camp": "Lampe de camping",
     "updates": "Le site et l’application sur l’écran d’accueil se mettent à jour manuellement. Pour conserver cette version, téléchargez le fichier HTML hors ligne avant la mise à jour.",
     "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
     "checkUpdate": "Vérifier et mettre à jour",
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "votive": "Photophore en verre",
+    "bear": "Ourson endormi"
   },
   "de": {
     "name": "Deutsch",
@@ -460,14 +468,15 @@ const messages = {
     "toast": "Buttertoast",
     "fireplace": "Kamin",
     "oldhouse": "Altes Fenster aus Taiwan",
-    "camp": "Campinglampe",
     "updates": "Website und Startbildschirm-App werden manuell aktualisiert. Lade vor dem Update die Offline-HTML-Datei herunter, um diese Version zu behalten.",
     "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
     "checkUpdate": "Prüfen und aktualisieren",
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "votive": "Teelicht im Glas",
+    "bear": "Schlafender Bär"
   },
   "it": {
     "name": "Italiano",
@@ -512,14 +521,15 @@ const messages = {
     "toast": "Pane tostato al burro",
     "fireplace": "Caminetto",
     "oldhouse": "Finestra d’epoca di Taiwan",
-    "camp": "Lampada da campeggio",
     "updates": "Il sito e l’app sulla schermata Home si aggiornano manualmente. Per conservare questa versione, scarica il file HTML offline prima di aggiornare.",
     "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
     "checkUpdate": "Verifica e aggiorna",
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "votive": "Lumino in vetro",
+    "bear": "Orsetto assonnato"
   },
   "ru": {
     "name": "Русский",
@@ -564,14 +574,15 @@ const messages = {
     "toast": "Тост с маслом",
     "fireplace": "Камин",
     "oldhouse": "Старинное окно Тайваня",
-    "camp": "Кемпинговая лампа",
     "updates": "Сайт и приложение на главном экране обновляются вручную. Чтобы сохранить эту версию, скачайте автономный HTML-файл до обновления.",
     "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
     "checkUpdate": "Проверить и обновить",
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "votive": "Свеча в стекле",
+    "bear": "Сонный мишка"
   },
   "tr": {
     "name": "Türkçe",
@@ -616,14 +627,15 @@ const messages = {
     "toast": "Tereyağlı tost",
     "fireplace": "Şömine",
     "oldhouse": "Eski Tayvan evi penceresi",
-    "camp": "Kamp lambası",
     "updates": "Web sitesi ve ana ekrandaki uygulama elle güncellenir. Bu sürümü saklamak için güncellemeden önce çevrimdışı HTML dosyasını indirin.",
     "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
     "checkUpdate": "Kontrol et ve güncelle",
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "votive": "Cam mumluk",
+    "bear": "Uykucu ayıcık"
   },
   "ar": {
     "name": "العربية",
@@ -668,14 +680,15 @@ const messages = {
     "toast": "خبز محمص بالزبدة",
     "fireplace": "مدفأة",
     "oldhouse": "نافذة تايوانية قديمة",
-    "camp": "مصباح التخييم",
     "updates": "يُحدَّث الموقع وتطبيق الشاشة الرئيسية يدويًا. للاحتفاظ بهذا الإصدار، نزّل ملف HTML للاستخدام دون اتصال قبل التحديث.",
     "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
     "checkUpdate": "تحقّق وحدّث",
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "votive": "شمعة في كأس زجاجي",
+    "bear": "دب صغير نائم"
   },
   "hi": {
     "name": "हिन्दी",
@@ -720,14 +733,15 @@ const messages = {
     "toast": "मक्खन वाला टोस्ट",
     "fireplace": "अंगीठी",
     "oldhouse": "ताइवान के पुराने घर की खिड़की",
-    "camp": "कैंपिंग लैंप",
     "updates": "वेबसाइट और होम स्क्रीन ऐप को आप खुद अपडेट करते हैं। यह संस्करण रखने के लिए अपडेट से पहले ऑफ़लाइन HTML डाउनलोड करें।",
     "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
     "checkUpdate": "जाँचें और अपडेट करें",
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "votive": "काँच के प्याले में दीया",
+    "bear": "सोता भालू"
   },
   "bn": {
     "name": "বাংলা",
@@ -772,14 +786,15 @@ const messages = {
     "toast": "মাখন টোস্ট",
     "fireplace": "অগ্নিকুণ্ড",
     "oldhouse": "তাইওয়ানের পুরোনো বাড়ির জানালা",
-    "camp": "ক্যাম্পিং বাতি",
     "updates": "ওয়েবসাইট ও হোম স্ক্রিনের অ্যাপ নিজে আপডেট করুন। এই সংস্করণটি রাখতে আপডেটের আগে অফলাইন HTML ডাউনলোড করুন।",
     "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
     "checkUpdate": "যাচাই করে আপডেট করুন",
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "votive": "কাচের পাত্রে প্রদীপ",
+    "bear": "ঘুমন্ত ভালুকছানা"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -824,14 +839,15 @@ const messages = {
     "toast": "Roti panggang mentega",
     "fireplace": "Perapian",
     "oldhouse": "Jendela rumah tua Taiwan",
-    "camp": "Lampu kemah",
     "updates": "Situs dan aplikasi di layar utama diperbarui secara manual. Untuk menyimpan versi ini, unduh HTML offline sebelum memperbarui.",
     "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
     "checkUpdate": "Periksa dan perbarui",
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "votive": "Lilin dalam kaca",
+    "bear": "Beruang mengantuk"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -876,14 +892,15 @@ const messages = {
     "toast": "Bánh mì nướng bơ",
     "fireplace": "Lò sưởi",
     "oldhouse": "Cửa sổ nhà cổ Đài Loan",
-    "camp": "Đèn cắm trại",
     "updates": "Bạn tự cập nhật trang web và ứng dụng trên màn hình chính. Để giữ phiên bản này, hãy tải tệp HTML ngoại tuyến trước khi cập nhật.",
     "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
     "checkUpdate": "Kiểm tra và cập nhật",
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "votive": "Nến trong ly thủy tinh",
+    "bear": "Gấu con ngủ say"
   },
   "th": {
     "name": "ไทย",
@@ -928,14 +945,15 @@ const messages = {
     "toast": "ขนมปังปิ้งทาเนย",
     "fireplace": "เตาผิง",
     "oldhouse": "หน้าต่างบ้านเก่าไต้หวัน",
-    "camp": "โคมไฟแคมป์ปิ้ง",
     "updates": "เว็บไซต์และแอปบนหน้าจอโฮมต้องอัปเดตด้วยตนเอง หากต้องการเก็บเวอร์ชันนี้ไว้ ให้ดาวน์โหลดไฟล์ HTML แบบออฟไลน์ก่อนอัปเดต",
     "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
     "checkUpdate": "ตรวจสอบและอัปเดต",
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "votive": "เทียนในถ้วยแก้ว",
+    "bear": "หมีน้อยหลับปุ๋ย"
   }
 };
 

@@ -4,10 +4,10 @@ const installed = prefix + 'manual';
 const files = [
   './', './index.html', './style.css', './app.js', './lamp.js', './shades.js', './manifest.webmanifest',
   './version.js', './locales.js', './site.js', './download.js', './offline.html', './LICENSE',
-  './lamps/opal.webp', './lamps/linen.webp', './lamps/paper.webp', './lamps/mushroom.webp', './lamps/stones.webp',
-  './lamps/camp.webp', './lamps/lantern.webp', './lamps/edison.webp', './lamps/candle.webp', './lamps/fireplace.webp',
+  './lamps/opal.webp', './lamps/paper.webp', './lamps/linen.webp', './lamps/mushroom.webp', './lamps/stones.webp',
+  './lamps/edison.webp', './lamps/lantern.webp', './lamps/votive.webp', './lamps/candle.webp', './lamps/fireplace.webp',
   './lamps/oldhouse.webp', './lamps/cabin.webp', './lamps/crystal.webp', './lamps/moon.webp', './lamps/crescent.webp',
-  './lamps/bunny.webp', './lamps/cat.webp', './lamps/ghost.webp', './lamps/toast.webp',
+  './lamps/bunny.webp', './lamps/cat.webp', './lamps/ghost.webp', './lamps/toast.webp', './lamps/bear.webp',
   './icons/app-180.png', './icons/app-192.png', './icons/app-512.png'
 ];
 

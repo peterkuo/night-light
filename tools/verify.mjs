@@ -110,7 +110,7 @@ test('lamp styles are localized and older settings retain their light', () => {
   const {bases} = createRequire(import.meta.url)('../lamp.js');
   assert.equal(restore({color:'amber',brightness:18}, 0).model,'opal');
   assert.equal(restore({model:'toString'}, 0).model,'opal');
-  assert.equal(Object.keys(bases).length,19);
+  assert.equal(Object.keys(bases).length,20);
   for (const key of Object.keys(bases)) {
     assert.equal(restore({model:key}, 0).model,key);
     for (const t of Object.values(messages)) assert.ok(t[key]?.trim());
@@ -215,10 +215,15 @@ test('light groups stay adjacent and each image has measured bounds', () => {
   const bounds = runInNewContext(read('shades.js')+'\nsilhouettes');
   const ids = Object.keys(bases);
   assert.deepEqual(Object.keys(bounds),ids);
-  for (const group of [['camp','lantern'],['candle','fireplace'],['oldhouse','cabin','crystal'],
-    ['moon','crescent'],['bunny','cat','ghost','toast']]) {
-    const first = ids.indexOf(group[0]);
-    assert.deepEqual(ids.slice(first,first+group.length),group);
-  }
+  assert.deepEqual(ids, [
+    'opal', 'paper', 'linen', 'mushroom', 'stones',
+    'edison', 'lantern', 'votive', 'candle', 'fireplace',
+    'oldhouse', 'cabin', 'crystal', 'moon', 'crescent',
+    'bunny', 'cat', 'ghost', 'toast', 'bear'
+  ]);
+  for (const lang of Object.values(messages)) assert.ok(!Object.hasOwn(lang,'camp'));
+  const {restore} = createRequire(import.meta.url)('../lamp.js');
+  const old = {model:'camp',on:true,brightness:23,color:'cream',end:500};
+  assert.deepEqual(restore(old,10), {...old,model:'opal'});
   for(const [l,t,r,b] of Object.values(bounds)) assert.ok(l>=0 && t>=0 && r>l && b>t);
 });

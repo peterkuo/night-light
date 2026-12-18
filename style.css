@@ -215,7 +215,6 @@ pre { white-space: pre-wrap }
   overscroll-behavior: contain;
 }
 #models button { grid-column: span 2 }
-#models button:nth-child(16) { grid-column: 2 / span 2 }
 #models button:focus-visible { outline-offset: -3px }
 #models button {
   background: radial-gradient(ellipse at center,#5a3e28,#181310);
@@ -230,7 +229,9 @@ body:has(#panel[open]) header { display: none }
 #lamp[data-model="fireplace"] .light { opacity: min(.58,var(--level) * .76) }
 #lamp[data-model="edison"] { --source: .51 }
 #lamp[data-model="edison"] .light { opacity: min(.78,var(--level) * 1.03) }
-#lamp[data-model="camp"] { --source: .29 }
+#lamp[data-model="votive"] { --source: .21 }
+#lamp[data-model="votive"] .light { opacity: min(.73, var(--level) * 1.04) }
+#lamp[data-model="votive"] .table { filter: brightness(.8) }
 #lamp[data-model="crystal"] .light { opacity: min(.68,var(--level) * .93) }
 #lamp[data-model="cat"] .shadow { width: 145% }
 @media (orientation:portrait) {
@@ -303,9 +304,9 @@ body:has(#panel[open]) #lamp {
   :root { --panel-width: clamp(360px,44vw,408px) }
   #panel { padding-inline: 12px }
   #models { grid-template-columns: repeat(14,minmax(0,1fr)); column-gap: 2px }
-  #models button:nth-child(16) { grid-column: span 2 }
-  /* 7 + 6 + 6 keeps the two moons together on the last row. */
-  #models button:nth-child(8), #models button:nth-child(14) { grid-column: 2 / span 2 }
+  /* 7 + 6 + 7 keeps the two moons together on the last row. */
+  #models button:nth-child(8) { grid-column: 2 / span 2 }
+  #models button:nth-child(14) { grid-column: 1 / span 2 }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --fade: 0s }

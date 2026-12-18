@@ -11,10 +11,9 @@ function flamePose(time) {
   };
 }
 
-function drawFlame(ctx,time,color) {
+function drawFlame(ctx,time,color,roundCup=false) {
   const {lean,bend,height}=flamePose(time);
   const [edge,core]=finishes[color].map(v=>v.join(','));
-  // In the photographed glass the wick runs from y=441 to y=321.
   const tip=349-height*.79;
   const drift=lean*.38+bend*.53;
   const energy=.86+.09*Math.sin(time*4.9)+.05*Math.sin(time*7.14+2);
@@ -32,41 +31,68 @@ function drawFlame(ctx,time,color) {
   };
   ctx.save();
   ctx.globalCompositeOperation='lighter';
-  light(500+drift,263,283,257,edge,.36*energy);
-  light(500+drift,259,108,162,edge,.43*energy);
-  // Opposite walls of the curved glass catch different parts of the flame.
-  for(const side of [-1,1]) {
-    const x=500+side*256-drift*.54;
-    const brightness=(.32+side*lean*.0028)*energy;
-    light(x,265+side*bend,35,148,edge,brightness);
-    light(x,265+side*bend,10,116,core,brightness*1.7);
-    light(x+side*18,264,4,104,core,brightness*.94);
-    light(x,85+side*4,57,6,core,brightness);
-    // Narrow, reversed images of the flame in the two curved glass surfaces.
-    ctx.save();
-    ctx.translate(x,332+side*bend*.5);
-    ctx.scale(.24,-.64);
-    ctx.beginPath();
-    ctx.moveTo(0,0);
-    ctx.bezierCurveTo(-66,16,-14-bend,155,-lean,height*.89);
-    ctx.bezierCurveTo(12-lean,161,74,31,0,0);
-    const stripe=ctx.createLinearGradient(0,0,0,height);
-    stripe.addColorStop(0,'rgba('+core+',0)');
-    stripe.addColorStop(.34,'rgba('+core+','+brightness+')');
-    stripe.addColorStop(1,'rgba('+edge+',0)');
-    ctx.fillStyle=stripe;
-    ctx.fill();
-    ctx.restore();
-    light(x-drift,725,39,132,edge,brightness*.64);
+  if (roundCup) {
+    // The curved bowl catches two slim reflections above the brass tea light.
+    light(500+drift,640,412,360,edge,.58*energy);
+    light(500+drift*.7,644,108,155,core,.45*energy);
+    for (const side of [-1,1]) {
+      const power=(.38+side*lean*.003)*energy;
+      ctx.save();
+      ctx.translate(500+side*399-drift*.43,607+side*bend*.58);
+      ctx.rotate(side*.32);
+      light(0,0,49,120,edge,power);
+      light(0,0,12,81,core,power*1.44);
+      light(18*side,5,5,68,core,power);
+      ctx.restore();
+      light(500+side*233+drift*.6,83,61,6,core,power*.73);
+      light(500+side*244-drift,817,76,19,edge,power);
+    }
+    light(500+drift*.45,730,168,26,core,.51*energy);
+    light(500+drift,812,40,82,edge,.45*energy);
+    light(500+drift,881,108,12,core,.5*energy);
+    light(500+drift*1.9,964,284,111,edge,.39*energy);
+    ctx.globalCompositeOperation='source-over';
+    // Map the flame's bright root to the photographed wick at (500,691).
+    ctx.translate(500,691);
+    ctx.scale(.62,.62);
+    ctx.translate(-500,-321);
+  } else {
+    light(500+drift,263,283,257,edge,.36*energy);
+    light(500+drift,259,108,162,edge,.43*energy);
+    // Opposite walls of the curved glass catch different parts of the flame.
+    for(const side of [-1,1]) {
+      const x=500+side*256-drift*.54;
+      const brightness=(.32+side*lean*.0028)*energy;
+      light(x,265+side*bend,35,148,edge,brightness);
+      light(x,265+side*bend,10,116,core,brightness*1.7);
+      light(x+side*18,264,4,104,core,brightness*.94);
+      light(x,85+side*4,57,6,core,brightness);
+      // Narrow, reversed images of the flame in the two curved glass surfaces.
+      ctx.save();
+      ctx.translate(x,332+side*bend*.5);
+      ctx.scale(.24,-.64);
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.bezierCurveTo(-66,16,-14-bend,155,-lean,height*.89);
+      ctx.bezierCurveTo(12-lean,161,74,31,0,0);
+      const stripe=ctx.createLinearGradient(0,0,0,height);
+      stripe.addColorStop(0,'rgba('+core+',0)');
+      stripe.addColorStop(.34,'rgba('+core+','+brightness+')');
+      stripe.addColorStop(1,'rgba('+edge+',0)');
+      ctx.fillStyle=stripe;
+      ctx.fill();
+      ctx.restore();
+      light(x-drift,725,39,132,edge,brightness*.64);
+    }
+    light(500+drift,447,157,25,edge,.48*energy);
+    light(500+drift*.5,450,38,9,core,.66*energy);
+    light(500+drift*1.2,662,86,160,edge,.19*energy);
+    light(500+drift,879,80,9,core,.42*energy);
+    light(500+drift*2.3,970,296,105,edge,.34*energy);
+    ctx.globalCompositeOperation='source-over';
+    light(500-lean*.74,443,40,10,'70,29,9',.48);
+    light(500+lean*.48,449,15,9,core,.93);
   }
-  light(500+drift,447,157,25,edge,.48*energy);
-  light(500+drift*.5,450,38,9,core,.66*energy);
-  light(500+drift*1.2,662,86,160,edge,.19*energy);
-  light(500+drift,879,80,9,core,.42*energy);
-  light(500+drift*2.3,970,296,105,edge,.34*energy);
-  ctx.globalCompositeOperation='source-over';
-  light(500-lean*.74,443,40,10,'70,29,9',.48);
-  light(500+lean*.48,449,15,9,core,.93);
   ctx.beginPath();
   ctx.moveTo(499,349);
   ctx.bezierCurveTo(417,329,491+bend*1.8,tip+98,500+lean,tip);
@@ -81,6 +107,13 @@ function drawFlame(ctx,time,color) {
   light(500,321,12,11,'255,77,0',.92);
   ctx.restore();
 }
+
+// Share the same renderer between static thumbnails and the live overlay.
+const flames = {
+  candle: drawFlame,
+  votive: (ctx,time,color) => drawFlame(ctx,time,color,true),
+  fireplace: drawFireplace
+};
 
 const hearthOpening = 'M189 776V458C303 238 693 238 800 458V776Z';
 
@@ -158,14 +191,14 @@ function drawFireplace(c,time,color) {
 // inside 1000 x 920 and put the foot on the same tabletop at y=915.
 // Each tuple is [left, top, right, bottom] in the original WebP.
 const silhouettes = {
-  opal:[39,87,1205,1214], linen:[169,23,1085,1235], paper:[49,138,1203,1193],
+  opal:[39,87,1205,1214], paper:[49,138,1203,1193], linen:[169,23,1085,1235],
   mushroom:[45,57,1199,1216], stones:[72,58,1181,1210],
-  camp:[31,6,1218,1245], lantern:[320,10,929,1242], edison:[366,9,886,1237],
+  edison:[366,9,886,1237], lantern:[320,10,929,1242], votive:[64,139,1187,1166],
   candle:[209,25,1045,1233], fireplace:[16,84,1238,1198],
   oldhouse:[89,34,1164,1218], cabin:[11,48,1243,1212], crystal:[95,7,1152,1246],
   moon:[61,18,1173,1239], crescent:[143,48,1085,1220],
   bunny:[280,9,939,1244], cat:[27,171,1217,1119], ghost:[117,113,1131,1169],
-  toast:[99,56,1143,1211]
+  toast:[99,56,1143,1211], bear:[159,32,1026,1224]
 };
 
 // Shift mostly the illuminated surfaces. Retain the grain and dark hardware.
@@ -210,8 +243,7 @@ function renderLamp(canvas,model,color,includeFlame=true) {
     image.naturalWidth*scale,image.naturalHeight*scale);
   tintLamp(ctx,color);
   // On the main lamp these run separately, leaving the product image still.
-  if (includeFlame && model==='candle') drawFlame(ctx,0,color);
-  if (includeFlame && model==='fireplace') drawFireplace(ctx,0,color);
+  if (includeFlame) flames[model]?.(ctx,0,color);
   ctx.restore();
 }
 

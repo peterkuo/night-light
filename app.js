@@ -35,8 +35,7 @@ function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
   fire.save();
   fire.scale(flame.width/1000,flame.height/1100);
-  if (state.model === 'fireplace') drawFireplace(fire,time,state.color);
-  else drawFlame(fire,time,state.color);
+  flames[state.model](fire,time,state.color);
   fire.restore();
 }
 
@@ -49,16 +48,16 @@ function animateFire(now) {
 }
 
 function syncFire() {
-  const animated = state.model === 'candle' || state.model === 'fireplace';
+  const animated = Object.hasOwn(flames,state.model);
   const active = state.on && animated && el('art-'+state.model).naturalWidth && !document.hidden;
   flame.hidden = !active;
   if (!active || still.matches) {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     if (active) renderFire(0);
-  } else if (!frame) {
+  } else {
     renderFire(performance.now()/1000);
-    frame = requestAnimationFrame(animateFire);
+    if (!frame) frame = requestAnimationFrame(animateFire);
   }
 }
 still.addEventListener('change',syncFire);

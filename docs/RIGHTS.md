@@ -6,9 +6,9 @@
 | --- | --- | --- | --- |
 | webapp-kit 的工具、語言偵測、安裝、離線、共用翻譯與寄語 | TaiOne，MIT | 沿用並修改，可商用及再散布，保留著作權與授權全文 | LICENSE、offline.html |
 | 本專案新增的介面、程式、文件、18 語系燈具文字、手繪 SVG 路徑和程式生成燈具、PNG 圖示 | TaiOne，MIT | 以 lamp.js、shades.js 與 tools/icons.mjs 製作燈具合成、調色、燭火和壁爐動態光影、桌面紋理、備援圖形與主畫面圖示，散布同上 | LICENSE、offline.html |
-| 19 款透明燈具圖片 | 以 OpenAI 內建 imagegen 生成，保留原始提示見下方 | lamps/ 下所有圖片，原尺寸轉 WebP 並內嵌於單檔。公開前另核對適用的生成服務條款與商標風險 | 本文件 |
+| 20 款透明燈具圖片 | 以 OpenAI 內建 imagegen 生成，保留原始提示見下方 | lamps/ 下所有圖片，原尺寸轉 WebP 並內嵌於單檔。公開前另核對適用的生成服務條款與商標風險 | 本文件 |
 
-字型由使用者裝置提供。19 張圖片隨專案打包，不從外站載入。沒有內嵌外部字型、音效、追蹤碼或第三方執行套件。Node.js、Git、Edge 與 Playwright 僅用於開發、測試，未打包。設定與到期時間只存於使用者瀏覽器。
+字型由使用者裝置提供。20 張圖片隨專案打包，不從外站載入。沒有內嵌外部字型、音效、追蹤碼或第三方執行套件。Node.js、Git、Edge 與 Playwright 僅用於開發、測試，未打包。設定與到期時間只存於使用者瀏覽器。
 
 ## 素材生成提示
 
@@ -19,14 +19,7 @@ Use case: product-mockup
 Create a premium photoreal product cutout of ONE glowing snow globe nightlight, isolated entirely on transparent alpha. Centered front view at eye level. Square. Entire object from top to bottom fully visible, almost fills the frame. A beautiful near-perfect sphere of clear pristine crystal with subtle curved white reflection arcs and a fine double glass edge. The sphere sits directly on a low turned dark walnut base with two delicate brass rings, smooth natural wood grain and no ornament. Glass orb much wider than the base. Inside it is a dreamy tactile miniature winter scene at twilight, lovingly handcrafted and realistic. Focal point: a small enchanting illuminated European castle with ivory stone walls, four asymmetrical slender slate-blue snow-capped turrets with pointed roofs, tiny golden finials, glowing honey-gold arched windows and open luminous entrance, an inviting winding path and a few lanterns leading through velvety fresh white snow. Miniature fir trees heavy with snow frame the left and right edges at different depths. Large, clear central castle and a restrained composition that reads at phone size. Soft ambient blue and lavender snowy night sky INSIDE the sphere only, sparse gently suspended tiny sparkling flakes. Warm golden light shines from the castle, spilling over the snow, with gorgeous natural contrast against deep midnight blue. Cozy, peaceful, magical bedside light at night. Sharp luxury product photography, tangible three-dimensional depth. Exterior of sphere and base is perfectly cut out. No ground, no exterior shadow or glow, no surrounding props, no writing, no label, no characters, no watermark.
 ```
 
-### lamps/camp.webp
-
-```text
-Use case: product-mockup
-A single premium modern camping lantern shining warm light at night. Photoreal catalog product cutout isolated entirely on transparent alpha. Absolutely straight-on slightly elevated view. Entire product centered and visible with a little empty space above and below. An elegant compact, sturdy camping table lamp for cozy evenings outdoors. Beautiful minimalist Japanese outdoor product design. Distinctive wide, low, shallow conical forest-green enamel umbrella shade, thin gilded lip, softly glowing underside. Short looped saddle brown leather carrying strap above the dome with visible fine stitching and two brass rivets. Under the wide shade, a very large handsome vertically fluted translucent frosted glass cylinder, brightly lit from within by very soft warm creamy amber light with a luminous pale cream core. The glass is the main subject, about half the height of the lantern. Two fine brass protective posts down the outermost left and right sides. A short robust matte deep pine green cylindrical base with a single small knurled brass dimmer knob at the front, fine brass trim around its bottom. Excellent realistic material textures, slight golden rim lights picking up the shape of the green metal against a dark setting. Quiet, nostalgic, premium. Square composition, product occupies almost full frame. Transparent around the lamp and inside the handle. No scenery, no ground, no cast shadow, no exterior glow, no flames, no oil lamp, no crisscross wire, no brands, no logos, no lettering or numbers, no watermark.
-```
-
-### 其餘 17 款
+### 其餘 19 款
 
 沿用內建 imagegen，每款獨立生成一次，透明背景。以下共同提示的最後一行接上每款的英文描述。
 
@@ -103,3 +96,11 @@ A very cute real softly glowing little ghost bedside nightlight, frosted warm mi
 #### lamps/toast.webp
 
 A delightful real silicone bedside light shaped like one thick slice of golden buttered toast STANDING upright on its flat bottom. Softly domed top and rounded corners, amber toast crust all the way around, gently luminous ivory face with a subtle real porous bread texture. A raised shiny rounded square pat of yellow butter at a playful angle on the forehead. Two shiny tiny dark round eyes, small smiling mouth, rosy cheeks. Visible warm glow through its frosted resin, adorable rounded toy proportions. No hands, no plate, no legs, no base.
+
+#### lamps/votive.webp
+
+One delicate, extremely thin-walled clear glass round votive holder containing a single tiny round tea light in the center at its bottom. The vessel is a squat stemless tulip wine glass shape, like a beautiful round fishbowl. Very round swelling sides with widest point in the lower third, gently tapering inward to a noticeably smaller circular open mouth at the top. The top rim diameter is only 55 percent of the bowl's maximum width. Flat stable clear bottom, no stem, no foot, no handle. The glass is completely colorless and crystal transparent with fine elegant curved highlights along the bright thin rim and curved walls, subtle golden caustics in its base. It must be possible to see through all the empty glass. Low at the center inside the vessel is ONE TINY tea light made of ivory wax, glowing very warmly from inside in a very low, shallow brushed brass tea light tin, with one short fine black wick in the center. Tea light is only one third the width of the glass. Leave the entire upper 75 percent of the vessel empty and optically clear. Essential: wick is UNLIT, NO FLAME, NO smoke, a small floating flame will be drawn above the wick by a different renderer. No ornamentation, no lid, no flowers, no liquid.
+
+#### lamps/bear.webp
+
+An original irresistibly cozy softly glowing bedside nightlight shaped as a tiny sleepy teddy bear sitting upright with its head gently tilted, round plump little paws resting on its rounded pale buttercream belly, two little feet with tiny peach paw pads. A round soft caramel honey head with two cute round teddy bear ears with peach centers, a small creamy raised oval muzzle, dark brown silky nose, a delicate smiling mouth and warm blush cheeks. BOTH EYES CLOSED in two simple curved sleepy arcs. Peaceful happy bedtime expression. Smooth translucent soft-touch frosted silicone, not fur, with subtle golden rim lighting from the warm glow emanating from within the body and face. An authentic elegant minimalist Japanese nursery night lamp, simple and cuddly proportions. No base, no patterns, no accessories or clothes. Clearly a bear, no tail, no moon.
