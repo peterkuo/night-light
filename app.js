@@ -172,6 +172,16 @@ for (const key of Object.keys(bases)) {
   models.append(button);
 }
 
+// A saved style or a thumbnail can be painted before its image has loaded.
+for (const image of document.querySelectorAll('img[id^="art-"]')) {
+  const model = image.id.slice(4);
+  image.addEventListener('load', () => {
+    if (state.model === model) renderLamp(canvas,model,state.color,false);
+    const thumbnail = el(model).querySelector('canvas');
+    if (thumbnail) renderLamp(thumbnail,model,'warm');
+  }, {once:true});
+}
+
 el('settings').onclick = () => {
   if (!models.querySelector('canvas')) {
     for (const button of models.children) {
@@ -185,6 +195,8 @@ el('settings').onclick = () => {
   }
   panel.showModal();
   panel.scrollTop = 0;
+  const selected = el(state.model);
+  models.scrollTop = selected.offsetTop - (models.clientHeight - selected.offsetHeight) / 2;
 };
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));

@@ -554,88 +554,18 @@ function renderLamp(canvas, model, color, includeFlame=true) {
     outline('M457 456 Q500 513 543 456','#512d22',15);
   }
 
-  function crystal() {
-    foot(802,308,87);
-    oval(500,791,289,42,bronze(211,578));
-    outline('M193 838Q500 896 807 838',bronze(193,614),8);
-    oval(500,418,408,408,down(10,788,'#101329','#243563','#5b7397','#edaa80','#f5d3bb'));
-    c.save();
-    c.clip();
-    oval(480,531,410,404,glow(485,524,403,rgb(edge,.68),rgb(edge,.22),rgb(edge,0)));
-    for(let i=0;i<225;i++) {
-      const x=random()*840+80, y=random()*537;
-      oval(x,y,1+random()*2,1+random()*2,'#fff6dfbf');
+  // Both cutouts use the same baseline as the procedural lamps. Keep wood,
+  // brass and enamel intact while shifting the illuminated parts with the light.
+  function cutout() {
+    const image=document.getElementById('art-'+model);
+    if (!image.naturalWidth) {
+      if (model==='camp') lantern();
+      else moon();
+      return;
     }
-    oval(294,229,109,109,glow(294,229,109,rgb(core,.68),rgb(core,0)));
-    oval(294,229,36,36,milk);
-    shape('M64 586L214 316L291 429L365 361L520 553L714 371L755 399L845 297L968 553V807H61Z',
-      down(322,308,'#c7d8ee','#5b6a8d','#535878'));
-    shape('M145 442L214 316L275 404L211 368L203 399L184 383Z M790 362L845 297L903 398L848 349L845 377L812 346Z','#eef4ffbd');
-    shape('M87 565 Q361 509 526 552 Q672 464 927 545 V844H87Z',down(513,165,'#f0edff','#98a6bd'));
-    function pine(x,y,h) {
-      c.save();
-      c.translate(x,y);
-      c.scale(h/200,h/200);
-      for(let j=0;j<5;j++){
-        const w=26+7*j, top=-200+j*32;
-        shape('M0 '+top+'l'+(-w)+' 75q'+w+' 17 '+(2*w)+' 0Z',across(-w,w*2,'#29334d','#1f3048','#56667a'));
-        shape('M0 '+top+'l'+(-w*.86)+' 61q'+w*.31+' -1 '+w*.59+' -16l'+w*.29+' 13l'+w*.16+' -12l'+w*.65+' 12Z',
-          across(-w,w*2,'#c0d9ec','#fffcf2','#879aba'));
-      }
-      c.restore();
-    }
-    for(let i=0;i<18;i++) pine(135+random()*736,580+random()*60,70+random()*103);
-    function panes(x,y,w,h) {
-      oval(x,y,w*2.2,w*2.2,glow(x,y,w*2.2,rgb(edge,.82),rgb(edge,0)));
-      c.fillStyle=milk;
-      c.beginPath();
-      c.roundRect(x-w/2,y-h/2,w,h,[w/2,w/2,1,1]);
-      c.fill();
-      outline('M'+x+' '+(y-h*.28)+'v'+h*.78,'#814a2eb3',2);
-    }
-    function tower(x,b,w,h) {
-      const top=b-h, r=w/2;
-      c.fillStyle=across(x-r,w,'#414562','#e0b397','#ffe2b0','#bf8668','#4b4964');
-      c.fillRect(x-r,top,w,h);
-      for(let i=0;i<h-38;i+=w*.65) {
-        const y=top+30+i;
-        for(const sign of [-1,1]) panes(x+sign*w*.21,y,w*.15,w*.31);
-      }
-      c.save();c.translate(x,top);c.scale(w/100,w/100);
-      shape('M-66 5Q-33 -28 0 -126Q30 -32 66 5Q3 20 -66 5Z',across(-63,126,'#1b203a','#844a54','#c36a53','#522e44','#20172b'));
-      shape('M0 -126Q-24 -32 -62 4Q-39 -9 -22 -30L-35 -3L-16 -14L-24 0L-8 -8L36 -1L8 -33L21 -28Z','#f6f1e9');
-      outline('M-65 5Q0 16 65 5','#e1e6ef',7);
-      outline('M0 -121V-149','#c49c60',3);
-      shape('M1 -151Q22 -156 40 -143L1 -135Z','#b83432');
-      oval(0,-126,5,5,milk);
-      c.restore();
-    }
-    tower(500,552,112,278);
-    tower(399,580,79,200);
-    tower(606,580,80,212);
-    shape('M357 606V469H640V606Z',across(357,283,'#965245','#ffe0a9','#895446'));
-    shape('M331 475L400 399H614L664 475Z',down(402,73,'#a95747','#452c48'));
-    outline('M335 474L398 400H618L661 474M333 479H669','#edf3ff',10);
-    for(const x of [416,455,545,584]) panes(x,515,16,35);
-    tower(357,608,71,135);
-    tower(646,608,70,135);
-    tower(501,619,87,166);
-    panes(501,585,47,80);
-    shape('M80 606 Q277 559 499 616 Q790 547 922 600V851H80Z',down(587,209,'#fffdf2','#bbcce4','#889fb9'));
-    shape('M481 615C335 654 622 669 393 803H643C738 651 433 676 522 615Z',
-      down(613,190,rgb(edge,.79),'#9d827979','#fff6ed44'));
-    for(const [x,y,h] of [[203,640,193],[271,698,240],[317,726,122],[809,649,192],[734,709,266],[678,737,128]]) pine(x,y,h);
-    for(let i=0;i<156;i++) {
-      const x=90+random()*820, y=110+random()*630, r=1+random()**3*6;
-      oval(x,y,r,r,'#fffef1c5');
-    }
-    c.restore();
-    // The sphere darkens at grazing angles just inside the bright bevel.
-    oval(500,418,408,408,glow(500,418,409,'#fff0','#fff0','#fff0','#fff0','#fff0','#fff0','#17223e40','#11132a82',rgb(core,.84)));
-    outline('M170 267C233 130 362 61 487 58','#fffee988',13);
-    shape('M174 327 Q200 143 415 87 Q257 157 240 301Z',down(100,209,'#ffffff85','#fff0'));
-    outline('M853 477Q820 643 698 697','#fffafa8c',8);
-    oval(488,740,139,28,glow(488,735,140,'#fffef581','#fff0'));
+    const width=916*image.naturalWidth/image.naturalHeight;
+    c.imageSmoothingQuality='high';
+    c.drawImage(image,500-width/2,2,width,916);
   }
 
   function cabin() {
@@ -1018,13 +948,27 @@ function renderLamp(canvas, model, color, includeFlame=true) {
     }
   }
 
-  const draw = {moon,mushroom,paper,linen,candle,bunny,toast,fireplace,oldhouse,stones,edison,crescent,ghost,cabin,crystal,cat,lantern};
+  const draw = {moon,mushroom,paper,linen,candle,bunny,toast,fireplace,oldhouse,stones,edison,crescent,ghost,cabin,crystal:cutout,camp:cutout,cat,lantern};
   draw[model]();
   c.restore();
   const pixels = c.getImageData(0,0,size,canvas.height);
   const data = pixels.data;
+  const photo = model==='crystal' || model==='camp';
+  const gain = core.map((channel,k) => channel/finishes.warm[1][k]-1);
   for (let i=0;i<data.length;i+=4) {
     if (!data[i+3]) continue;
+    if (photo) {
+      if (color==='warm') continue;
+      const light=Math.min(1,Math.max(0,(data[i+1]-65)/112));
+      // Cool white also removes the baked-in amber from the diffuser.
+      const mix=color==='cool' ? light*.75 : 0;
+      const gray=(data[i]+data[i+1]+data[i+2])/3;
+      for (let k=0;k<3;k++) {
+        const value=data[i+k]*(1-mix)+gray*mix;
+        data[i+k]=value*(1+gain[k]*light);
+      }
+      continue;
+    }
     const n=(random()-.5)*(model==='moon'?10:8);
     for(let k=0;k<3;k++) data[i+k]+=n;
   }

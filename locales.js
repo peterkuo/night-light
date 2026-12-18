@@ -39,11 +39,12 @@ const messages = {
     "cabin": "Wooden cottage",
     "crystal": "Snow castle",
     "cat": "Sleeping cat",
-    "lantern": "Camping lantern",
+    "lantern": "Vintage lantern",
     "bunny": "Moon bunny",
     "toast": "Buttered toast",
     "fireplace": "Fireplace",
-    "oldhouse": "Vintage Taiwanese window"
+    "oldhouse": "Vintage Taiwanese window",
+    "camp": "Forest camp lamp"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -83,11 +84,12 @@ const messages = {
     "cabin": "小木屋燈",
     "crystal": "雪地城堡水晶球",
     "cat": "瞌睡貓燈",
-    "lantern": "露營提燈",
+    "lantern": "復古露營提燈",
     "bunny": "抱月小兔燈",
     "toast": "暖呼呼吐司燈",
     "fireplace": "壁爐小夜燈",
-    "oldhouse": "臺灣老宅窗景燈"
+    "oldhouse": "臺灣老宅窗景燈",
+    "camp": "森林露營燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -127,11 +129,12 @@ const messages = {
     "cabin": "小木屋灯",
     "crystal": "雪地城堡水晶球",
     "cat": "瞌睡猫灯",
-    "lantern": "露营提灯",
+    "lantern": "复古露营提灯",
     "bunny": "抱月小兔灯",
     "toast": "暖烘烘吐司灯",
     "fireplace": "壁炉小夜灯",
-    "oldhouse": "台湾老宅窗景灯"
+    "oldhouse": "台湾老宅窗景灯",
+    "camp": "森林露营灯"
   },
   "ja": {
     "name": "日本語",
@@ -171,11 +174,12 @@ const messages = {
     "cabin": "小さな木の家",
     "crystal": "雪のお城",
     "cat": "おやすみ猫",
-    "lantern": "キャンプランタン",
+    "lantern": "レトロランタン",
     "bunny": "月を抱くうさぎ",
     "toast": "バタートースト",
     "fireplace": "暖炉",
-    "oldhouse": "台湾の古民家の窓"
+    "oldhouse": "台湾の古民家の窓",
+    "camp": "森のキャンプライト"
   },
   "ko": {
     "name": "한국어",
@@ -215,11 +219,12 @@ const messages = {
     "cabin": "통나무집",
     "crystal": "눈 내린 성",
     "cat": "자는 고양이",
-    "lantern": "캠핑 랜턴",
+    "lantern": "빈티지 랜턴",
     "bunny": "달을 안은 토끼",
     "toast": "버터 토스트",
     "fireplace": "벽난로",
-    "oldhouse": "대만 옛집 창문"
+    "oldhouse": "대만 옛집 창문",
+    "camp": "숲속 캠핑 램프"
   },
   "es": {
     "name": "Español",
@@ -259,11 +264,12 @@ const messages = {
     "cabin": "Cabaña",
     "crystal": "Castillo nevado",
     "cat": "Gato dormido",
-    "lantern": "Farol de camping",
+    "lantern": "Farol clásico",
     "bunny": "Conejito con luna",
     "toast": "Tostada con mantequilla",
     "fireplace": "Chimenea",
-    "oldhouse": "Ventana antigua de Taiwán"
+    "oldhouse": "Ventana antigua de Taiwán",
+    "camp": "Lámpara de camping"
   },
   "pt": {
     "name": "Português",
@@ -303,11 +309,12 @@ const messages = {
     "cabin": "Cabana",
     "crystal": "Castelo de neve",
     "cat": "Gato dormindo",
-    "lantern": "Lampião de camping",
+    "lantern": "Lampião antigo",
     "bunny": "Coelhinho com lua",
     "toast": "Torrada com manteiga",
     "fireplace": "Lareira",
-    "oldhouse": "Janela antiga de Taiwan"
+    "oldhouse": "Janela antiga de Taiwan",
+    "camp": "Luz de acampamento"
   },
   "fr": {
     "name": "Français",
@@ -347,11 +354,12 @@ const messages = {
     "cabin": "Chalet",
     "crystal": "Château enneigé",
     "cat": "Chat endormi",
-    "lantern": "Lanterne de camping",
+    "lantern": "Lanterne rétro",
     "bunny": "Lapin à la lune",
     "toast": "Tartine beurrée",
     "fireplace": "Cheminée",
-    "oldhouse": "Fenêtre taïwanaise rétro"
+    "oldhouse": "Fenêtre taïwanaise rétro",
+    "camp": "Lampe de camping"
   },
   "de": {
     "name": "Deutsch",
@@ -391,11 +399,12 @@ const messages = {
     "cabin": "Holzhütte",
     "crystal": "Schneeschloss",
     "cat": "Schlafende Katze",
-    "lantern": "Campinglaterne",
+    "lantern": "Nostalgische Laterne",
     "bunny": "Mondhäschen",
     "toast": "Buttertoast",
     "fireplace": "Kamin",
-    "oldhouse": "Altes Fenster aus Taiwan"
+    "oldhouse": "Altes Fenster aus Taiwan",
+    "camp": "Campinglampe"
   },
   "it": {
     "name": "Italiano",
@@ -435,11 +444,12 @@ const messages = {
     "cabin": "Baita",
     "crystal": "Castello innevato",
     "cat": "Gatto che dorme",
-    "lantern": "Lanterna da campo",
+    "lantern": "Lanterna vintage",
     "bunny": "Coniglietto con la luna",
     "toast": "Pane tostato al burro",
     "fireplace": "Caminetto",
-    "oldhouse": "Finestra d’epoca di Taiwan"
+    "oldhouse": "Finestra d’epoca di Taiwan",
+    "camp": "Lampada da campeggio"
   },
   "ru": {
     "name": "Русский",
@@ -479,11 +489,12 @@ const messages = {
     "cabin": "Домик",
     "crystal": "Снежный замок",
     "cat": "Спящий кот",
-    "lantern": "Походный фонарь",
+    "lantern": "Ретро-фонарь",
     "bunny": "Зайчик с луной",
     "toast": "Тост с маслом",
     "fireplace": "Камин",
-    "oldhouse": "Старинное окно Тайваня"
+    "oldhouse": "Старинное окно Тайваня",
+    "camp": "Кемпинговая лампа"
   },
   "tr": {
     "name": "Türkçe",
@@ -523,11 +534,12 @@ const messages = {
     "cabin": "Ahşap kulübe",
     "crystal": "Karlı şato",
     "cat": "Uyuyan kedi",
-    "lantern": "Kamp feneri",
+    "lantern": "Nostaljik fener",
     "bunny": "Ayı kucaklayan tavşan",
     "toast": "Tereyağlı tost",
     "fireplace": "Şömine",
-    "oldhouse": "Eski Tayvan evi penceresi"
+    "oldhouse": "Eski Tayvan evi penceresi",
+    "camp": "Kamp lambası"
   },
   "ar": {
     "name": "العربية",
@@ -567,11 +579,12 @@ const messages = {
     "cabin": "كوخ خشبي",
     "crystal": "قلعة الثلج",
     "cat": "قطة نائمة",
-    "lantern": "فانوس التخييم",
+    "lantern": "فانوس عتيق",
     "bunny": "أرنب يحتضن القمر",
     "toast": "خبز محمص بالزبدة",
     "fireplace": "مدفأة",
-    "oldhouse": "نافذة تايوانية قديمة"
+    "oldhouse": "نافذة تايوانية قديمة",
+    "camp": "مصباح التخييم"
   },
   "hi": {
     "name": "हिन्दी",
@@ -611,11 +624,12 @@ const messages = {
     "cabin": "लकड़ी का घर",
     "crystal": "बर्फ़ीला महल",
     "cat": "सोती बिल्ली",
-    "lantern": "कैंप लालटेन",
+    "lantern": "पुरानी लालटेन",
     "bunny": "चाँद को थामे खरगोश",
     "toast": "मक्खन वाला टोस्ट",
     "fireplace": "अंगीठी",
-    "oldhouse": "ताइवान के पुराने घर की खिड़की"
+    "oldhouse": "ताइवान के पुराने घर की खिड़की",
+    "camp": "कैंपिंग लैंप"
   },
   "bn": {
     "name": "বাংলা",
@@ -655,11 +669,12 @@ const messages = {
     "cabin": "কাঠের ঘর",
     "crystal": "তুষারের দুর্গ",
     "cat": "ঘুমন্ত বিড়াল",
-    "lantern": "ক্যাম্পের লণ্ঠন",
+    "lantern": "পুরোনো লণ্ঠন",
     "bunny": "চাঁদ জড়িয়ে থাকা খরগোশ",
     "toast": "মাখন টোস্ট",
     "fireplace": "অগ্নিকুণ্ড",
-    "oldhouse": "তাইওয়ানের পুরোনো বাড়ির জানালা"
+    "oldhouse": "তাইওয়ানের পুরোনো বাড়ির জানালা",
+    "camp": "ক্যাম্পিং বাতি"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -699,11 +714,12 @@ const messages = {
     "cabin": "Pondok kayu",
     "crystal": "Istana salju",
     "cat": "Kucing tidur",
-    "lantern": "Lentera kemah",
+    "lantern": "Lentera klasik",
     "bunny": "Kelinci memeluk bulan",
     "toast": "Roti panggang mentega",
     "fireplace": "Perapian",
-    "oldhouse": "Jendela rumah tua Taiwan"
+    "oldhouse": "Jendela rumah tua Taiwan",
+    "camp": "Lampu kemah"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -743,11 +759,12 @@ const messages = {
     "cabin": "Nhà gỗ",
     "crystal": "Lâu đài tuyết",
     "cat": "Mèo ngủ",
-    "lantern": "Đèn cắm trại",
+    "lantern": "Đèn lồng cổ điển",
     "bunny": "Thỏ ôm trăng",
     "toast": "Bánh mì nướng bơ",
     "fireplace": "Lò sưởi",
-    "oldhouse": "Cửa sổ nhà cổ Đài Loan"
+    "oldhouse": "Cửa sổ nhà cổ Đài Loan",
+    "camp": "Đèn cắm trại"
   },
   "th": {
     "name": "ไทย",
@@ -787,11 +804,12 @@ const messages = {
     "cabin": "กระท่อมไม้",
     "crystal": "ปราสาทหิมะ",
     "cat": "แมวหลับ",
-    "lantern": "ตะเกียงแคมป์",
+    "lantern": "ตะเกียงวินเทจ",
     "bunny": "กระต่ายกอดจันทร์",
     "toast": "ขนมปังปิ้งทาเนย",
     "fireplace": "เตาผิง",
-    "oldhouse": "หน้าต่างบ้านเก่าไต้หวัน"
+    "oldhouse": "หน้าต่างบ้านเก่าไต้หวัน",
+    "camp": "โคมไฟแคมป์ปิ้ง"
   }
 };
 

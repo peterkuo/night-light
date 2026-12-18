@@ -1,10 +1,12 @@
 # webNightLight
 
-[Open the local preview](http://127.0.0.1:4880/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
+[Open the local preview](http://127.0.0.1:4881/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
-Choose from 18 thumbnails. The first row features fluted glass, a moon bunny, buttered toast, a brick fireplace, a vintage Taiwanese window with floral ironwork and pressed glass, and a glass candle. Other styles include a vintage filament bulb, a full moon, a crescent with a hanging star, a little ghost, a wooden cottage, a snowy castle in a glass globe, a sleeping cat, a camping lantern, a mushroom, a paper lantern, pleated linen, or stacked pebbles. The candle flame sways gently, casting moving reflections on the glass, wax and tabletop. In the fireplace, flames sway independently above the logs and cast a changing glow on the hearth. Both animations stay still when your device requests reduced motion and stop when the page is hidden or the light is off.
+Choose from 19 thumbnails. The first five are fluted glass, a snowy castle in a crystal globe, a forest camp lamp with a leather handle, a vintage lantern and a glass candle. Other styles include a moon bunny, buttered toast, a brick fireplace, a vintage Taiwanese window, a filament bulb, a full moon, a crescent with a hanging star, a little ghost, a wooden cottage, a sleeping cat, a mushroom, a paper lantern, pleated linen and stacked pebbles. On a small screen, swipe up within the thumbnails to see more lamps.
+
+The candle flame sways gently, casting moving reflections on the glass, wax and tabletop. In the fireplace, flames sway independently above the logs and cast a changing glow on the hearth. Both animations stay still when your device requests reduced motion and stop when the page is hidden or the light is off.
 
 The controls sit below the light on a phone in portrait and beside it in wide layouts. Use the slider to dim the light and choose amber, warm, soft white or cool white. Picking a lamp or adjusting the light turns it on.
 
@@ -30,7 +32,7 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/offline.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs 4880
+node tools/preview.mjs 4881
 ```
 
 Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.

@@ -4,6 +4,7 @@ const version = prefix + RELEASE;
 const files = [
   './', './index.html', './style.css', './app.js', './lamp.js', './shades.js', './manifest.webmanifest',
   './version.js', './locales.js', './site.js', './download.js', './offline.html', './LICENSE',
+  './lamps/crystal.webp', './lamps/camp.webp',
   './icons/app-180.png', './icons/app-192.png', './icons/app-512.png'
 ];
 

@@ -10,9 +10,9 @@ const finishes = {
 
 // Contact-shadow widths relative to the lamp canvas.
 const bases = {
-  opal:116, bunny:114, toast:136, fireplace:155, oldhouse:158,
-  candle:117, edison:119, moon:94, crescent:115,
-  ghost:140, cabin:147, crystal:105, cat:145, lantern:105,
+  opal:116, crystal:117, camp:110, lantern:105, candle:117,
+  bunny:114, toast:136, fireplace:155, oldhouse:158, edison:119,
+  moon:94, crescent:115, ghost:140, cabin:147, cat:145,
   mushroom:72, paper:83, linen:99, stones:123
 };
 

@@ -16,6 +16,8 @@ export function offlineHTML() {
     });
   const notice = read('LICENSE').trimEnd().replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   return source
+    .replace(/src="\.\/(lamps\/[\w-]+\.webp)"/g, (_, path) =>
+      'src="data:image/webp;base64,' + readFileSync(path).toString('base64') + '"')
     .replace(/<!-- web:head -->[\s\S]*?<!-- \/web:head -->/, () =>
       '<meta name="robots" content="noindex">\n  <style>\n' + read('style.css') + '</style>')
     .replace(/ *<!-- web:install -->[\s\S]*?<!-- \/web:install -->\n/, '')

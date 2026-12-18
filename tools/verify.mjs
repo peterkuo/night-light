@@ -26,9 +26,17 @@ test('one portable file with same version and full license', () => {
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
-  assert.doesNotMatch(html, /(?:href|src)\s*=|goatcounter|google-site-verification/i);
+  assert.doesNotMatch(html, /(?:href|src)\s*=(?!"data:image\/webp;base64,)|goatcounter|google-site-verification/i);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
+});
+
+test('globe and camp lamp are embedded in the standalone copy', () => {
+  const html = read('offline.html');
+  for (const model of ['crystal','camp']) {
+    const encoded = readFileSync('lamps/'+model+'.webp').toString('base64');
+    assert.ok(html.includes('id="art-'+model+'" src="data:image/webp;base64,'+encoded+'"'));
+  }
 });
 
 test('keyboard shortcuts trigger the download link', () => {
@@ -100,7 +108,7 @@ test('lamp styles are localized and older settings retain their light', () => {
   const {bases} = createRequire(import.meta.url)('../lamp.js');
   assert.equal(restore({color:'amber',brightness:18}, 0).model,'opal');
   assert.equal(restore({model:'toString'}, 0).model,'opal');
-  assert.equal(Object.keys(bases).length,18);
+  assert.equal(Object.keys(bases).length,19);
   for (const key of Object.keys(bases)) {
     assert.equal(restore({model:key}, 0).model,key);
     for (const t of Object.values(messages)) assert.ok(t[key]?.trim());
