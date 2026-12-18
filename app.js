@@ -9,10 +9,11 @@ const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');
 const canvas = el('glass');
-const context = canvas.getContext('2d');
-canvas.width = Math.min(960, Math.max(600, Math.round(lamp.clientWidth * devicePixelRatio)));
+const panel = el('panel');
+const models = el('models');
+canvas.width = Math.min(960, Math.max(660, Math.round(canvas.clientWidth * devicePixelRatio)));
 canvas.height = Math.round(canvas.width * .92);
-const picture = context.createImageData(canvas.width, canvas.height);
+drawTable(el('grain'));
 let painted;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let saved;
@@ -25,7 +26,10 @@ const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
 
 function showNotice() {
-  el('notice').textContent = state.on && unavailable ? t.warning : '';
+  const message = state.on && unavailable ? t.warning : '';
+  for (const node of [el('notice'),el('wakeHelp')]) {
+    if (node.textContent !== message) node.textContent = message;
+  }
 }
 
 async function keepAwake() {
@@ -75,13 +79,20 @@ function tick() {
 }
 
 function paint() {
-  const {on, brightness, color} = state;
+  const {on, brightness, color, model} = state;
   document.body.classList.toggle('off', !on);
   lamp.setAttribute('aria-pressed', String(on));
-  if (painted !== color) {
-    drawLamp(picture.data, canvas.width, canvas.height, color);
-    context.putImageData(picture, 0, 0);
-    painted = color;
+  const key = color + model + (model === 'candle' && !on ? '-out' : '');
+  if (painted !== key) {
+    renderLamp(canvas,model,color,on);
+    painted = key;
+    lamp.dataset.model = model;
+    lamp.style.setProperty('--base', bases[model] + '%');
+    lamp.querySelector('.switch').hidden = model !== 'opal';
+    el('modelName').textContent = t[model];
+    for (const button of models.children) {
+      button.setAttribute('aria-pressed', String(button.id === model));
+    }
     for (const button of el('colors').children) {
       button.setAttribute('aria-pressed', String(button.id === color));
     }
@@ -113,6 +124,30 @@ function setPower(on) {
   commit();
 }
 
+for (const key of Object.keys(bases)) {
+  const button = document.createElement('button');
+  button.id = key;
+  button.onclick = () => {
+    state.model = key;
+    setPower(true);
+  };
+  models.append(button);
+}
+
+el('settings').onclick = () => {
+  if (!models.querySelector('canvas')) {
+    for (const button of models.children) {
+      const miniature = document.createElement('canvas');
+      miniature.width = 144;
+      miniature.height = 132;
+      miniature.setAttribute('aria-hidden','true');
+      renderLamp(miniature,button.id,'warm');
+      button.append(miniature);
+    }
+  }
+  panel.showModal();
+  panel.scrollTop = 0;
+};
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
@@ -124,9 +159,11 @@ function translate() {
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';
-  for (const id of ['language','help','lamp','brightness','colors', ...Object.keys(finishes)]) {
+  for (const id of ['settings','language','help','lamp','brightness','colors', ...Object.keys(finishes), ...Object.keys(bases)]) {
     el(id).setAttribute('aria-label', t[id]);
   }
+  el('modelName').textContent = t[state.model];
+  for (const button of models.children) button.title = t[button.id];
   for (const button of document.querySelectorAll('.close')) button.setAttribute('aria-label', t.close);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   el('durations').replaceChildren();

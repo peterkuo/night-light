@@ -19,37 +19,22 @@
   --tint: 255 170 87;
   --level: .55;
   --intensity: .85;
-  --usable-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  --diameter: min(76vw, 51dvh, 490px, var(--usable-height) - 20dvh - 150px);
-  --pad: clamp(14px,3vw,40px);
-  --fade: 320ms ease;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+  --safe-right: env(safe-area-inset-right);
+  --available: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  --width: calc(100vw - var(--safe-left) - var(--safe-right));
+  --sheet: min(380px, var(--available) * .65);
+  --panel-width: min(408px, var(--width) - 20px);
+  --fade: 380ms ease;
 }
-html { overflow: auto }
 body {
-  overflow: clip;
   margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-  background: #080808;
-}
-body::before {
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background: radial-gradient(ellipse at 50% 40%, #3d2b1e, #1d1713 60%, #100f0f);
-  opacity: min(1, var(--level) * 3);
-  transition: opacity var(--fade);
-}
-/* Keep the controls legible when the pool of light fills a tablet screen. */
-body::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(#0b0908aa, transparent 18%, transparent 60%, #0b0908aa 85%);
-  opacity: clamp(0, (var(--level) - .55) * 2.22, 1);
-  transition: opacity var(--fade);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #070707;
 }
 button, select, input {
   font: inherit;
@@ -65,55 +50,77 @@ button { display: grid; place-items: center; min-width: 44px; min-height: 44px; 
 :focus-visible, .globe:focus-within { outline: 2px solid #ffdeae; outline-offset: 3px }
 svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none }
 header {
-  display: flex;
-  align-items: center;
-  margin: clamp(6px,2vh,24px) var(--pad) 0;
-  color: #dcc9b6;
-  z-index: 1;
+  position: fixed;
+  inset: calc(var(--safe-top) + clamp(5px,2vh,24px)) calc(var(--safe-right) + 14px) auto calc(var(--safe-left) + 22px);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  z-index: 1; pointer-events: none;
+  color: #ffe9ccbf; text-shadow: 0 1px 5px #140f0d;
+  transition: opacity var(--fade);
 }
-.mark { color: #ffcf91; width: 27px; height: 27px }
-h1 { margin: 0 0 0 9px; font-size: clamp(15px,2vw,18px); font-weight: 500; letter-spacing: .015em }
-#version { font: 12px ui-monospace, monospace; color: #bda893; margin: 3px auto 0 9px }
+.off header { opacity: .7 }
+#settings {
+  pointer-events: auto; width: 48px; height: 48px; border-radius: 50%;
+  filter: drop-shadow(0 1px 4px #120b0488);
+}
+#version { font: 12px ui-monospace,monospace; opacity: .8 }
+#notice { font-size: 13px; text-align: center }
+#notice:not(:empty) { padding: 4px 10px; background: #110b0790; border-radius: 12px; animation: dismiss 500ms 8s forwards }
+@keyframes dismiss { to { opacity: 0 } }
 .globe, #help { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50% }
 #language { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
 option { color: #f6eadd; background: #27211d }
-main { flex: 1; display: flex; flex-direction: column; align-items: center; direction: ltr }
-.scene {
-  flex: 1; display: grid; place-items: center;
-  width: 100%; min-height: calc(var(--diameter) * 1.03);
+
+/* The entire scene is one switch. All silhouettes share the same tabletop. */
+#lamp {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  user-select: none; -webkit-user-select: none; overflow: hidden;
+  --room: var(--available);
+  --span: var(--width);
+  --foot: calc(var(--room) * .175);
+  --size: min(var(--span) * .82, var(--room) * .605, 620px);
 }
-.stage { position: relative; width: var(--diameter); aspect-ratio: 1 / .92 }
-.light, .pool, .pool::after, .pool::before {
+#lamp:focus-visible { outline-offset: -5px }
+.stage {
+  position: absolute; pointer-events: none;
+  width: var(--size); aspect-ratio: 1 / .92;
+  left: calc(var(--safe-left) + var(--span) / 2);
+  top: calc(var(--safe-top) + var(--room) - var(--foot));
+  transform: translate(-50%,-100%);
+}
+.light, .table, .shadow, #glass {
   position: absolute;
-  pointer-events: none;
-  left: 50%; top: 43%;
-  transform: translate(-50%,-50%);
-  z-index: -1;
-}
-.light {
-  width: 350%; height: 350%;
-  background: radial-gradient(ellipse, rgb(var(--tint) / 1) 11%, rgb(var(--tint) / .51) 21%, rgb(var(--tint) / .14) 38%, transparent 66%);
-  opacity: var(--level);
-  scale: var(--spread, 1);
-  transform-origin: 0 0;
-  transition: opacity var(--fade), scale var(--fade);
-}
-.pool {
-  top: 91%; width: 310%; height: 54%;
-  background: radial-gradient(ellipse, rgb(var(--tint) / .56), rgb(var(--tint) / .19) 31%, transparent 67%);
-  opacity: var(--level);
+  left: 50%; transform: translateX(-50%);
   transition: opacity var(--fade);
 }
-.pool::before {
-  content: ""; width: 75%; height: 49%; top: 54%;
-  background: radial-gradient(ellipse, rgb(var(--tint) / .67), transparent 68%);
+.light {
+  bottom: 10%; width: 205vw; height: 120vh;
+  opacity: min(1, var(--level) * 1.45);
+  background:
+    radial-gradient(ellipse calc(var(--size) * .74) calc(var(--size) * .70) at 50% calc(100% - var(--size) * .38),
+      rgb(var(--tint) / .99) 16%, rgb(var(--tint) / .42) 56%, rgb(var(--tint) / .08) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--size) * 1.62 * var(--spread)) calc(var(--size) * 1.85 * var(--spread)) at 50% calc(100% - var(--size) * .42),
+      rgb(var(--tint) / .70), rgb(var(--tint) / .18) 46%, transparent 94%), #1a1513;
 }
-.pool::after {
-  content: ""; width: 35%; height: 48%; top: 56%;
-  background: radial-gradient(ellipse, #120905 28%, rgb(29 11 2 / .74) 39%, transparent 70%);
+.table {
+  top: 90%; width: 205vw; height: calc(var(--foot) + var(--size) * .1 + var(--safe-bottom) + 4px);
+  background:
+    radial-gradient(ellipse calc(var(--size) * .29) 110% at 50% 0, rgb(var(--tint) / .32), transparent),
+    radial-gradient(ellipse calc(var(--size) * 1.21 * var(--spread)) calc(var(--size) * .42) at 50% 3%,
+      rgb(var(--tint) / .98), rgb(var(--tint) / .46) 46%, transparent 100%), #20140f;
+  opacity: min(1, var(--level) * 1.45);
+  box-shadow: 0 -3px 12px #1e0c054a;
 }
-#lamp { width: 100%; height: 100%; position: absolute; border-radius: 44%; user-select: none; -webkit-user-select: none }
-#glass { width: 100%; height: 100%; opacity: var(--intensity); transition: opacity var(--fade) }
+#grain {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: max(100vw, var(--size) * 2); height: 100%;
+  opacity: .98; mix-blend-mode: soft-light;
+}
+.shadow {
+  width: var(--base); height: 19%; top: 86%;
+  opacity: min(1, var(--level) * 2.4);
+  background: radial-gradient(ellipse, #140802 33%, #271104c9 48%, transparent 70%);
+}
+#glass { top: 0; width: 100%; height: 100%; opacity: var(--intensity) }
 .switch {
   position: absolute; left: 50%; top: 88.5%; translate: -50% -50%;
   display: grid; place-items: center;
@@ -126,15 +133,13 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; dire
 }
 .switch svg { width: 52%; height: 52%; stroke-width: 2; filter: drop-shadow(0 0 3px #ffbf65) }
 #lamp:active .switch { scale: .94 }
-.controls {
-  width: min(calc(100% - 36px), 408px);
-  position: relative;
-  display: grid;
-  gap: clamp(12px,2.7dvh,30px);
-  margin: clamp(14px,3.8dvh,44px) 0 clamp(56px,10dvh,120px);
-}
+
+.switch[hidden] { display: none }
+.off .switch { filter: brightness(.28) }
+.off .switch svg { color: #fff; filter: none }
+.controls { display: grid; gap: 6px; margin: 10px 0 0 }
 .dimmer, .row, #colors, #timer { display: flex; align-items: center }
-.dimmer, .row { justify-content: space-between; gap: clamp(10px,4vw,22px) }
+.dimmer, .row { justify-content: space-between; gap: clamp(6px,2vw,14px) }
 .dimmer { padding-inline: 6px; color: #ecd4b5 }
 .dimmer svg { flex: none }
 .dimmer svg:last-child { width: 28px; height: 28px }
@@ -143,7 +148,7 @@ input {
   background: linear-gradient(to right, #ffc887 var(--position), #fff0d238 var(--position)) center / 100% 5px no-repeat;
   touch-action: pan-y;
 }
-main:has(input:active) { --fade: 0s }
+body:has(input:active) { --fade: 0s }
 input::-webkit-slider-thumb {
   appearance: none; border: none; width: 26px; height: 26px; border-radius: 50%;
   background: #ffebcf; box-shadow: 0 1px 5px #170c05a1, 0 0 14px #ffc37b40;
@@ -165,23 +170,18 @@ input::-moz-range-thumb {
 #cool { --chip: #c7e2ff }
 #timer {
   justify-content: center; gap: 9px; border: 1px solid #ebd3b44a;
-  width: clamp(108px,31vw,132px); height: 46px; border-radius: 28px;
+  width: clamp(96px,29vw,124px); height: 46px; border-radius: 28px;
   background: #fddcaf0b; font-size: 15px; font-variant-numeric: tabular-nums;
 }
 #timer svg { width: 21px; height: 21px }
 #timer.active { color: #ffd29c; border-color: #ffc485aa }
-#notice { position: absolute; top: calc(100% + 8px); width: 100%; color: #ddc4ab; font-size: 13px; text-align: center }
-header, .controls { opacity: min(1, .59 + var(--level) * 1.5); transition: opacity var(--fade) }
-.off header, .off .controls { opacity: .46 }
-.off .switch { filter: brightness(.25) }
-.off .switch svg { color: #fff; filter: none }
 dialog {
   background: #261f1a; color: #f8e8d5; width: min(92vw,440px); max-height: 86dvh;
   border: 1px solid #ffdaa535; border-radius: 24px; padding: 0 24px 24px;
   overscroll-behavior: contain; overflow-wrap: anywhere;
 }
 dialog::backdrop { background: #080604ad }
-form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; padding: 12px 0; background: #261f1a }
+form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; padding: 12px 0; background: #261f1a }
 h2 { font-size: 20px; margin: 0 }
 .close { font-size: 28px; margin-inline-end: -10px }
 p { font-size: 15px; margin: 0 0 16px; color: #ddcbbb }
@@ -195,66 +195,121 @@ pre { white-space: pre-wrap }
 #cancel[hidden] { display: none }
 #sleep p { margin: 18px 0 0 }
 @media (hover:hover) {
-  .globe:hover, #help:hover, #timer:hover, dialog button:hover { background-color: #ffffff14 }
+  #settings:hover, .globe:hover, #help:hover, #timer:hover, dialog button:hover { background-color: #ffffff14 }
   #colors button:hover::before { scale: 1.07 }
 }
-@media (max-width: 370px) {
-  #timer { font-size: 13px; gap: 4px; width: 94px }
-  #colors button { width: 44px }
-  .row { gap: 7px }
-  #version { margin-left: 5px; font-size: 11px }
+#panel {
+  margin: 0; position: fixed;
+  top: auto; right: auto; bottom: calc(var(--safe-bottom) + 10px);
+  left: calc(var(--safe-left) + (var(--width) - var(--panel-width)) / 2);
+  max-width: none; width: var(--panel-width);
+  max-height: var(--sheet); padding: 0 18px 16px;
+  box-shadow: 0 12px 48px #0007;
 }
-@media (orientation: landscape) and (max-height: 560px) {
-  :root { --diameter: min(40vw, 65dvh, var(--usable-height) - 80px); --pad: max(8px,2vw) }
-  header { margin-top: 3px }
-  main { flex-direction: row; padding: 0 3vw 4vh 1vw; gap: 2vw }
-  .scene { width: auto; min-width: 0 }
-  .stage { max-width: 100% }
-  body::after {
-    background: linear-gradient(#0b0908c9, #0b09082e 22%, transparent 36%),
-      radial-gradient(ellipse 35% 95% at 60% 50%, #0b0908a8 18%, transparent 100%);
+#panel::backdrop { background: transparent }
+#panel form { padding: 6px 0 }
+#panel h2 { margin-inline-end: auto; font-size: 18px }
+.selection { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin: 2px 0 10px }
+#modelTitle { color: #d5c0ad }
+#modelName { font-weight: 500; color: #ffcf95 }
+#models { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px }
+#models button {
+  background: radial-gradient(ellipse at center,#5a3e28,#181310);
+  height: clamp(54px, 9dvh, 72px); border-radius: 13px;
+  border: 1px solid #ffddb315;
+}
+#models canvas { width: 70%; max-width: min(61px, 9dvh) }
+#models button[aria-pressed=true] { border-color: #ffcc8c; box-shadow: inset 0 0 0 1px #ffcc8c }
+body:has(#panel[open]) header { display: none }
+#lamp[data-model="linen"], #lamp[data-model="candle"], #lamp[data-model="mushroom"] { --source: .52 }
+#lamp[data-model="linen"] .table { filter: brightness(1.32) }
+#lamp[data-model="candle"] .light { opacity: min(.84, var(--level) * 1.25) }
+#lamp[data-model="candle"] .table { filter: brightness(.84) }
+body:has(#panel[open]) #lamp {
+  --room: calc(var(--available) - var(--sheet) - 12px);
+  --size: min(var(--span) * .74, var(--room) * .8, 465px);
+  --foot: calc(var(--room) * .11);
+}
+@media (max-aspect-ratio: 6/5), (max-width: 539px) {
+  body:has(#panel[open]) .table { height: calc(var(--foot) + var(--size) * .1 + var(--sheet) + var(--safe-bottom) + 15px) }
+}
+@media (orientation: landscape) {
+  #lamp { --size: min(var(--span) * .72, var(--room) * .70, 660px); --foot: calc(var(--room) * .125) }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 540px) {
+  :root { --panel-width: clamp(300px,44vw,408px); --sheet: calc(var(--available) - 24px) }
+  #panel {
+    left: auto; right: calc(var(--safe-right) + 12px);
+    top: calc(var(--safe-top) + 12px); bottom: calc(var(--safe-bottom) + 12px); margin-block: auto;
   }
-  .controls { width: clamp(275px,51%,408px); margin: 0; gap: 16px }
-  .dimmer, .row { gap: 6px }
+  body:has(#panel[open]) #lamp {
+    --room: var(--available);
+    --span: calc(var(--width) - var(--panel-width) - 20px);
+    --size: min(var(--span) * .86, var(--room) * .7, 590px);
+  }
+  .table { width: 220vw }
+}
+@media (max-width: 780px) {
+  #panel { padding-inline: 12px }
+  #timer { font-size: 13px; gap: 4px; width: 92px }
   #colors button { width: 44px }
-  #timer { width: clamp(88px,16vw,120px); font-size: 13px; gap: 4px }
+  .row { gap: 5px }
 }
-@media (max-height: 600px) and (orientation: portrait) {
-  .controls { margin: 8px 0 50px; gap: 6px }
-  :root { --diameter: min(71vw, 50dvh, var(--usable-height) - 225px) }
+@media (max-height: 380px) and (orientation:landscape) {
+  #models button { height: 46px }
+  #models canvas { max-width: 44px }
+  #panel form { padding: 0 }
+  .selection { margin: 0 0 4px }
+  .controls { gap: 0; margin-top: 4px }
+  #panel { padding-bottom: 6px }
 }
-@media (prefers-reduced-motion: reduce) { :root { --fade: 0s } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 0s }
+  #notice:not(:empty) { animation-duration: 0s }
+}
 </style>
 </head>
 <body>
   <header dir="ltr">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M13 4a12.5 12.5 0 1 0 15 16A12 12 0 0 1 13 4Z"/>
-      <path fill="currentColor" stroke="none" d="M22 2q.6 5.4 5.8 6-5.2.6-5.8 6-.7-5.4-6-6 5.3-.6 6-6Z"/>
-    </svg>
-    <h1>webNightLight</h1>
     <small id="version"></small>
-    <div class="globe">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
-      <select id="language" aria-label="Language"></select>
-    </div>
-    <button id="help" aria-label="Help" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.3.8-1.7 1.3-1.7 2.4M12 17h.01" stroke-width="1.9"/></svg>
+    <div id="notice" dir="auto" role="status"></div>
+    <button id="settings" aria-label="Settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 2h4l.6 2.5 2.2 1.3 2.5-.7 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.5-.7-2.2 1.3L14 22h-4l-.6-2.5-2.2-1.3-2.5.7-2-3.5 1.9-1.9v-3L2.7 8.6l2-3.5 2.5.7 2.2-1.3Z"/>
+        <circle cx="12" cy="12" r="3.4"/>
+      </svg>
     </button>
   </header>
   <main>
-    <div class="scene">
-      <div class="stage">
-        <div class="light" aria-hidden="true"></div>
-        <div class="pool" aria-hidden="true"></div>
-        <button id="lamp" aria-label="Lamp" aria-pressed="true">
-          <canvas id="glass" aria-hidden="true"></canvas>
-          <span class="switch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9m-5.6-6a9 9 0 1 0 11.2 0"/></svg>
-          </span>
-        </button>
+    <button id="lamp" aria-label="Lamp" aria-pressed="true">
+      <span class="stage" aria-hidden="true">
+        <span class="light"></span>
+        <span class="table"><canvas id="grain" width="1280" height="384"></canvas></span>
+        <span class="shadow"></span>
+        <canvas id="glass"></canvas>
+        <span class="switch">
+          <svg viewBox="0 0 24 24"><path d="M12 2v9m-5.6-6a9 9 0 1 0 11.2 0"/></svg>
+        </span>
+      </span>
+    </button>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <form method="dialog">
+      <h2 id="panelTitle" data-text="settings">Settings</h2>
+      <div class="globe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <select id="language" aria-label="Language"></select>
       </div>
+      <button type="button" id="help" aria-label="Help" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.3.8-1.7 1.3-1.7 2.4M12 17h.01" stroke-width="1.9"/></svg>
+      </button>
+      <button class="close" aria-label="Close" autofocus>×</button>
+    </form>
+    <div class="selection">
+      <span id="modelTitle" data-text="models">Lamp style</span>
+      <strong id="modelName"></strong>
     </div>
+    <div id="models" role="group" aria-labelledby="modelTitle" dir="ltr"></div>
     <section class="controls" dir="ltr">
       <div class="dimmer">
         <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="4"/><path d="M14 4v2m0 16v2M4 14h2m16 0h2M7 7l1.5 1.5m11 11L21 21M7 21l1.5-1.5m11-11L21 7"/></svg>
@@ -273,9 +328,8 @@ pre { white-space: pre-wrap }
           <span dir="auto"></span>
         </button>
       </div>
-      <div id="notice" dir="auto" role="status"></div>
     </section>
-  </main>
+  </dialog>
   <dialog id="sleep" aria-labelledby="sleepTitle">
     <form method="dialog">
       <h2 id="sleepTitle" data-text="sleep">Sleep timer</h2>
@@ -291,6 +345,7 @@ pre { white-space: pre-wrap }
       <button class="close" aria-label="Close">×</button>
     </form>
     <p data-text="usage"></p>
+    <p id="wakeHelp"></p>
     <p data-text="limit"></p>
     <footer>
       <p data-text="author"></p>
@@ -344,9 +399,19 @@ const messages = {
     "timer": "Timer",
     "sleep": "Sleep timer",
     "cancel": "Cancel timer",
-    "usage": "Tap the lamp to switch it on or off. Slide to dim it or choose a color. The timer switches the lamp off silently. Switching off clears the timer.",
+    "usage": "Tap the screen to switch the light on or off. Open Settings to choose a lamp, adjust brightness and color, or set the sleep timer. It switches off silently. Turning off the lamp clears the timer.",
     "limit": "This changes the light on the page. Adjust screen brightness on your device. Keep the page visible. Locking the screen or switching apps may interrupt the light or delay the timer.",
-    "warning": "Your screen may turn off automatically."
+    "warning": "Your screen may turn off automatically.",
+    "settings": "Settings",
+    "models": "Lamp style",
+    "opal": "Fluted glass",
+    "moon": "Moon",
+    "mushroom": "Mushroom",
+    "paper": "Paper lantern",
+    "linen": "Pleated linen",
+    "candle": "Candle",
+    "arch": "Arch",
+    "stones": "Pebbles"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -368,9 +433,19 @@ const messages = {
     "timer": "定時",
     "sleep": "定時關燈",
     "cancel": "取消定時",
-    "usage": "點一下燈就能開關。滑動調整亮度，點色球換光色。定時到點會安靜熄燈，提前關燈也會取消定時。",
+    "usage": "輕點畫面就能開關燈。點齒輪可挑燈型、調整亮度與光色，或設定定時關燈。到點會安靜熄燈，提前關燈也會取消定時。",
     "limit": "這裡只調整網頁發出的光，螢幕亮度請在裝置上調整。請保持畫面開啟，鎖屏或切換 App 可能中斷照明或延遲關燈。",
-    "warning": "無法保持常亮，螢幕可能會自動關閉。"
+    "warning": "無法保持常亮，螢幕可能會自動關閉。",
+    "settings": "設定",
+    "models": "燈型",
+    "opal": "木座玻璃燈",
+    "moon": "月球燈",
+    "mushroom": "蘑菇燈",
+    "paper": "和紙燈",
+    "linen": "褶布檯燈",
+    "candle": "燭光燈",
+    "arch": "拱門燈",
+    "stones": "疊石燈"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -392,9 +467,19 @@ const messages = {
     "timer": "定时",
     "sleep": "定时关灯",
     "cancel": "取消定时",
-    "usage": "轻触灯即可开关。滑动调节亮度，点色块换光色。到时会静音关灯，提前关灯会取消定时。",
+    "usage": "轻触屏幕即可开关灯。点齿轮选择灯型、调节亮度和光色，或设置定时关灯。到时会静音关灯，提前关灯会取消定时。",
     "limit": "这里只调整网页的光亮，屏幕亮度请在设备上调节。请保持页面可见，锁屏或切换应用可能中断照明或延迟关灯。",
-    "warning": "无法保持常亮，屏幕可能会自动关闭。"
+    "warning": "无法保持常亮，屏幕可能会自动关闭。",
+    "settings": "设置",
+    "models": "灯型",
+    "opal": "木座玻璃灯",
+    "moon": "月球灯",
+    "mushroom": "蘑菇灯",
+    "paper": "和纸灯",
+    "linen": "褶布台灯",
+    "candle": "烛光灯",
+    "arch": "拱门灯",
+    "stones": "叠石灯"
   },
   "ja": {
     "name": "日本語",
@@ -416,9 +501,19 @@ const messages = {
     "timer": "タイマー",
     "sleep": "消灯タイマー",
     "cancel": "タイマーを解除",
-    "usage": "ランプをタップして点灯・消灯します。スライダーで明るさを調整し、丸いボタンで色を選べます。タイマーは音を鳴らさずに消灯します。手動で消灯するとタイマーも解除されます。",
+    "usage": "画面をタップして点灯・消灯します。歯車からランプの種類、明るさ、色、消灯タイマーを設定できます。時間になると音を鳴らさずに消灯します。手動で消灯するとタイマーも解除されます。",
     "limit": "画面自体の明るさは端末で調整してください。ページを表示したままにしてください。画面のロックやアプリの切り替えで、照明が中断したり消灯が遅れたりする場合があります。",
-    "warning": "画面が自動で消えることがあります。"
+    "warning": "画面が自動で消えることがあります。",
+    "settings": "設定",
+    "models": "ランプの種類",
+    "opal": "ガラス",
+    "moon": "月",
+    "mushroom": "きのこ",
+    "paper": "和紙",
+    "linen": "プリーツ",
+    "candle": "キャンドル",
+    "arch": "アーチ",
+    "stones": "積み石"
   },
   "ko": {
     "name": "한국어",
@@ -440,9 +535,19 @@ const messages = {
     "timer": "타이머",
     "sleep": "취침 타이머",
     "cancel": "타이머 취소",
-    "usage": "램프를 탭해서 켜거나 끄세요. 슬라이더로 밝기를 조절하고 동그란 버튼으로 색을 고르세요. 시간이 되면 소리 없이 꺼집니다. 직접 끄면 타이머도 취소됩니다.",
+    "usage": "화면을 탭해 불을 켜거나 끄세요. 설정에서 조명 모양, 밝기, 색상과 취침 타이머를 선택하세요. 시간이 되면 소리 없이 꺼집니다. 직접 끄면 타이머도 취소됩니다.",
     "limit": "화면 자체의 밝기는 기기에서 조절하세요. 페이지를 계속 열어 두세요. 화면을 잠그거나 앱을 전환하면 조명이 꺼지거나 타이머가 지연될 수 있습니다.",
-    "warning": "화면이 자동으로 꺼질 수 있습니다."
+    "warning": "화면이 자동으로 꺼질 수 있습니다.",
+    "settings": "설정",
+    "models": "조명 모양",
+    "opal": "유리등",
+    "moon": "달",
+    "mushroom": "버섯",
+    "paper": "종이등",
+    "linen": "주름 갓",
+    "candle": "촛불",
+    "arch": "아치",
+    "stones": "조약돌"
   },
   "es": {
     "name": "Español",
@@ -464,9 +569,19 @@ const messages = {
     "timer": "Tiempo",
     "sleep": "Temporizador de apagado",
     "cancel": "Cancelar temporizador",
-    "usage": "Toca la lámpara para encenderla o apagarla. Desliza para ajustar el brillo y toca un color para elegirlo. Se apaga sin sonido al terminar el tiempo. Apagarla antes cancela el temporizador.",
+    "usage": "Toca la pantalla para encender o apagar la luz. En Ajustes puedes elegir la lámpara, el brillo, el color y el temporizador. La luz se apaga en silencio. Apagarla antes cancela el temporizador.",
     "limit": "Ajusta el brillo de la pantalla en tu dispositivo. Mantén la página visible. Bloquear la pantalla o cambiar de aplicación puede interrumpir la luz o retrasar el apagado.",
-    "warning": "La pantalla podría apagarse sola."
+    "warning": "La pantalla podría apagarse sola.",
+    "settings": "Ajustes",
+    "models": "Estilo",
+    "opal": "Vidrio estriado",
+    "moon": "Luna",
+    "mushroom": "Seta",
+    "paper": "Farol de papel",
+    "linen": "Lino plisado",
+    "candle": "Vela",
+    "arch": "Arco",
+    "stones": "Piedras"
   },
   "pt": {
     "name": "Português",
@@ -488,9 +603,19 @@ const messages = {
     "timer": "Tempo",
     "sleep": "Temporizador de desligamento",
     "cancel": "Cancelar temporizador",
-    "usage": "Toque na lâmpada para ligar ou desligar. Deslize para ajustar o brilho ou toque numa cor. A luz apaga-se sem som no fim do tempo. Desligar antes cancela o temporizador.",
+    "usage": "Toque no ecrã para ligar ou desligar. Em Ajustes, escolha a lâmpada, o brilho, a cor e o temporizador. A luz apaga-se em silêncio. Desligar antes cancela o temporizador.",
     "limit": "Ajuste o brilho do dispositivo nas definições do sistema. Mantenha a página visível. Bloquear o dispositivo ou mudar de aplicação pode interromper a luz ou atrasar o temporizador.",
-    "warning": "A tela pode apagar automaticamente."
+    "warning": "A tela pode apagar automaticamente.",
+    "settings": "Ajustes",
+    "models": "Estilo",
+    "opal": "Vidro canelado",
+    "moon": "Lua",
+    "mushroom": "Cogumelo",
+    "paper": "Lanterna de papel",
+    "linen": "Linho plissado",
+    "candle": "Vela",
+    "arch": "Arco",
+    "stones": "Seixos"
   },
   "fr": {
     "name": "Français",
@@ -512,9 +637,19 @@ const messages = {
     "timer": "Minuteur",
     "sleep": "Minuteur de veille",
     "cancel": "Annuler le minuteur",
-    "usage": "Touchez la lampe pour l’allumer ou l’éteindre. Faites glisser le curseur pour régler la lumière ou touchez une couleur. La lampe s’éteint en silence à la fin du délai. L’éteindre avant annule le minuteur.",
+    "usage": "Touchez l’écran pour allumer ou éteindre la lampe. Dans Réglages, choisissez le modèle, la luminosité, la couleur et le minuteur. La lampe s’éteint en silence. L’éteindre avant annule le minuteur.",
     "limit": "Réglez la luminosité de l’écran sur votre appareil. Gardez cette page visible. Verrouiller l’écran ou changer d’application peut interrompre l’éclairage ou retarder l’extinction.",
-    "warning": "L’écran peut s’éteindre tout seul."
+    "warning": "L’écran peut s’éteindre tout seul.",
+    "settings": "Réglages",
+    "models": "Modèle",
+    "opal": "Verre strié",
+    "moon": "Lune",
+    "mushroom": "Champignon",
+    "paper": "Lanterne en papier",
+    "linen": "Lin plissé",
+    "candle": "Bougie",
+    "arch": "Arche",
+    "stones": "Galets"
   },
   "de": {
     "name": "Deutsch",
@@ -536,9 +671,19 @@ const messages = {
     "timer": "Timer",
     "sleep": "Einschlaftimer",
     "cancel": "Timer abbrechen",
-    "usage": "Tippe auf die Lampe, um sie ein- oder auszuschalten. Stelle die Helligkeit mit dem Regler ein und wähle eine Farbe. Der Timer schaltet das Licht lautlos aus. Manuelles Ausschalten beendet den Timer.",
+    "usage": "Tippe zum Ein- oder Ausschalten auf den Bildschirm. In den Einstellungen wählst du Lampentyp, Helligkeit, Farbe und Timer. Die Lampe geht lautlos aus. Manuelles Ausschalten beendet den Timer.",
     "limit": "Die Bildschirmhelligkeit stellst du am Gerät ein. Lass die Seite sichtbar. Eine Bildschirmsperre oder ein App-Wechsel kann das Licht unterbrechen oder das Ausschalten verzögern.",
-    "warning": "Das Display kann sich selbst ausschalten."
+    "warning": "Das Display kann sich selbst ausschalten.",
+    "settings": "Einstellungen",
+    "models": "Lampentyp",
+    "opal": "Riffelglas",
+    "moon": "Mond",
+    "mushroom": "Pilz",
+    "paper": "Papierlaterne",
+    "linen": "Plisseeschirm",
+    "candle": "Kerze",
+    "arch": "Bogen",
+    "stones": "Kieselsteine"
   },
   "it": {
     "name": "Italiano",
@@ -560,9 +705,19 @@ const messages = {
     "timer": "Timer",
     "sleep": "Timer di spegnimento",
     "cancel": "Annulla timer",
-    "usage": "Tocca la lampada per accenderla o spegnerla. Regola la luminosità con il cursore o tocca un colore. Alla scadenza la luce si spegne in silenzio. Spegnerla prima annulla il timer.",
+    "usage": "Tocca lo schermo per accendere o spegnere la luce. In Impostazioni scegli lo stile, la luminosità, il colore e il timer. La luce si spegne in silenzio. Spegnerla prima annulla il timer.",
     "limit": "Regola la luminosità dello schermo sul dispositivo. Tieni la pagina visibile. Bloccare lo schermo o cambiare app può interrompere la luce o ritardare lo spegnimento.",
-    "warning": "Lo schermo potrebbe spegnersi da solo."
+    "warning": "Lo schermo potrebbe spegnersi da solo.",
+    "settings": "Impostazioni",
+    "models": "Stile",
+    "opal": "Vetro rigato",
+    "moon": "Luna",
+    "mushroom": "Fungo",
+    "paper": "Lanterna di carta",
+    "linen": "Lino plissettato",
+    "candle": "Candela",
+    "arch": "Arco",
+    "stones": "Ciottoli"
   },
   "ru": {
     "name": "Русский",
@@ -584,9 +739,19 @@ const messages = {
     "timer": "Таймер",
     "sleep": "Таймер сна",
     "cancel": "Отменить таймер",
-    "usage": "Коснитесь ночника, чтобы включить или выключить его. Настройте яркость ползунком или выберите цвет. По таймеру свет погаснет без звука. Если выключить свет раньше, таймер отменится.",
+    "usage": "Коснитесь экрана, чтобы включить или выключить свет. В настройках выберите стиль, яркость, цвет и таймер. Свет погаснет без звука. При выключении света таймер отменяется.",
     "limit": "Яркость экрана регулируется на устройстве. Оставьте страницу открытой на экране. Блокировка экрана или смена приложения может прервать освещение или задержать выключение.",
-    "warning": "Экран может погаснуть автоматически."
+    "warning": "Экран может погаснуть автоматически.",
+    "settings": "Настройки",
+    "models": "Стиль",
+    "opal": "Рифлёное стекло",
+    "moon": "Луна",
+    "mushroom": "Гриб",
+    "paper": "Фонарик",
+    "linen": "Плиссе",
+    "candle": "Свеча",
+    "arch": "Арка",
+    "stones": "Галька"
   },
   "tr": {
     "name": "Türkçe",
@@ -608,9 +773,19 @@ const messages = {
     "timer": "Sayaç",
     "sleep": "Uyku zamanlayıcısı",
     "cancel": "Zamanlayıcıyı iptal et",
-    "usage": "Açmak veya kapatmak için lambaya dokunun. Parlaklığı kaydırarak ayarlayın veya bir renk seçin. Süre dolunca ışık sessizce söner. Erken kapatırsanız zamanlayıcı iptal edilir.",
+    "usage": "Açmak veya kapatmak için ekrana dokunun. Ayarlardan lamba tipini, parlaklığı, rengi ve zamanlayıcıyı seçin. Süre dolunca ışık sessizce söner. Erken kapatırsanız zamanlayıcı iptal edilir.",
     "limit": "Ekran parlaklığını cihazdan ayarlayın. Sayfayı görünür tutun. Ekranı kilitlemek veya uygulama değiştirmek ışığı kesebilir veya kapanmayı geciktirebilir.",
-    "warning": "Ekran kendiliğinden kapanabilir."
+    "warning": "Ekran kendiliğinden kapanabilir.",
+    "settings": "Ayarlar",
+    "models": "Lamba tipi",
+    "opal": "Çizgili cam",
+    "moon": "Ay",
+    "mushroom": "Mantar",
+    "paper": "Kâğıt fener",
+    "linen": "Pileli keten",
+    "candle": "Mum",
+    "arch": "Kemer",
+    "stones": "Çakıl taşları"
   },
   "ar": {
     "name": "العربية",
@@ -632,9 +807,19 @@ const messages = {
     "timer": "المؤقت",
     "sleep": "مؤقت النوم",
     "cancel": "إلغاء المؤقت",
-    "usage": "المس المصباح لتشغيله أو إطفائه. اسحب لضبط السطوع أو اختر لونًا. ينطفئ الضوء بصمت عند انتهاء الوقت. إطفاؤه يدويًا يلغي المؤقت.",
+    "usage": "المس الشاشة لتشغيل الضوء أو إطفائه. اختر شكل المصباح والسطوع واللون والمؤقت من الإعدادات. ينطفئ الضوء بصمت عند انتهاء الوقت. إطفاؤه يدويًا يلغي المؤقت.",
     "limit": "اضبط سطوع الشاشة من جهازك. أبقِ الصفحة ظاهرة. قد يؤدي قفل الشاشة أو تبديل التطبيقات إلى انقطاع الضوء أو تأخير الإطفاء.",
-    "warning": "قد تنطفئ الشاشة تلقائيًا."
+    "warning": "قد تنطفئ الشاشة تلقائيًا.",
+    "settings": "الإعدادات",
+    "models": "شكل المصباح",
+    "opal": "زجاج مخدد",
+    "moon": "قمر",
+    "mushroom": "فطر",
+    "paper": "فانوس ورقي",
+    "linen": "كتان مطوي",
+    "candle": "شمعة",
+    "arch": "قوس",
+    "stones": "حصى"
   },
   "hi": {
     "name": "हिन्दी",
@@ -656,9 +841,19 @@ const messages = {
     "timer": "टाइमर",
     "sleep": "स्लीप टाइमर",
     "cancel": "टाइमर रद्द करें",
-    "usage": "लैंप चालू या बंद करने के लिए उसे छुएँ। चमक बदलने के लिए स्लाइड करें या कोई रंग चुनें। समय पूरा होने पर लैंप बिना आवाज़ के बंद हो जाता है। पहले बंद करने पर टाइमर रद्द हो जाता है।",
+    "usage": "लैंप चालू या बंद करने के लिए स्क्रीन छुएँ। सेटिंग में लैंप का रूप, चमक, रंग और टाइमर चुनें। समय पूरा होने पर लैंप बिना आवाज़ के बंद हो जाता है। पहले बंद करने पर टाइमर रद्द हो जाता है।",
     "limit": "स्क्रीन की चमक डिवाइस पर बदलें। पेज खुला रखें। स्क्रीन लॉक करने या ऐप बदलने पर रोशनी बंद हो सकती है या टाइमर में देरी हो सकती है।",
-    "warning": "स्क्रीन अपने आप बंद हो सकती है।"
+    "warning": "स्क्रीन अपने आप बंद हो सकती है।",
+    "settings": "सेटिंग",
+    "models": "लैंप का रूप",
+    "opal": "धारीदार काँच",
+    "moon": "चाँद",
+    "mushroom": "मशरूम",
+    "paper": "कागज़ की लालटेन",
+    "linen": "चुन्नटदार कपड़ा",
+    "candle": "मोमबत्ती",
+    "arch": "मेहराब",
+    "stones": "कंकड़"
   },
   "bn": {
     "name": "বাংলা",
@@ -680,9 +875,19 @@ const messages = {
     "timer": "টাইমার",
     "sleep": "ঘুমের টাইমার",
     "cancel": "টাইমার বাতিল করুন",
-    "usage": "জ্বালাতে বা নেভাতে বাতিতে ট্যাপ করুন। উজ্জ্বলতা বদলাতে স্লাইড করুন বা রং বেছে নিন। সময় শেষ হলে বাতি নিঃশব্দে নিভবে। আগে নিভিয়ে দিলে টাইমার বাতিল হবে।",
+    "usage": "জ্বালাতে বা নেভাতে স্ক্রিনে ট্যাপ করুন। সেটিংসে বাতির ধরন, উজ্জ্বলতা, রং ও টাইমার বেছে নিন। সময় শেষ হলে বাতি নিঃশব্দে নিভবে। আগে নিভিয়ে দিলে টাইমার বাতিল হবে।",
     "limit": "স্ক্রিনের উজ্জ্বলতা ডিভাইসে বদলান। পেজটি দৃশ্যমান রাখুন। স্ক্রিন লক করলে বা অ্যাপ বদলালে আলো নিভে যেতে পারে বা টাইমারে দেরি হতে পারে।",
-    "warning": "স্ক্রিন নিজে থেকে বন্ধ হতে পারে।"
+    "warning": "স্ক্রিন নিজে থেকে বন্ধ হতে পারে।",
+    "settings": "সেটিংস",
+    "models": "বাতির ধরন",
+    "opal": "খাঁজকাটা কাচ",
+    "moon": "চাঁদ",
+    "mushroom": "মাশরুম",
+    "paper": "কাগজের লণ্ঠন",
+    "linen": "ভাঁজ করা কাপড়",
+    "candle": "মোমবাতি",
+    "arch": "খিলান",
+    "stones": "নুড়ি"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -704,9 +909,19 @@ const messages = {
     "timer": "Pewaktu",
     "sleep": "Pewaktu tidur",
     "cancel": "Batalkan pewaktu",
-    "usage": "Ketuk lampu untuk menyalakan atau mematikannya. Geser untuk mengatur kecerahan atau pilih warna. Lampu mati tanpa suara saat waktu habis. Mematikannya lebih awal membatalkan pewaktu.",
+    "usage": "Ketuk layar untuk menyalakan atau mematikan lampu. Pilih model, kecerahan, warna, dan pewaktu di Setelan. Lampu mati tanpa suara saat waktu habis. Mematikannya lebih awal membatalkan pewaktu.",
     "limit": "Atur kecerahan layar di perangkat. Biarkan halaman tetap terlihat. Mengunci layar atau berpindah aplikasi dapat menghentikan cahaya atau menunda pewaktu.",
-    "warning": "Layar dapat mati secara otomatis."
+    "warning": "Layar dapat mati secara otomatis.",
+    "settings": "Setelan",
+    "models": "Model lampu",
+    "opal": "Kaca beralur",
+    "moon": "Bulan",
+    "mushroom": "Jamur",
+    "paper": "Lentera kertas",
+    "linen": "Linen berlipit",
+    "candle": "Lilin",
+    "arch": "Lengkung",
+    "stones": "Kerikil"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -728,9 +943,19 @@ const messages = {
     "timer": "Hẹn giờ",
     "sleep": "Hẹn giờ tắt đèn",
     "cancel": "Hủy hẹn giờ",
-    "usage": "Chạm vào đèn để bật hoặc tắt. Trượt để chỉnh độ sáng hoặc chọn màu. Đèn sẽ tự tắt mà không phát ra âm thanh khi hết giờ. Tắt đèn sớm sẽ hủy hẹn giờ.",
+    "usage": "Chạm vào màn hình để bật hoặc tắt đèn. Trong Cài đặt, chọn kiểu đèn, độ sáng, màu và hẹn giờ. Đèn tự tắt mà không phát ra âm thanh khi hết giờ. Tắt đèn sớm sẽ hủy hẹn giờ.",
     "limit": "Chỉnh độ sáng màn hình trên thiết bị. Giữ trang này hiển thị. Khóa màn hình hoặc chuyển ứng dụng có thể làm gián đoạn ánh sáng hoặc khiến đèn tắt muộn.",
-    "warning": "Màn hình có thể tự tắt."
+    "warning": "Màn hình có thể tự tắt.",
+    "settings": "Cài đặt",
+    "models": "Kiểu đèn",
+    "opal": "Thủy tinh sọc",
+    "moon": "Mặt trăng",
+    "mushroom": "Nấm",
+    "paper": "Đèn lồng giấy",
+    "linen": "Vải xếp ly",
+    "candle": "Nến",
+    "arch": "Vòm",
+    "stones": "Đá cuội"
   },
   "th": {
     "name": "ไทย",
@@ -752,9 +977,19 @@ const messages = {
     "timer": "ตั้งเวลา",
     "sleep": "ตั้งเวลาปิดไฟ",
     "cancel": "ยกเลิกการตั้งเวลา",
-    "usage": "แตะโคมไฟเพื่อเปิดหรือปิด เลื่อนเพื่อปรับความสว่างหรือเลือกสี เมื่อครบเวลาไฟจะดับเองโดยไม่มีเสียง หากปิดไฟก่อนจะยกเลิกการตั้งเวลา",
+    "usage": "แตะหน้าจอเพื่อเปิดหรือปิดไฟ เลือกรูปแบบโคมไฟ ความสว่าง สี และตั้งเวลาปิดไฟได้ในการตั้งค่า เมื่อครบเวลาไฟจะดับเองโดยไม่มีเสียง หากปิดไฟก่อนจะยกเลิกการตั้งเวลา",
     "limit": "ปรับความสว่างหน้าจอที่อุปกรณ์ เปิดหน้านี้ค้างไว้ การล็อกหน้าจอหรือเปลี่ยนแอปอาจทำให้ไฟดับหรือปิดช้ากว่าที่ตั้งไว้",
-    "warning": "หน้าจออาจดับเองโดยอัตโนมัติ"
+    "warning": "หน้าจออาจดับเองโดยอัตโนมัติ",
+    "settings": "การตั้งค่า",
+    "models": "รูปแบบโคมไฟ",
+    "opal": "แก้วลอน",
+    "moon": "ดวงจันทร์",
+    "mushroom": "เห็ด",
+    "paper": "โคมกระดาษ",
+    "linen": "ผ้าจีบ",
+    "candle": "เทียน",
+    "arch": "ซุ้มโค้ง",
+    "stones": "หินซ้อน"
   }
 };
 
@@ -787,11 +1022,15 @@ const finishes = {
   cool:  [[144,183,235], [240,250,255]]
 };
 
+// Contact-shadow widths relative to the lamp canvas.
+const bases = {opal:116, moon:94, mushroom:72, paper:83, linen:99, candle:109, arch:145, stones:123};
+
 function restore(data, now) {
   const end = Number.isSafeInteger(data?.end) && data.end > 0 ? data.end : 0;
   const on = data?.on !== false && (!end || end > now);
   return {
     on, end: on ? end : 0,
+    model: typeof data?.model === 'string' && Object.hasOwn(bases, data.model) ? data.model : 'opal',
     color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
     brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100
       ? data.brightness : 55
@@ -867,7 +1106,256 @@ function drawLamp(buffer, width, height, color) {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { drawLamp, restore, timeLeft, finishes };
+if (typeof module !== 'undefined') module.exports = { drawLamp, restore, timeLeft, finishes, bases };
+</script>
+<script>
+'use strict';
+
+// Main lamp and thumbnails share a 1000 × 920 drawing surface and contact line.
+function renderLamp(canvas, model, color, lit=true) {
+  const c = canvas.getContext('2d');
+  const size = canvas.width;
+  const [edge, core] = finishes[color];
+  const {sin, cos, sqrt, PI} = Math;
+  const rgb = (v, a=1) => 'rgba(' + v.join(',') + ',' + a + ')';
+  const rim = rgb(edge), milk = rgb(core);
+  const tint = (f, a=1) => rgb(edge.map(channel => Math.round(channel*f)),a);
+  let seed = 47;
+  const random = () => (seed = Math.imul(seed,1664525) + 1013904223 >>> 0) / 4294967296;
+  c.clearRect(0,0,size,canvas.height);
+  if (model === 'opal') {
+    const image = c.createImageData(size,canvas.height);
+    drawLamp(image.data,size,canvas.height,color);
+    c.putImageData(image,0,0);
+    return;
+  }
+  c.save();
+  c.scale(size/1000, size/1000);
+  function stops(g, colors) {
+    colors.forEach((v,i) => g.addColorStop(i/(colors.length-1),v));
+    return g;
+  }
+  const across = (x,w,...colors) => stops(c.createLinearGradient(x,0,x+w,0),colors);
+  const down = (y,h,...colors) => stops(c.createLinearGradient(0,y,0,y+h),colors);
+  const glow = (x,y,r,...colors) => stops(c.createRadialGradient(x,y,0,x,y,r),colors);
+  function shape(path, fill) {
+    c.fillStyle = fill;
+    c.fill(new Path2D(path));
+  }
+  function oval(x,y,rx,ry,fill) {
+    c.beginPath();
+    c.ellipse(x,y,rx,ry,0,0,2*PI);
+    c.fillStyle = fill;
+    c.fill();
+  }
+  const bronze = (x,w) => across(x,w,'#3b2116','#b57e46','#ffe4a7','#a7703b','#61361c','#402719','#986838');
+  function foot(y,r,h,metal=false) {
+    const fill = metal ? bronze(500-r,2*r)
+      : across(500-r,2*r,'#3e2419','#91603c','#ba8151','#935f38','#693c22','#372016');
+    const end = y+h;
+    const path = new Path2D('M'+(500-r)+' '+y+'h'+(2*r)+'v'+h+
+      'c0 35 '+(-2*r)+' 35 '+(-2*r)+' 0Z');
+    c.fillStyle = fill;
+    c.fill(path);
+    c.save();
+    c.clip(path);
+    for (let i=0;i<h+50;i++) {
+      c.strokeStyle = random()>.48 ? '#27140731' : '#ffeac121';
+      c.lineWidth = random()*2;
+      c.beginPath();
+      c.ellipse(500,y-30+i*1.5,r*1.09,33,0,0,PI);
+      c.stroke();
+    }
+    c.fillStyle = down(y,h+25,'#241305a1','#ffda920d','#2a12046b');
+    c.fillRect(0,y,1000,h+30);
+    c.restore();
+    oval(500,y,r,26,down(y-26,52,'#432308',tint(.85),'#6b4227'));
+    oval(500,y,r*.92,22,tint(.37));
+    oval(500,end-6,6,5,milk);
+  }
+
+  function moon() {
+    foot(777,257,112);
+    oval(500,416,412,412,glow(455,360,495,milk,milk,rim,tint(.72)));
+    c.save();
+    c.clip();
+    // Layered mineral patches and fine, shallow crater rims.
+    for (const [x,y,r] of [[265,310,123],[390,246,62],[603,300,91],[702,394,75],
+        [730,255,40],[268,456,84],[353,530,43],[463,393,26]]) {
+      for (let j=0;j<90;j++) {
+        const a=random()*PI*2, d=random()*r;
+        const px=x+cos(a)*d, py=y+sin(a)*d;
+        const radius=r*(.12+random()*.55);
+        oval(px,py,radius,radius,glow(px,py,radius,tint(.32,.052),tint(.5,0)));
+      }
+    }
+    for(let i=0;i<2700;i++) {
+      const x=80+random()*840, y=random()*830;
+      const r=1+random()**8*20;
+      oval(x,y,r,r,down(y-r,2*r,'#67371130','#60391109','#fffde13a'));
+    }
+    c.restore();
+    oval(500,416,412,412,glow(500,416,416,'#fff0','#fff0','#fff0','#fff0',rgb(core,.32)));
+  }
+
+  function mushroom() {
+    const body='M379 405 C401 565 336 705 300 826 Q268 915 500 915 Q732 915 700 826 C664 705 599 565 621 405Z';
+    shape(body,across(291,418,tint(.38),rim,milk,tint(.86),tint(.37)));
+    shape(body,down(473,440,'#4817029c','#ffdfaa0a','#5f39191c','#32170688'));
+    oval(500,470,486,88,down(382,176,tint(.72),milk,milk,rim));
+    shape('M14 470 C14 -102 986 -102 986 470 C986 560 14 560 14 470',
+      glow(446,410,556,'#fffcea',milk,milk,rim,tint(.75)));
+    oval(500,478,477,49,down(429,98,rgb(core,0),rgb(core,.36),'#fff6d396'));
+    oval(500,839,8,8,milk);
+  }
+
+  function paper() {
+    foot(812,218,77);
+    oval(500,61,153,36,bronze(347,306));
+    const shell = new Path2D('M351 58 C-130 185 19 769 356 837 Q500 865 644 837 C981 769 1130 185 649 58 Q500 35 351 58');
+    c.fillStyle = glow(500,423,474,milk,milk,rim,tint(.68));
+    c.fill(shell);
+    c.save();
+    c.clip(shell);
+    for(let y=32;y<855;y+=21) {
+      c.beginPath();
+      c.ellipse(500,y,486,43,0,0,PI);
+      c.lineWidth=4;
+      c.strokeStyle=tint(.42,.34);
+      c.stroke();
+      c.translate(0,3);
+      c.strokeStyle=rgb(core,.43);
+      c.lineWidth=2;
+      c.stroke();
+      c.translate(0,-3);
+    }
+    for(let i=0;i<4800;i++) {
+      c.fillStyle=random()>.5?'#fff5d02b':'#60341015';
+      c.fillRect(random()*1000,random()*860,1+random()*14,1+random()*2);
+    }
+    c.restore();
+  }
+
+  function linen() {
+    foot(848,282,41,true);
+    shape('M469 449H531V748Q531 790 657 844Q667 874 500 874Q333 874 343 844Q469 790 469 748Z',bronze(413,174));
+    oval(500,679,71,71,glow(471,645,105,'#fffadb','#d59a54','#532b13','#97633e'));
+    oval(500,499,455,45,tint(.84));
+    const cover=new Path2D('M206 52 Q500 19 794 52 L955 499 Q500 574 45 499Z');
+    c.fillStyle=glow(500,370,498,milk,milk,rim,tint(.76));
+    c.fill(cover);
+    c.save();
+    c.clip(cover);
+    for(let i=-27;i<27;i++) {
+      const x1=sin(i*PI/54), x2=sin((i+1)*PI/54);
+      c.beginPath();
+      c.moveTo(500+280*x1,0);
+      c.lineTo(500+280*x2,0);
+      c.lineTo(500+480*x2,570);
+      c.lineTo(500+480*x1,570);
+      c.fillStyle=i%2 ? '#77380e27' : '#fff6ba2b';
+      c.fill();
+    }
+    c.strokeStyle=tint(.43,.54);
+    c.lineWidth=22;
+    c.stroke(cover);
+    c.restore();
+  }
+
+  function candle() {
+    foot(816,303,73,true);
+    shape('M178 412L205 828Q500 906 795 828L822 412Z',
+      across(178,644,tint(.53),rim,milk,milk,rim,tint(.52)));
+    oval(500,412,322,65,down(347,130,tint(.71),milk,rim));
+    oval(500,412,286,53,glow(500,392,270,'#fffdf3',milk,rim));
+    for(let i=-22;i<=22;i++) {
+      const a=i*PI/46;
+      c.beginPath();
+      c.moveTo(500+318*sin(a),413+65*cos(a));
+      c.lineTo(500+292*sin(a),827+38*cos(a));
+      c.lineWidth=4*cos(a)+1;
+      c.strokeStyle='#57240534';
+      c.stroke();
+    }
+    if (lit) {
+      oval(500,295,290,290,glow(500,295,290,rgb(core,.75),rgb(edge,0)));
+      shape('M488 395 Q335 326 535 52 C471 195 706 312 516 395Z',
+        down(52,343,rim,milk,'#fffde9','#fffce4',tint(.93)));
+    }
+    shape('M493 425 Q504 383 487 348 Q515 361 510 426Z','#5e351f');
+  }
+
+  function arch() {
+    foot(816,423,73);
+    for(let i=0;i<5;i++) {
+      const r=405-81*i;
+      c.beginPath();
+      c.moveTo(500-r,819);
+      c.lineTo(500-r,475);
+      c.arc(500,475,r,PI,2*PI);
+      c.lineTo(500+r,819);
+      c.quadraticCurveTo(500,846,500-r,819);
+      c.fillStyle=across(500-r,2*r,tint(.69),rim,milk,rim,tint(.72));
+      c.fill();
+      c.strokeStyle=rgb(core,.48);
+      c.lineWidth=6;
+      c.stroke();
+      c.lineWidth=14;
+      c.strokeStyle=tint(.32,.19);
+      c.stroke();
+    }
+  }
+
+  function stones() {
+    for (const [x,y,w,h,angle] of [[497,734,456,180,.015],[522,445,329,161,-.073],[471,181,223,137,.09]]) {
+      c.save();
+      c.translate(x,y);
+      c.rotate(angle);
+      c.scale(w,h);
+      oval(0,0,1,1,glow(-.18,-.29,1.42,milk,milk,rim,tint(.45)));
+      if (y>200) {
+        c.scale(.74,.24);
+        oval(0,-3.45,1,1,glow(0,-3.45,1,tint(.26,.66),tint(.45,0)));
+      }
+      c.restore();
+    }
+  }
+
+  const draw = {moon,mushroom,paper,linen,candle,arch,stones};
+  draw[model]();
+  c.restore();
+  const pixels = c.getImageData(0,0,size,canvas.height);
+  const data = pixels.data;
+  for (let i=0;i<data.length;i+=4) {
+    if (!data[i+3]) continue;
+    const n=(random()-.5)*(model==='moon'?25:8);
+    for(let k=0;k<3;k++) data[i+k]+=n;
+  }
+  c.putImageData(pixels,0,0);
+}
+
+// A fixed texture avoids shimmer when the window or the brightness changes.
+function drawTable(canvas) {
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(w,h);
+  const {sin,cos} = Math;
+  let seed=35;
+  const noise=() => (seed=Math.imul(seed,16807)>>>0)/4294967296 - .5;
+  for(let y=0;y<h;y++) {
+    const grain = noise();
+    for(let x=0;x<w;x++) {
+      const a=x/w, b=y/h;
+      const phase=490*Math.log(1+b)+5*sin(7*a+6*b)+2*cos(17*a+12*b)+.6*sin(40*a-15*b);
+      const line=sin(phase)+.7*cos(2.1*phase+8*a)+.5*cos(3.7*phase);
+      const value=line*11+noise()*33+grain*14;
+      const i=(y*w+x)*4;
+      image.data[i]=image.data[i+1]=image.data[i+2]=value>0 ? 255 : 0;
+      image.data[i+3]=Math.abs(value);
+    }
+  }
+  ctx.putImageData(image,0,0);
+}
 </script>
 <script>
 'use strict';
@@ -881,10 +1369,11 @@ const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');
 const canvas = el('glass');
-const context = canvas.getContext('2d');
-canvas.width = Math.min(960, Math.max(600, Math.round(lamp.clientWidth * devicePixelRatio)));
+const panel = el('panel');
+const models = el('models');
+canvas.width = Math.min(960, Math.max(660, Math.round(canvas.clientWidth * devicePixelRatio)));
 canvas.height = Math.round(canvas.width * .92);
-const picture = context.createImageData(canvas.width, canvas.height);
+drawTable(el('grain'));
 let painted;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let saved;
@@ -897,7 +1386,10 @@ const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
 
 function showNotice() {
-  el('notice').textContent = state.on && unavailable ? t.warning : '';
+  const message = state.on && unavailable ? t.warning : '';
+  for (const node of [el('notice'),el('wakeHelp')]) {
+    if (node.textContent !== message) node.textContent = message;
+  }
 }
 
 async function keepAwake() {
@@ -947,13 +1439,20 @@ function tick() {
 }
 
 function paint() {
-  const {on, brightness, color} = state;
+  const {on, brightness, color, model} = state;
   document.body.classList.toggle('off', !on);
   lamp.setAttribute('aria-pressed', String(on));
-  if (painted !== color) {
-    drawLamp(picture.data, canvas.width, canvas.height, color);
-    context.putImageData(picture, 0, 0);
-    painted = color;
+  const key = color + model + (model === 'candle' && !on ? '-out' : '');
+  if (painted !== key) {
+    renderLamp(canvas,model,color,on);
+    painted = key;
+    lamp.dataset.model = model;
+    lamp.style.setProperty('--base', bases[model] + '%');
+    lamp.querySelector('.switch').hidden = model !== 'opal';
+    el('modelName').textContent = t[model];
+    for (const button of models.children) {
+      button.setAttribute('aria-pressed', String(button.id === model));
+    }
     for (const button of el('colors').children) {
       button.setAttribute('aria-pressed', String(button.id === color));
     }
@@ -985,6 +1484,30 @@ function setPower(on) {
   commit();
 }
 
+for (const key of Object.keys(bases)) {
+  const button = document.createElement('button');
+  button.id = key;
+  button.onclick = () => {
+    state.model = key;
+    setPower(true);
+  };
+  models.append(button);
+}
+
+el('settings').onclick = () => {
+  if (!models.querySelector('canvas')) {
+    for (const button of models.children) {
+      const miniature = document.createElement('canvas');
+      miniature.width = 144;
+      miniature.height = 132;
+      miniature.setAttribute('aria-hidden','true');
+      renderLamp(miniature,button.id,'warm');
+      button.append(miniature);
+    }
+  }
+  panel.showModal();
+  panel.scrollTop = 0;
+};
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
@@ -996,9 +1519,11 @@ function translate() {
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';
-  for (const id of ['language','help','lamp','brightness','colors', ...Object.keys(finishes)]) {
+  for (const id of ['settings','language','help','lamp','brightness','colors', ...Object.keys(finishes), ...Object.keys(bases)]) {
     el(id).setAttribute('aria-label', t[id]);
   }
+  el('modelName').textContent = t[state.model];
+  for (const button of models.children) button.title = t[button.id];
   for (const button of document.querySelectorAll('.close')) button.setAttribute('aria-label', t.close);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   el('durations').replaceChildren();

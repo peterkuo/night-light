@@ -8,11 +8,15 @@ const finishes = {
   cool:  [[144,183,235], [240,250,255]]
 };
 
+// Contact-shadow widths relative to the lamp canvas.
+const bases = {opal:116, moon:94, mushroom:72, paper:83, linen:99, candle:109, arch:145, stones:123};
+
 function restore(data, now) {
   const end = Number.isSafeInteger(data?.end) && data.end > 0 ? data.end : 0;
   const on = data?.on !== false && (!end || end > now);
   return {
     on, end: on ? end : 0,
+    model: typeof data?.model === 'string' && Object.hasOwn(bases, data.model) ? data.model : 'opal',
     color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
     brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100
       ? data.brightness : 55
@@ -88,4 +92,4 @@ function drawLamp(buffer, width, height, color) {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { drawLamp, restore, timeLeft, finishes };
+if (typeof module !== 'undefined') module.exports = { drawLamp, restore, timeLeft, finishes, bases };

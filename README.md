@@ -1,10 +1,12 @@
 # webNightLight
 
-[Open the local preview](http://127.0.0.1:4876/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
+[Open the local preview](http://127.0.0.1:4877/) after starting the server below, or open [offline.html](offline.html) from your local copy in a browser.
 
-A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere on the lamp to switch it on or off. Use the slider to dim the light and the four color samples to choose amber, warm, soft white or cool white. Changing brightness or color turns the light on.
+A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
-Choose **Timer** for 15, 30, 60 or 120 minutes. The display shows minutes and seconds remaining. Tap it to change or cancel the timer. Turning the lamp off clears the timer. It switches off silently.
+Choose a thumbnail to preview fluted glass, the moon, a mushroom, a paper lantern, pleated linen, a candle, an arch or stacked pebbles. The controls sit below the light on a phone in portrait and beside it in wide layouts. Use the slider to dim the light and choose amber, warm, soft white or cool white. Picking a lamp or adjusting the light turns it on.
+
+In **Settings**, choose **Timer** for 15, 30, 60 or 120 minutes. Open Settings again to see minutes and seconds remaining. Tap the time to change or cancel it. Turning the lamp off clears the timer. It switches off silently.
 
 The slider changes the light drawn on the page. Use your device settings to adjust screen brightness. Keep the page visible. The app requests a screen wake lock while the lamp is on and warns you if it cannot keep the display awake. Locking the screen or switching apps can interrupt the light and delay the timer. When reopened, the app checks the deadline against the device clock.
 
@@ -13,11 +15,11 @@ The slider changes the light drawn on the page. Use your device settings to adju
 - **iPhone and iPad** — In Safari, choose Share → Add to Home Screen → Add.
 - **Android phones and tablets** — In Chrome, open the ⋮ menu, select Install or Add to Home screen and follow the prompts.
 
-Open the installed app once online to cache its files. For a standalone copy, use **Ctrl+S**, **⌘S** or **? → Download offline HTML**. Open `webNightLight.html` by itself in a browser that runs JavaScript. Some mobile file viewers only show a preview. The file includes the translations and license. Download a fresh copy for updates.
+Open the installed app once online to cache its files. For a standalone copy, use **Ctrl+S**, **⌘S** or **Settings → ? → Download offline HTML**. Open `webNightLight.html` by itself in a browser that runs JavaScript. Some mobile file viewers only show a preview. The file includes the translations and license. Download a fresh copy for updates.
 
 ## Language and privacy
 
-Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No analytics, accounts or external assets are used.
+Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe in Settings. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, lamp style, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No analytics, accounts or external assets are used.
 
 ## Local development
 
@@ -26,10 +28,10 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/offline.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs 4876
+node tools/preview.mjs 4877
 ```
 
-Run `node tools/icons.mjs` to redraw the home screen icons after changing the lamp artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.
+Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.
 
 For an authorized release, confirm the GitHub origin and Pages settings first. Run `node tools/publish.mjs` on a clean main branch. It checks the remote revision, sets the release number, rebuilds the standalone page, runs tests, pushes and verifies the remote commit. Verify Pages and the live version separately.
 

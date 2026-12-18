@@ -59,14 +59,14 @@ test('cache and home screen assets are local', () => {
 const { restore, timeLeft, drawLamp, finishes } = createRequire(import.meta.url)('../lamp.js');
 
 test('gentle first light and safe defaults for invalid settings', () => {
-  const defaults = {on:true, color:'warm', brightness:55, end:0};
+  const defaults = {on:true, model:'opal', color:'warm', brightness:55, end:0};
   assert.deepEqual(restore(null, 1000), defaults);
   assert.deepEqual(restore({color:'constructor',brightness:101,end:'bad'}, 1000), defaults);
   assert.deepEqual(restore({color:['cool'],brightness:0}, 1000), defaults);
 });
 
 test('a deadline survives reload and expires even while the page was asleep', () => {
-  const running = {on:true, color:'amber', brightness:1, end:10000};
+  const running = {on:true, model:'moon', color:'amber', brightness:1, end:10000};
   assert.deepEqual(restore(running, 9999), running);
   const off = {...running, on:false, end:0};
   assert.deepEqual(restore(running, 10000), off);
@@ -94,4 +94,15 @@ test('all four lamps have distinct light, a base and transparent corners', () =>
     colors.add(data.slice(4*4050,4*4050+3).join(','));
   }
   assert.equal(colors.size,4);
+});
+
+test('lamp styles are localized and older settings retain their light', () => {
+  const {bases} = createRequire(import.meta.url)('../lamp.js');
+  assert.equal(restore({color:'amber',brightness:18}, 0).model,'opal');
+  assert.equal(restore({model:'toString'}, 0).model,'opal');
+  assert.equal(Object.keys(bases).length,8);
+  for (const key of Object.keys(bases)) {
+    assert.equal(restore({model:key}, 0).model,key);
+    for (const t of Object.values(messages)) assert.ok(t[key]?.trim());
+  }
 });
