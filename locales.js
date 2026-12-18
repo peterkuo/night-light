@@ -2,6 +2,8 @@
 
 const messages = {
   "en": {
+    "playFire": "Play flame animation",
+    "pauseFire": "Pause flame animation",
     "name": "English",
     "language": "Language",
     "auto": "Automatic",
@@ -55,6 +57,8 @@ const messages = {
     "bear": "Sleepy bear"
   },
   "zh-TW": {
+    "playFire": "播放火焰動畫",
+    "pauseFire": "暫停火焰動畫",
     "name": "繁體中文",
     "language": "語言",
     "auto": "自動偵測",
@@ -108,6 +112,8 @@ const messages = {
     "bear": "睡臉小熊燈"
   },
   "zh-CN": {
+    "playFire": "播放火焰动画",
+    "pauseFire": "暂停火焰动画",
     "name": "简体中文",
     "language": "语言",
     "auto": "自动检测",
@@ -161,6 +167,8 @@ const messages = {
     "bear": "睡脸小熊灯"
   },
   "ja": {
+    "playFire": "炎のアニメーションを再生",
+    "pauseFire": "炎のアニメーションを一時停止",
     "name": "日本語",
     "language": "言語",
     "auto": "自動",
@@ -214,6 +222,8 @@ const messages = {
     "bear": "おやすみくま"
   },
   "ko": {
+    "playFire": "불꽃 애니메이션 재생",
+    "pauseFire": "불꽃 애니메이션 일시 정지",
     "name": "한국어",
     "language": "언어",
     "auto": "자동",
@@ -267,6 +277,8 @@ const messages = {
     "bear": "잠자는 아기 곰"
   },
   "es": {
+    "playFire": "Animar la llama",
+    "pauseFire": "Pausar la animación de la llama",
     "name": "Español",
     "language": "Idioma",
     "auto": "Automático",
@@ -320,6 +332,8 @@ const messages = {
     "bear": "Osito dormido"
   },
   "pt": {
+    "playFire": "Animar a chama",
+    "pauseFire": "Pausar a animação da chama",
     "name": "Português",
     "language": "Idioma",
     "auto": "Automático",
@@ -373,6 +387,8 @@ const messages = {
     "bear": "Ursinho dormindo"
   },
   "fr": {
+    "playFire": "Animer la flamme",
+    "pauseFire": "Suspendre l’animation de la flamme",
     "name": "Français",
     "language": "Langue",
     "auto": "Automatique",
@@ -426,6 +442,8 @@ const messages = {
     "bear": "Ourson endormi"
   },
   "de": {
+    "playFire": "Flammenanimation abspielen",
+    "pauseFire": "Flammenanimation pausieren",
     "name": "Deutsch",
     "language": "Sprache",
     "auto": "Automatisch",
@@ -479,6 +497,8 @@ const messages = {
     "bear": "Schlafender Bär"
   },
   "it": {
+    "playFire": "Avvia animazione della fiamma",
+    "pauseFire": "Sospendi animazione della fiamma",
     "name": "Italiano",
     "language": "Lingua",
     "auto": "Automatica",
@@ -532,6 +552,8 @@ const messages = {
     "bear": "Orsetto assonnato"
   },
   "ru": {
+    "playFire": "Включить анимацию пламени",
+    "pauseFire": "Приостановить анимацию пламени",
     "name": "Русский",
     "language": "Язык",
     "auto": "Автоматически",
@@ -585,6 +607,8 @@ const messages = {
     "bear": "Сонный мишка"
   },
   "tr": {
+    "playFire": "Alev animasyonunu oynat",
+    "pauseFire": "Alev animasyonunu duraklat",
     "name": "Türkçe",
     "language": "Dil",
     "auto": "Otomatik",
@@ -638,6 +662,8 @@ const messages = {
     "bear": "Uykucu ayıcık"
   },
   "ar": {
+    "playFire": "تشغيل حركة اللهب",
+    "pauseFire": "إيقاف حركة اللهب مؤقتًا",
     "name": "العربية",
     "language": "اللغة",
     "auto": "تلقائي",
@@ -691,6 +717,8 @@ const messages = {
     "bear": "دب صغير نائم"
   },
   "hi": {
+    "playFire": "लौ का ऐनिमेशन चलाएँ",
+    "pauseFire": "लौ का ऐनिमेशन रोकें",
     "name": "हिन्दी",
     "language": "भाषा",
     "auto": "स्वचालित",
@@ -744,6 +772,8 @@ const messages = {
     "bear": "सोता भालू"
   },
   "bn": {
+    "playFire": "শিখার অ্যানিমেশন চালান",
+    "pauseFire": "শিখার অ্যানিমেশন থামান",
     "name": "বাংলা",
     "language": "ভাষা",
     "auto": "স্বয়ংক্রিয়",
@@ -797,6 +827,8 @@ const messages = {
     "bear": "ঘুমন্ত ভালুকছানা"
   },
   "id": {
+    "playFire": "Putar animasi api",
+    "pauseFire": "Jeda animasi api",
     "name": "Bahasa Indonesia",
     "language": "Bahasa",
     "auto": "Otomatis",
@@ -850,6 +882,8 @@ const messages = {
     "bear": "Beruang mengantuk"
   },
   "vi": {
+    "playFire": "Phát hoạt ảnh ngọn lửa",
+    "pauseFire": "Tạm dừng hoạt ảnh ngọn lửa",
     "name": "Tiếng Việt",
     "language": "Ngôn ngữ",
     "auto": "Tự động",
@@ -903,6 +937,8 @@ const messages = {
     "bear": "Gấu con ngủ say"
   },
   "th": {
+    "playFire": "เล่นภาพเคลื่อนไหวของเปลวไฟ",
+    "pauseFire": "หยุดภาพเคลื่อนไหวของเปลวไฟชั่วคราว",
     "name": "ไทย",
     "language": "ภาษา",
     "auto": "อัตโนมัติ",

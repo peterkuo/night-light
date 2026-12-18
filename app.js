@@ -29,7 +29,41 @@ let t, interval, sentinel, pending = false, unavailable = false;
 const flame = el('flame');
 const fire = flame.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let frame = 0, lastPaint = 0;
+const motion = el('motion');
+const motionKey = 'webNightLight.motion.';
+const overrides = new Map();
+for (const model of Object.keys(flames)) {
+  try {
+    const value = localStorage.getItem(motionKey + model);
+    if (value === 'play' || value === 'pause') overrides.set(model, value === 'play');
+  } catch {}
+}
+let frame = 0, lastPaint = 0, fireTime = 0;
+
+function playing() {
+  return overrides.get(state.model) ?? !still.matches;
+}
+
+function updateMotionButton() {
+  motion.hidden = !Object.hasOwn(flames, state.model);
+  motion.classList.toggle('playing', playing());
+  motion.title = playing() ? t.pauseFire : t.playFire;
+  motion.setAttribute('aria-label', motion.title);
+}
+
+motion.onclick = () => {
+  const model = state.model;
+  const play = !playing();
+  // Toggling back to the system default clears this lamp's override.
+  if (play === !still.matches) overrides.delete(model);
+  else overrides.set(model, play);
+  try {
+    if (overrides.has(model)) localStorage.setItem(motionKey + model, play ? 'play' : 'pause');
+    else localStorage.removeItem(motionKey + model);
+  } catch {}
+  if (play && !state.on) setPower(true);
+  else syncFire();
+};
 
 function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
@@ -41,7 +75,8 @@ function renderFire(time) {
 
 function animateFire(now) {
   if (now-lastPaint >= 1000/25) {
-    renderFire(now/1000);
+    fireTime += (now-lastPaint)/1000;
+    renderFire(fireTime);
     lastPaint = now;
   }
   frame = requestAnimationFrame(animateFire);
@@ -51,13 +86,17 @@ function syncFire() {
   const animated = Object.hasOwn(flames,state.model);
   const active = state.on && animated && el('art-'+state.model).naturalWidth && !document.hidden;
   flame.hidden = !active;
-  if (!active || still.matches) {
+  updateMotionButton();
+  if (!active || !playing()) {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    if (active) renderFire(0);
+    if (active) renderFire(fireTime);
   } else {
-    renderFire(performance.now()/1000);
-    if (!frame) frame = requestAnimationFrame(animateFire);
+    renderFire(fireTime);
+    if (!frame) {
+      lastPaint = performance.now();
+      frame = requestAnimationFrame(animateFire);
+    }
   }
 }
 still.addEventListener('change',syncFire);
@@ -208,6 +247,7 @@ for (const [code, text] of Object.entries(messages)) language.add(new Option(tex
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
+  updateMotionButton();
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;

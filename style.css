@@ -205,6 +205,11 @@ pre { white-space: pre-wrap }
 #panel::backdrop { background: transparent }
 #panel form { padding: 6px 0 }
 #panel h2 { margin-inline-end: auto; font-size: 18px }
+#motion { width: 44px; height: 44px; color: #ffce92; border-radius: 50% }
+#motion[hidden], #motion.playing .play, #motion:not(.playing) .pause { display: none }
+@media (max-width: 780px) {
+  #panel:lang(de) h2, #panel:lang(it) h2 { font-size: 15px }
+}
 .selection { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin: 2px 0 10px }
 #modelTitle { color: #d5c0ad }
 #modelName { font-weight: 500; color: #ffcf95 }

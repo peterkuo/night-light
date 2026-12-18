@@ -123,6 +123,62 @@ test('retired arch falls back to opal and keeps the saved settings', () => {
   for (const t of Object.values(messages)) assert.ok(!Object.hasOwn(t,'arch'));
 });
 
+test('fireplace playback can override reduced motion without enabling other lamps', () => {
+  const app = read('app.js');
+  const controller = app.slice(app.indexOf("const flame = el("),app.indexOf("function showNotice()"));
+  const state = {model:'fireplace', on:true};
+  const storage = new Map();
+  const media = {matches:true, addEventListener(type,fn){ this.change=fn; }};
+  const document = {hidden:false};
+  const button = {classList:{toggle(){}},setAttribute(){}};
+  const canvas = {getContext:()=>({clearRect(){},save(){},scale(){},restore(){}})};
+  let next, time;
+  function load() {
+    next = null;
+    return runInNewContext(controller+'\nsyncFire(); syncFire', {
+      state, document, t:messages.en, matchMedia:()=>media,
+      el:id=>id==='motion' ? button : id==='flame' ? canvas : {naturalWidth:100},
+      flames:{fireplace:(_,t)=>{time=t;}, candle(){}, votive(){}},
+      localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+      performance:{now:()=>0},
+      requestAnimationFrame(fn){ next=fn; return 1; },
+      cancelAnimationFrame(){ next=null; }
+    });
+  }
+  load();
+  assert.equal(next,null);
+  assert.equal(button.title,messages.en.playFire);
+  button.onclick();
+  next(200);
+  assert.equal(time,.2);
+  assert.equal(button.title,messages.en.pauseFire);
+  const sync = load();
+  next(400);
+  assert.equal(time,.4);
+  for (const model of ['candle','votive','moon','fireplace']) {
+    state.model=model;
+    sync();
+    assert.equal(!!next,model==='fireplace');
+    assert.equal(button.hidden,model==='moon');
+  }
+  document.hidden=true;
+  sync();
+  assert.equal(next,null);
+  document.hidden=false;
+  sync();
+  next(700);
+  button.onclick();
+  assert.equal(next,null);
+  assert.equal(time,1.1);
+  assert.equal(storage.size,0);
+  media.matches=false;
+  media.change();
+  assert.ok(next);
+  state.on=false;
+  sync();
+  assert.equal(next,null);
+});
+
 test('flame tip moves to both sides smoothly within the glass', () => {
   const {flamePose} = runInNewContext(read('shades.js') + '\n({flamePose})');
   let left = 0, right = 0;

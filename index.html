@@ -70,6 +70,13 @@
   <dialog id="panel" aria-labelledby="panelTitle">
     <form method="dialog">
       <h2 id="panelTitle" data-text="settings">Settings</h2>
+      <button type="button" id="motion" aria-label="Play flame animation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path class="play" d="M10 8.3 16 12l-6 3.7Z" fill="currentColor"/>
+          <path class="pause" d="M10 8.5v7m4-7v7" stroke-width="2.4"/>
+        </svg>
+      </button>
       <div class="globe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
         <select id="language" aria-label="Language"></select>
