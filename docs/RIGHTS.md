@@ -12,7 +12,7 @@
 | 本專案新增的介面、程式、文件、18 語系燈具文字、手繪 SVG 路徑和程式生成燈具、PNG 圖示 | TaiOne，MIT | 以 lamp.js、shades.js 與 tools/icons.mjs 製作燈具合成、調色、燭火和壁爐動態光影、桌面紋理、備援圖形與主畫面圖示，散布同上 | LICENSE、offline.html |
 | 20 款透明燈具圖片 | 以 OpenAI 內建 imagegen 生成，保留原始提示見下方 | lamps/ 下所有圖片，原尺寸轉 WebP 並內嵌於單檔。授權核對見上方紀錄 | 本文件 |
 
-字型由使用者裝置提供。20 張圖片隨專案打包，不從外站載入。沒有內嵌外部字型、音效、追蹤碼或第三方執行套件。Node.js、Git、Edge 與 Playwright 僅用於開發、測試，未打包。設定與到期時間只存於使用者瀏覽器。
+字型由使用者裝置提供。20 張圖片隨專案打包，不從外站載入。沒有內嵌外部字型、音效或第三方執行套件。Node.js、Git、Edge 與 Playwright 僅用於開發、測試，未打包。設定與到期時間只存於使用者瀏覽器。
 
 ## 素材生成提示
 
@@ -141,3 +141,7 @@ One delicate, extremely thin-walled clear glass round votive holder containing a
 #### lamps/bear.webp
 
 An original irresistibly cozy softly glowing bedside nightlight shaped as a tiny sleepy teddy bear sitting upright with its head gently tilted, round plump little paws resting on its rounded pale buttercream belly, two little feet with tiny peach paw pads. A round soft caramel honey head with two cute round teddy bear ears with peach centers, a small creamy raised oval muzzle, dark brown silky nose, a delicate smiling mouth and warm blush cheeks. BOTH EYES CLOSED in two simple curved sleepy arcs. Peaceful happy bedtime expression. Smooth translucent soft-touch frosted silicone, not fur, with subtle golden rim lighting from the warm glow emanating from within the body and face. An authentic elegant minimalist Japanese nursery night lamp, simple and cuddly proportions. No base, no patterns, no accessories or clothes. Clearly a bear, no tail, no moon.
+
+## 瀏覽統計（2026-12-20）
+
+正式站以 [GoatCounter 計數端點](https://www.goatcounter.com/help/pixel) 統計連線瀏覽。未散布第三方統計程式。固定路徑和標題，排除網址參數、操作與輸入。服務會處理 IP 與瀏覽器資訊以辨識工作階段。見[隱私說明](https://www.goatcounter.com/help/privacy)和[使用條款](https://www.goatcounter.com/help/terms)。公開說明見 README，下載版不啟用。

@@ -18,6 +18,10 @@ In **Settings**, choose **Timer** for 15, 30, 60 or 120 minutes. Open Settings a
 
 The slider changes the light drawn on the page. Use your device settings to adjust screen brightness. Keep the page visible. The app requests a screen wake lock while the lamp is on and warns you if it cannot keep the display awake. Locking the screen or switching apps can interrupt the light and delay the timer. When reopened, the app checks the deadline against the device clock.
 
+## Page views
+
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webNightLight/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+
 ## Home screen and offline use
 
 - **iPhone and iPad** — In Safari, choose Share → Add to Home Screen → Add.
@@ -31,7 +35,7 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 ## Language and privacy
 
-Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe in Settings. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, lamp style, background, animation preferences, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No analytics, accounts or external assets are used.
+Automatic uses the browser’s primary language, falling back to English. Choose from 18 languages using the globe in Settings. A link such as `?lang=zh-TW` overrides your saved choice for that visit. The app saves the language, power, lamp style, background, animation preferences, brightness, color and timer deadline locally when storage is available. The downloaded file contains no personal settings. No accounts or external assets are required.
 
 ## Local development
 
