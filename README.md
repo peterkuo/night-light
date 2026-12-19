@@ -27,7 +27,7 @@ Open the installed app once online to cache its files. For a standalone copy, us
 
 ## Updates
 
-Choose **Settings → ? → Check for updates and install** to check for a new version. The site and Home Screen app keep using the installed version until you request an update. A successful download takes effect on your next opening so it won't interrupt a running timer. If an update fails, the installed copy remains available. Browser storage can be cleared, so download the current HTML before updating if you want to keep it. The downloaded file stays on its original version even when online.
+Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **Settings → ? → Check for updates and install** inside the installed app to upgrade it. A successful download takes effect on your next opening so it won't interrupt a running timer. If an update fails, the installed copy remains available. Browser storage can be cleared, so download the current HTML before updating if you want to keep it. The downloaded file stays on its original version even when online.
 
 ## Language and privacy
 

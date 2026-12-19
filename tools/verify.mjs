@@ -289,7 +289,7 @@ test('round votive sways around two thirds of the full glass height', () => {
   assert.ok(Math.abs(total/1500-2/3)<.001);
 });
 
-test('Help distinguishes manual website updates from fixed offline files', () => {
+test('Help distinguishes installed and browser updates from fixed offline files', () => {
   const page = read('index.html');
   const file = read('offline.html');
   assert.match(page, /id="update".*data-text="checkUpdate"/);
@@ -298,7 +298,7 @@ test('Help distinguishes manual website updates from fixed offline files', () =>
   assert.doesNotMatch(file, /data-text="updates"|serviceWorker|location\.reload|id="offline"|id="update"|\bfetch\(/);
   for (const t of Object.values(messages)) {
     for (const key of ['checking','latest','updated','updateFailed','checkUpdate']) assert.ok(t[key]?.trim());
-    assert.ok(t.updates.includes('HTML') && t.fixedVersion.includes('HTML'));
+    assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
   assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
 });
@@ -310,7 +310,7 @@ test('a download keeps the blank HTML for the displayed release', async () => {
     const urls = [];
     runInNewContext(read('version.js')+'\n'+read('download.js'), {
       document:{getElementById:()=>link,addEventListener(){}},
-      window:{caches:{}}, navigator:{serviceWorker:{ready:Promise.resolve({scope:'https://example.org/app/'})}},
+      installedMode:true, window:{caches:{}}, navigator:{serviceWorker:{ready:Promise.resolve({scope:'https://example.org/app/'})}},
       caches:{match:async (url, options) => {
         assert.equal(options.cacheName, 'webapp:https://example.org/app/:manual');
         return new Response(match ? file : file.replace(read('version.js').trim(), "const RELEASE = 'other';"));
@@ -474,4 +474,40 @@ test('all localized install files match the directory and are cached', () => {
     assert.equal(read(file), contents, file);
     assert.ok(worker.includes("'./" + file + "'"), file);
   }
+});
+
+test('browser launches advance independently from installed windows, including offline retries',async()=>{
+  const scope='https://example.org/app/';
+  const events={}, state={manual:1,browser:1};
+  let online=2, checks=0, broken=false;
+  const version = n => new Response("const RELEASE = 'v00" + n + "';");
+  const mode = key => key.split(':').at(-1);
+  const caches = {
+    open: async key=>({
+      match:async()=>version(state[mode(key)]),
+      addAll:async()=>{if(broken)throw Error('offline');state[mode(key)]=online;}
+    }),
+    match:async(file,{cacheName})=>new Response('<head></head><script src="./app.js"></script>'+state[mode(cacheName)])
+  };
+  const self={registration:{scope},addEventListener(k,fn){events[k]=fn;}};
+  runInNewContext(read('sw.js'),{self,caches,Request:class {}, Response,URL,setTimeout,clearTimeout,
+    fetch:async()=>{checks++;return version(online);}});
+  async function open(search){
+    let result;
+    events.fetch({request:{url:scope+search,mode:'navigate',method:'GET'},respondWith(p){result=p;}});
+    return (await result).text();
+  }
+  assert.match(await open('?lang=ja'),/navigator.standalone/);
+  assert.match(await open('?__launch=installed'),/__assets=installed.*1$/);
+  assert.equal(checks,0);
+  assert.match(await open('?__launch=browser'),/__assets=browser.*2$/);
+  assert.equal(checks,1);
+  online=3;broken=true;
+  assert.match(await open('?__launch=browser'),/__assets=browser.*2$/);
+  assert.equal(checks,2);
+  broken=false;
+  assert.match(await open('?__launch=installed'),/__assets=installed.*1$/);
+  assert.equal(checks,2);
+  assert.match(await open('?__launch=browser'),/__assets=browser.*3$/);
+  assert.deepEqual(state,{manual:1,browser:3});
 });
