@@ -7,7 +7,7 @@ const language = el('language');
 const dimmer = el('brightness');
 const blackBackground = el('blackBackground');
 const themeColor = document.querySelector('meta[name="theme-color"]');
-const roomColor = themeColor.content;
+const roomColor = '#191411';
 const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');

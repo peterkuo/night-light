@@ -80,20 +80,32 @@ test('cache and home screen assets are local', () => {
 const { restore, timeLeft, drawLamp, finishes } = createRequire(import.meta.url)('../lamp.js');
 
 test('gentle first light and safe defaults for invalid settings', () => {
-  const defaults = {on:true, blackBackground:false, model:'opal', color:'warm', brightness:55, end:0};
+  const defaults = {on:true, blackBackground:true, model:'opal', color:'warm', brightness:55, end:0};
   assert.deepEqual(restore(null, 1000), defaults);
   assert.deepEqual(restore({color:'constructor',brightness:101,end:'bad'}, 1000), defaults);
   assert.deepEqual(restore({color:['cool'],brightness:0}, 1000), defaults);
 });
 
-test('black background is opt-in and independent of model, power and timer', () => {
-  for (const value of [undefined, null, 1, 'true', false]) {
-    assert.equal(restore({blackBackground:value}, 0).blackBackground,false);
+test('black background is the default before and after settings load', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.background_color,'#000000');
+  assert.equal(manifest.theme_color,'#000000');
+  const html = read('index.html');
+  assert.match(html,/<html [^>]*class="black"/);
+  assert.match(html,/name="theme-color" content="#000000"/);
+  assert.match(html,/id="blackBackground" [^>]*aria-checked="true"/);
+  for (const value of [undefined, null, 0, 1, 'false', 'true']) {
+    assert.equal(restore({blackBackground:value}, 0).blackBackground,true);
   }
+});
+
+test('both background choices survive lamp changes and timer expiry', () => {
   for (const model of Object.keys(createRequire(import.meta.url)('../lamp.js').bases)) {
-    const saved = {model,blackBackground:true,color:'cream',brightness:29,on:true,end:6000};
-    assert.deepEqual(restore(saved,5000),saved);
-    assert.deepEqual(restore(saved,6000),{...saved,on:false,end:0});
+    for (const blackBackground of [true,false]) {
+      const saved = {model,blackBackground,color:'cream',brightness:29,on:true,end:6000};
+      assert.deepEqual(restore(saved,5000),saved);
+      assert.deepEqual(restore(saved,6000),{...saved,on:false,end:0});
+    }
   }
 });
 
@@ -141,7 +153,7 @@ test('lamp styles are localized and older settings retain their light', () => {
 
 test('retired arch falls back to opal and keeps the saved settings', () => {
   const saved = {model:'arch',on:true,brightness:27,color:'amber',end:1234};
-  assert.deepEqual(restore(saved,10),{...saved,blackBackground:false,model:'opal'});
+  assert.deepEqual(restore(saved,10),{...saved,blackBackground:true,model:'opal'});
   for (const t of Object.values(messages)) assert.ok(!Object.hasOwn(t,'arch'));
 });
 
@@ -318,7 +330,7 @@ test('light groups stay adjacent and each image has measured bounds', () => {
   for (const lang of Object.values(messages)) assert.ok(!Object.hasOwn(lang,'camp'));
   const {restore} = createRequire(import.meta.url)('../lamp.js');
   const old = {model:'camp',on:true,brightness:23,color:'cream',end:500};
-  assert.deepEqual(restore(old,10), {...old,blackBackground:false,model:'opal'});
+  assert.deepEqual(restore(old,10), {...old,blackBackground:true,model:'opal'});
   for(const [l,t,r,b] of Object.values(bounds)) assert.ok(l>=0 && t>=0 && r>l && b>t);
 });
 

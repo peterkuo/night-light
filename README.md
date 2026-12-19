@@ -4,7 +4,7 @@
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
-Turn on **Black background** at the bottom of Settings to hide the table, shadows and room lighting. The flame, glass reflections and fireplace embers remain visible. This setting applies to all 20 lamps and is saved on this device.
+**Black background** is on by default. Turn it off at the bottom of Settings to show the table, shadows and room lighting. The flame, glass reflections and fireplace embers remain visible. This setting applies to all 20 lamps and is saved on this device.
 
 The 20 lamp thumbnails are arranged by style. Bedside designs include fluted glass, paper, pleated linen, a glass mushroom and a pink salt lamp. The next group includes a clear champagne-glass filament bulb, a vintage lantern, a tea light in a round glass bowl, a tall glass candle with a recessed pool of melted wax and a brick fireplace. The Taiwanese window, wooden cottage and snow globe lead into the full moon and crescent. The moon bunny, sleeping cat, sleepy bear, ghost and toast are together at the end. On a small screen, swipe up within the thumbnails to see more lamps.
 
@@ -40,10 +40,10 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/offline.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs 4891
+node tools/preview.mjs 4892
 ```
 
-[Open the local preview](http://127.0.0.1:4891/) after starting the server.
+[Open the local preview](http://127.0.0.1:4892/) after starting the server.
 
 The 20 transparent WebP images in `lamps/` are included in the web cache and the standalone copy. If you change a lamp, check the silhouette bounds and flame alignment in `shades.js`. Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.
 

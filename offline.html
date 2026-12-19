@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="black">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#191411">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Turn your phone or tablet into a dimmable bedside lamp with four light colors and a sleep timer. Works offline.">
   <title>webNightLight</title>
@@ -451,7 +451,7 @@ body:has(#panel[open]) #lamp {
         </button>
       </div>
     </section>
-    <button type="button" id="blackBackground" role="switch" aria-checked="false">
+    <button type="button" id="blackBackground" role="switch" aria-checked="true">
       <span data-text="blackBackground">Black background</span>
       <span class="track" aria-hidden="true"></span>
     </button>
@@ -1559,7 +1559,7 @@ function restore(data, now) {
   const on = data?.on !== false && (!end || end > now);
   return {
     on, end: on ? end : 0,
-    blackBackground: data?.blackBackground === true,
+    blackBackground: data?.blackBackground !== false,
     model: typeof data?.model === 'string' && Object.hasOwn(bases, data.model) ? data.model : 'opal',
     color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
     brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100
@@ -2168,7 +2168,7 @@ const language = el('language');
 const dimmer = el('brightness');
 const blackBackground = el('blackBackground');
 const themeColor = document.querySelector('meta[name="theme-color"]');
-const roomColor = themeColor.content;
+const roomColor = '#191411';
 const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');
