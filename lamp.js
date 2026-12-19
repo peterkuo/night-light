@@ -22,6 +22,7 @@ function restore(data, now) {
   const on = data?.on !== false && (!end || end > now);
   return {
     on, end: on ? end : 0,
+    blackBackground: data?.blackBackground === true,
     model: typeof data?.model === 'string' && Object.hasOwn(bases, data.model) ? data.model : 'opal',
     color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
     brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100

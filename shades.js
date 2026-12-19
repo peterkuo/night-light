@@ -105,7 +105,13 @@ function candleTip(height) {
   return candleGlass.tip-(height-263)*.86;
 }
 
-function drawFlame(ctx,time,color,roundCup=false) {
+// Restrict moving light to the glass, including its transparent interior.
+// The WebP alpha alone would hide the flame behind the clear parts.
+const glassOutline = {
+  votive:'M223 60 Q500 -12 777 60 C917 234 981 400 981 515 C981 766 785 909 500 909 C215 909 19 766 19 515 C19 400 83 234 223 60Z',
+  candle:'M196 52 Q500 -12 804 52 V865 Q784 910 500 910 Q216 910 196 865Z'
+};
+function drawFlame(ctx,time,color,roundCup,black) {
   const pose=flamePose(time);
   const {lean,bend,height}=pose;
   const [edge,core]=finishes[color].map(v=>v.join(','));
@@ -125,6 +131,7 @@ function drawFlame(ctx,time,color,roundCup=false) {
     ctx.restore();
   };
   ctx.save();
+  if (black) ctx.clip(new Path2D(roundCup ? glassOutline.votive : glassOutline.candle));
   ctx.globalCompositeOperation='lighter';
   const wick=roundCup ? bowl.wick : candleGlass.wick;
   const tip=roundCup ? bowlTip(height) : candleTip(height);
@@ -139,8 +146,10 @@ function drawFlame(ctx,time,color,roundCup=false) {
     light(500+drift*.45,730,168,26,core,.61*energy);
     light(500+drift,812,43,82,edge,.49*energy);
     light(500+drift,881,108,12,core,.56*energy);
-    light(500+drift*1.9,964,284,111,edge,.39*energy);
-    light(500+drift,952,69,75,core,.26*energy);
+    if (!black) {
+      light(500+drift*1.9,964,284,111,edge,.39*energy);
+      light(500+drift,952,69,75,core,.26*energy);
+    }
     ctx.globalCompositeOperation='source-over';
     ctx.translate(500,wick);
     ctx.scale(1.58,1);
@@ -170,7 +179,7 @@ function drawFlame(ctx,time,color,roundCup=false) {
     light(500+drift*.5,pool+4,46,9,core,.71*energy);
     light(500+drift*1.2,721,86,125,edge,.19*energy);
     light(500+drift,879,80,9,core,.42*energy);
-    light(500+drift*2.3,970,296,105,edge,.34*energy);
+    if (!black) light(500+drift*2.3,970,296,105,edge,.34*energy);
     ctx.globalCompositeOperation='source-over';
     light(500-lean*.63,pool,34,6,'70,29,9',.36);
     light(500+lean*.48,pool+5,15,7,core,.93);
@@ -185,8 +194,8 @@ function drawFlame(ctx,time,color,roundCup=false) {
 
 // Share the same renderer between static thumbnails and the live overlay.
 const flames = {
-  candle: drawFlame,
-  votive: (ctx,time,color) => drawFlame(ctx,time,color,true),
+  candle: (ctx,time,color,black) => drawFlame(ctx,time,color,false,black),
+  votive: (ctx,time,color,black) => drawFlame(ctx,time,color,true,black),
   fireplace: drawFireplace
 };
 
@@ -353,7 +362,7 @@ function drawCinders(c,time) {
   }
 }
 
-function drawFireplace(c,time,color) {
+function drawFireplace(c,time,color,black) {
   const {sin,cos}=Math;
   const [edge]=finishes[color];
   const wind=sin(1.87*time)*.68+sin(3.37*time)*.32;
@@ -394,7 +403,7 @@ function drawFireplace(c,time,color) {
   drawAsh(c,time,wind);
   drawCinders(c,time);
   spill(495+wind*38,785,368,53,.46*heat);
-  spill(500+wind*55,968,421,118,.28*heat);
+  if (!black) spill(500+wind*55,968,421,118,.28*heat);
 }
 
 // Source dimensions include clear margins. Fit the measured silhouette

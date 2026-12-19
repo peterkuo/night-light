@@ -2,6 +2,7 @@
 
 const messages = {
   "en": {
+    "blackBackground": "Black background",
     "playFire": "Play flame animation",
     "pauseFire": "Pause flame animation",
     "name": "English",
@@ -57,6 +58,7 @@ const messages = {
     "bear": "Sleepy bear"
   },
   "zh-TW": {
+    "blackBackground": "純黑背景",
     "playFire": "播放火焰動畫",
     "pauseFire": "暫停火焰動畫",
     "name": "繁體中文",
@@ -112,6 +114,7 @@ const messages = {
     "bear": "睡臉小熊燈"
   },
   "zh-CN": {
+    "blackBackground": "纯黑背景",
     "playFire": "播放火焰动画",
     "pauseFire": "暂停火焰动画",
     "name": "简体中文",
@@ -167,6 +170,7 @@ const messages = {
     "bear": "睡脸小熊灯"
   },
   "ja": {
+    "blackBackground": "背景を黒にする",
     "playFire": "炎のアニメーションを再生",
     "pauseFire": "炎のアニメーションを一時停止",
     "name": "日本語",
@@ -222,6 +226,7 @@ const messages = {
     "bear": "おやすみくま"
   },
   "ko": {
+    "blackBackground": "검은색 배경",
     "playFire": "불꽃 애니메이션 재생",
     "pauseFire": "불꽃 애니메이션 일시 정지",
     "name": "한국어",
@@ -277,6 +282,7 @@ const messages = {
     "bear": "잠자는 아기 곰"
   },
   "es": {
+    "blackBackground": "Fondo negro",
     "playFire": "Animar la llama",
     "pauseFire": "Pausar la animación de la llama",
     "name": "Español",
@@ -332,6 +338,7 @@ const messages = {
     "bear": "Osito dormido"
   },
   "pt": {
+    "blackBackground": "Fundo preto",
     "playFire": "Animar a chama",
     "pauseFire": "Pausar a animação da chama",
     "name": "Português",
@@ -387,6 +394,7 @@ const messages = {
     "bear": "Ursinho dormindo"
   },
   "fr": {
+    "blackBackground": "Fond noir",
     "playFire": "Animer la flamme",
     "pauseFire": "Suspendre l’animation de la flamme",
     "name": "Français",
@@ -442,6 +450,7 @@ const messages = {
     "bear": "Ourson endormi"
   },
   "de": {
+    "blackBackground": "Schwarzer Hintergrund",
     "playFire": "Flammenanimation abspielen",
     "pauseFire": "Flammenanimation pausieren",
     "name": "Deutsch",
@@ -497,6 +506,7 @@ const messages = {
     "bear": "Schlafender Bär"
   },
   "it": {
+    "blackBackground": "Sfondo nero",
     "playFire": "Avvia animazione della fiamma",
     "pauseFire": "Sospendi animazione della fiamma",
     "name": "Italiano",
@@ -552,6 +562,7 @@ const messages = {
     "bear": "Orsetto assonnato"
   },
   "ru": {
+    "blackBackground": "Чёрный фон",
     "playFire": "Включить анимацию пламени",
     "pauseFire": "Приостановить анимацию пламени",
     "name": "Русский",
@@ -607,6 +618,7 @@ const messages = {
     "bear": "Сонный мишка"
   },
   "tr": {
+    "blackBackground": "Siyah arka plan",
     "playFire": "Alev animasyonunu oynat",
     "pauseFire": "Alev animasyonunu duraklat",
     "name": "Türkçe",
@@ -662,6 +674,7 @@ const messages = {
     "bear": "Uykucu ayıcık"
   },
   "ar": {
+    "blackBackground": "خلفية سوداء",
     "playFire": "تشغيل حركة اللهب",
     "pauseFire": "إيقاف حركة اللهب مؤقتًا",
     "name": "العربية",
@@ -717,6 +730,7 @@ const messages = {
     "bear": "دب صغير نائم"
   },
   "hi": {
+    "blackBackground": "काली पृष्ठभूमि",
     "playFire": "लौ का ऐनिमेशन चलाएँ",
     "pauseFire": "लौ का ऐनिमेशन रोकें",
     "name": "हिन्दी",
@@ -772,6 +786,7 @@ const messages = {
     "bear": "सोता भालू"
   },
   "bn": {
+    "blackBackground": "কালো পটভূমি",
     "playFire": "শিখার অ্যানিমেশন চালান",
     "pauseFire": "শিখার অ্যানিমেশন থামান",
     "name": "বাংলা",
@@ -827,6 +842,7 @@ const messages = {
     "bear": "ঘুমন্ত ভালুকছানা"
   },
   "id": {
+    "blackBackground": "Latar hitam",
     "playFire": "Putar animasi api",
     "pauseFire": "Jeda animasi api",
     "name": "Bahasa Indonesia",
@@ -882,6 +898,7 @@ const messages = {
     "bear": "Beruang mengantuk"
   },
   "vi": {
+    "blackBackground": "Nền đen",
     "playFire": "Phát hoạt ảnh ngọn lửa",
     "pauseFire": "Tạm dừng hoạt ảnh ngọn lửa",
     "name": "Tiếng Việt",
@@ -937,6 +954,7 @@ const messages = {
     "bear": "Gấu con ngủ say"
   },
   "th": {
+    "blackBackground": "พื้นหลังสีดำ",
     "playFire": "เล่นภาพเคลื่อนไหวของเปลวไฟ",
     "pauseFire": "หยุดภาพเคลื่อนไหวของเปลวไฟชั่วคราว",
     "name": "ไทย",

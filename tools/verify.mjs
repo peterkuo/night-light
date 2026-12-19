@@ -80,14 +80,25 @@ test('cache and home screen assets are local', () => {
 const { restore, timeLeft, drawLamp, finishes } = createRequire(import.meta.url)('../lamp.js');
 
 test('gentle first light and safe defaults for invalid settings', () => {
-  const defaults = {on:true, model:'opal', color:'warm', brightness:55, end:0};
+  const defaults = {on:true, blackBackground:false, model:'opal', color:'warm', brightness:55, end:0};
   assert.deepEqual(restore(null, 1000), defaults);
   assert.deepEqual(restore({color:'constructor',brightness:101,end:'bad'}, 1000), defaults);
   assert.deepEqual(restore({color:['cool'],brightness:0}, 1000), defaults);
 });
 
+test('black background is opt-in and independent of model, power and timer', () => {
+  for (const value of [undefined, null, 1, 'true', false]) {
+    assert.equal(restore({blackBackground:value}, 0).blackBackground,false);
+  }
+  for (const model of Object.keys(createRequire(import.meta.url)('../lamp.js').bases)) {
+    const saved = {model,blackBackground:true,color:'cream',brightness:29,on:true,end:6000};
+    assert.deepEqual(restore(saved,5000),saved);
+    assert.deepEqual(restore(saved,6000),{...saved,on:false,end:0});
+  }
+});
+
 test('a deadline survives reload and expires even while the page was asleep', () => {
-  const running = {on:true, model:'moon', color:'amber', brightness:1, end:10000};
+  const running = {on:true, blackBackground:true, model:'moon', color:'amber', brightness:1, end:10000};
   assert.deepEqual(restore(running, 9999), running);
   const off = {...running, on:false, end:0};
   assert.deepEqual(restore(running, 10000), off);
@@ -130,7 +141,7 @@ test('lamp styles are localized and older settings retain their light', () => {
 
 test('retired arch falls back to opal and keeps the saved settings', () => {
   const saved = {model:'arch',on:true,brightness:27,color:'amber',end:1234};
-  assert.deepEqual(restore(saved,10),{...saved,model:'opal'});
+  assert.deepEqual(restore(saved,10),{...saved,blackBackground:false,model:'opal'});
   for (const t of Object.values(messages)) assert.ok(!Object.hasOwn(t,'arch'));
 });
 
@@ -307,7 +318,7 @@ test('light groups stay adjacent and each image has measured bounds', () => {
   for (const lang of Object.values(messages)) assert.ok(!Object.hasOwn(lang,'camp'));
   const {restore} = createRequire(import.meta.url)('../lamp.js');
   const old = {model:'camp',on:true,brightness:23,color:'cream',end:500};
-  assert.deepEqual(restore(old,10), {...old,model:'opal'});
+  assert.deepEqual(restore(old,10), {...old,blackBackground:false,model:'opal'});
   for(const [l,t,r,b] of Object.values(bounds)) assert.ok(l>=0 && t>=0 && r>l && b>t);
 });
 
@@ -395,7 +406,7 @@ test('small ash and occasional glowing cinders drift past the arch and fade', ()
 });
 
 test('pink salt replaces pebbles without resetting an existing lamp or timer', () => {
-  const saved = {model:'stones', on:true, brightness:27, color:'amber', end:1234};
+  const saved = {model:'stones', blackBackground:true, on:true, brightness:27, color:'amber', end:1234};
   assert.deepEqual(restore(saved,10),saved);
   assert.equal(messages.en.stones,'Pink salt lamp');
   assert.equal(messages['zh-TW'].stones,'玫瑰鹽燈');

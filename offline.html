@@ -32,7 +32,8 @@
   --safe-right: env(safe-area-inset-right);
   --available: calc(100dvh - var(--safe-top) - var(--safe-bottom));
   --width: calc(100vw - var(--safe-left) - var(--safe-right));
-  --sheet: min(464px, max(285px, var(--available) * .68));
+  --background-row: 50px;
+  --sheet: min(464px + var(--background-row), max(285px, var(--available) * .68));
   --panel-width: min(408px, var(--width) - 20px);
   --fade: 380ms ease;
 }
@@ -87,6 +88,9 @@ option { color: #f6eadd; background: #27211d }
   --size: min(var(--span) * .91, var(--room) * .73, 795px);
 }
 #lamp:focus-visible { outline-offset: -5px }
+:root.black, .black body { background: #000 }
+.black #lamp :is(.light, .table, .shadow) { display: none }
+.black #version, .black #settings { color: #b9b3ab; text-shadow: none; filter: none }
 .stage {
   position: absolute; pointer-events: none;
   width: var(--size); aspect-ratio: 1 / .92;
@@ -222,6 +226,22 @@ pre { white-space: pre-wrap }
   box-shadow: 0 12px 48px #0007;
 }
 #panel::backdrop { background: transparent }
+#blackBackground {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 44px; padding: 0 6px; margin-top: 6px;
+  border-top: 1px solid #ffddb31f; font-size: 15px; text-align: start;
+}
+.track {
+  flex: none; width: 44px; padding: 3px; border-radius: 20px;
+  background: #62564c; transition: background-color var(--fade);
+}
+.track::before {
+  content: ""; display: block; width: 20px; height: 20px; border-radius: 50%;
+  background: #ffebcf; transition: transform var(--fade), background-color var(--fade);
+}
+#blackBackground[aria-checked=true] .track { background: #ffc887 }
+#blackBackground[aria-checked=true] .track::before { transform: translateX(18px); background: #251c16 }
+#blackBackground:lang(ar)[aria-checked=true] .track::before { transform: translateX(-18px) }
 #panel form { padding: 6px 0 }
 #panel h2 { margin-inline-end: auto; font-size: 18px }
 #motion { width: 44px; height: 44px; color: #ffce92; border-radius: 50% }
@@ -235,17 +255,17 @@ pre { white-space: pre-wrap }
 #models {
   position: relative;
   display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px;
-  overflow-y: auto; max-height: calc(var(--sheet) - 219px);
+  overflow-y: auto; max-height: calc(var(--sheet) - 219px - var(--background-row));
   overscroll-behavior: contain;
 }
 #models button { grid-column: span 2 }
 #models button:focus-visible { outline-offset: -3px }
 #models button {
   background: radial-gradient(ellipse at center,#5a3e28,#181310);
-  height: clamp(44px, (var(--sheet) - 237px) / 4, 56px); border-radius: 13px;
+  height: clamp(44px, (var(--sheet) - 237px - var(--background-row)) / 4, 56px); border-radius: 13px;
   border: 1px solid #ffddb315;
 }
-#models canvas { width: 80%; max-width: clamp(40px, (var(--sheet) - 237px) / 4, 54px) }
+#models canvas { width: 80%; max-width: clamp(40px, (var(--sheet) - 237px - var(--background-row)) / 4, 54px) }
 #models button[aria-pressed=true] { border-color: #ffcc8c; box-shadow: inset 0 0 0 1px #ffcc8c }
 body:has(#panel[open]) header { display: none }
 #lamp[data-model="linen"], #lamp[data-model="mushroom"] { --source: .52 }
@@ -306,8 +326,10 @@ body:has(#panel[open]) #lamp {
   #colors button { width: 44px }
   .row { gap: 5px }
 }
-@media (max-height: 445px) and (orientation:landscape), (max-height: 670px) and (orientation:portrait) {
-  #models { max-height: calc(var(--sheet) - 177px); gap: 4px }
+@media (max-height: 445px) and (orientation:landscape), (max-height: 735px) and (orientation:portrait) {
+  :root { --background-row: 44px }
+  #blackBackground { margin-top: 0; font-size: 14px }
+  #models { max-height: calc(var(--sheet) - 177px - var(--background-row)); gap: 4px }
   #models button { height: 44px }
   #models canvas { max-width: 42px }
   #panel form { padding: 0 }
@@ -315,19 +337,19 @@ body:has(#panel[open]) #lamp {
   .controls { gap: 0; margin-top: 4px }
   #panel { padding-bottom: 6px }
 }
-@media (orientation: landscape) and (max-height: 365px), (orientation: portrait) and (max-height: 525px) {
+@media (orientation: landscape) and (max-height: 420px), (orientation: portrait) and (max-height: 590px) {
   .selection { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  #models { max-height: calc(var(--sheet) - 140px) }
+  #models { max-height: calc(var(--sheet) - 140px - var(--background-row)) }
   .controls { margin-top: 0 }
   .globe, #help, #colors button, #timer, input { height: 44px }
   #panel { padding-bottom: 6px }
 }
-@media (min-aspect-ratio: 6/5) and (min-width: 475px) and (max-height: 365px) {
+@media (min-aspect-ratio: 6/5) and (min-width: 475px) and (max-height: 420px) {
   :root { --sheet: calc(var(--available) - 12px) }
   #panel { top: calc(var(--safe-top) + 6px); bottom: calc(var(--safe-bottom) + 6px) }
 }
 /* Short landscape screens have room for seven columns beside the lamp. */
-@media (min-width: 560px) and (max-height: 420px) {
+@media (min-width: 560px) and (max-height: 445px) {
   :root { --panel-width: clamp(360px,44vw,408px) }
   #panel { padding-inline: 12px }
   #models { grid-template-columns: repeat(14,minmax(0,1fr)); column-gap: 2px }
@@ -429,6 +451,10 @@ body:has(#panel[open]) #lamp {
         </button>
       </div>
     </section>
+    <button type="button" id="blackBackground" role="switch" aria-checked="false">
+      <span data-text="blackBackground">Black background</span>
+      <span class="track" aria-hidden="true"></span>
+    </button>
   </dialog>
   <dialog id="sleep" aria-labelledby="sleepTitle">
     <form method="dialog">
@@ -481,6 +507,7 @@ const RELEASE = 'v002';
 
 const messages = {
   "en": {
+    "blackBackground": "Black background",
     "playFire": "Play flame animation",
     "pauseFire": "Pause flame animation",
     "name": "English",
@@ -536,6 +563,7 @@ const messages = {
     "bear": "Sleepy bear"
   },
   "zh-TW": {
+    "blackBackground": "純黑背景",
     "playFire": "播放火焰動畫",
     "pauseFire": "暫停火焰動畫",
     "name": "繁體中文",
@@ -591,6 +619,7 @@ const messages = {
     "bear": "睡臉小熊燈"
   },
   "zh-CN": {
+    "blackBackground": "纯黑背景",
     "playFire": "播放火焰动画",
     "pauseFire": "暂停火焰动画",
     "name": "简体中文",
@@ -646,6 +675,7 @@ const messages = {
     "bear": "睡脸小熊灯"
   },
   "ja": {
+    "blackBackground": "背景を黒にする",
     "playFire": "炎のアニメーションを再生",
     "pauseFire": "炎のアニメーションを一時停止",
     "name": "日本語",
@@ -701,6 +731,7 @@ const messages = {
     "bear": "おやすみくま"
   },
   "ko": {
+    "blackBackground": "검은색 배경",
     "playFire": "불꽃 애니메이션 재생",
     "pauseFire": "불꽃 애니메이션 일시 정지",
     "name": "한국어",
@@ -756,6 +787,7 @@ const messages = {
     "bear": "잠자는 아기 곰"
   },
   "es": {
+    "blackBackground": "Fondo negro",
     "playFire": "Animar la llama",
     "pauseFire": "Pausar la animación de la llama",
     "name": "Español",
@@ -811,6 +843,7 @@ const messages = {
     "bear": "Osito dormido"
   },
   "pt": {
+    "blackBackground": "Fundo preto",
     "playFire": "Animar a chama",
     "pauseFire": "Pausar a animação da chama",
     "name": "Português",
@@ -866,6 +899,7 @@ const messages = {
     "bear": "Ursinho dormindo"
   },
   "fr": {
+    "blackBackground": "Fond noir",
     "playFire": "Animer la flamme",
     "pauseFire": "Suspendre l’animation de la flamme",
     "name": "Français",
@@ -921,6 +955,7 @@ const messages = {
     "bear": "Ourson endormi"
   },
   "de": {
+    "blackBackground": "Schwarzer Hintergrund",
     "playFire": "Flammenanimation abspielen",
     "pauseFire": "Flammenanimation pausieren",
     "name": "Deutsch",
@@ -976,6 +1011,7 @@ const messages = {
     "bear": "Schlafender Bär"
   },
   "it": {
+    "blackBackground": "Sfondo nero",
     "playFire": "Avvia animazione della fiamma",
     "pauseFire": "Sospendi animazione della fiamma",
     "name": "Italiano",
@@ -1031,6 +1067,7 @@ const messages = {
     "bear": "Orsetto assonnato"
   },
   "ru": {
+    "blackBackground": "Чёрный фон",
     "playFire": "Включить анимацию пламени",
     "pauseFire": "Приостановить анимацию пламени",
     "name": "Русский",
@@ -1086,6 +1123,7 @@ const messages = {
     "bear": "Сонный мишка"
   },
   "tr": {
+    "blackBackground": "Siyah arka plan",
     "playFire": "Alev animasyonunu oynat",
     "pauseFire": "Alev animasyonunu duraklat",
     "name": "Türkçe",
@@ -1141,6 +1179,7 @@ const messages = {
     "bear": "Uykucu ayıcık"
   },
   "ar": {
+    "blackBackground": "خلفية سوداء",
     "playFire": "تشغيل حركة اللهب",
     "pauseFire": "إيقاف حركة اللهب مؤقتًا",
     "name": "العربية",
@@ -1196,6 +1235,7 @@ const messages = {
     "bear": "دب صغير نائم"
   },
   "hi": {
+    "blackBackground": "काली पृष्ठभूमि",
     "playFire": "लौ का ऐनिमेशन चलाएँ",
     "pauseFire": "लौ का ऐनिमेशन रोकें",
     "name": "हिन्दी",
@@ -1251,6 +1291,7 @@ const messages = {
     "bear": "सोता भालू"
   },
   "bn": {
+    "blackBackground": "কালো পটভূমি",
     "playFire": "শিখার অ্যানিমেশন চালান",
     "pauseFire": "শিখার অ্যানিমেশন থামান",
     "name": "বাংলা",
@@ -1306,6 +1347,7 @@ const messages = {
     "bear": "ঘুমন্ত ভালুকছানা"
   },
   "id": {
+    "blackBackground": "Latar hitam",
     "playFire": "Putar animasi api",
     "pauseFire": "Jeda animasi api",
     "name": "Bahasa Indonesia",
@@ -1361,6 +1403,7 @@ const messages = {
     "bear": "Beruang mengantuk"
   },
   "vi": {
+    "blackBackground": "Nền đen",
     "playFire": "Phát hoạt ảnh ngọn lửa",
     "pauseFire": "Tạm dừng hoạt ảnh ngọn lửa",
     "name": "Tiếng Việt",
@@ -1416,6 +1459,7 @@ const messages = {
     "bear": "Gấu con ngủ say"
   },
   "th": {
+    "blackBackground": "พื้นหลังสีดำ",
     "playFire": "เล่นภาพเคลื่อนไหวของเปลวไฟ",
     "pauseFire": "หยุดภาพเคลื่อนไหวของเปลวไฟชั่วคราว",
     "name": "ไทย",
@@ -1515,6 +1559,7 @@ function restore(data, now) {
   const on = data?.on !== false && (!end || end > now);
   return {
     on, end: on ? end : 0,
+    blackBackground: data?.blackBackground === true,
     model: typeof data?.model === 'string' && Object.hasOwn(bases, data.model) ? data.model : 'opal',
     color: typeof data?.color === 'string' && Object.hasOwn(finishes, data?.color) ? data.color : 'warm',
     brightness: Number.isInteger(data?.brightness) && data.brightness >= 1 && data.brightness <= 100
@@ -1700,7 +1745,13 @@ function candleTip(height) {
   return candleGlass.tip-(height-263)*.86;
 }
 
-function drawFlame(ctx,time,color,roundCup=false) {
+// Restrict moving light to the glass, including its transparent interior.
+// The WebP alpha alone would hide the flame behind the clear parts.
+const glassOutline = {
+  votive:'M223 60 Q500 -12 777 60 C917 234 981 400 981 515 C981 766 785 909 500 909 C215 909 19 766 19 515 C19 400 83 234 223 60Z',
+  candle:'M196 52 Q500 -12 804 52 V865 Q784 910 500 910 Q216 910 196 865Z'
+};
+function drawFlame(ctx,time,color,roundCup,black) {
   const pose=flamePose(time);
   const {lean,bend,height}=pose;
   const [edge,core]=finishes[color].map(v=>v.join(','));
@@ -1720,6 +1771,7 @@ function drawFlame(ctx,time,color,roundCup=false) {
     ctx.restore();
   };
   ctx.save();
+  if (black) ctx.clip(new Path2D(roundCup ? glassOutline.votive : glassOutline.candle));
   ctx.globalCompositeOperation='lighter';
   const wick=roundCup ? bowl.wick : candleGlass.wick;
   const tip=roundCup ? bowlTip(height) : candleTip(height);
@@ -1734,8 +1786,10 @@ function drawFlame(ctx,time,color,roundCup=false) {
     light(500+drift*.45,730,168,26,core,.61*energy);
     light(500+drift,812,43,82,edge,.49*energy);
     light(500+drift,881,108,12,core,.56*energy);
-    light(500+drift*1.9,964,284,111,edge,.39*energy);
-    light(500+drift,952,69,75,core,.26*energy);
+    if (!black) {
+      light(500+drift*1.9,964,284,111,edge,.39*energy);
+      light(500+drift,952,69,75,core,.26*energy);
+    }
     ctx.globalCompositeOperation='source-over';
     ctx.translate(500,wick);
     ctx.scale(1.58,1);
@@ -1765,7 +1819,7 @@ function drawFlame(ctx,time,color,roundCup=false) {
     light(500+drift*.5,pool+4,46,9,core,.71*energy);
     light(500+drift*1.2,721,86,125,edge,.19*energy);
     light(500+drift,879,80,9,core,.42*energy);
-    light(500+drift*2.3,970,296,105,edge,.34*energy);
+    if (!black) light(500+drift*2.3,970,296,105,edge,.34*energy);
     ctx.globalCompositeOperation='source-over';
     light(500-lean*.63,pool,34,6,'70,29,9',.36);
     light(500+lean*.48,pool+5,15,7,core,.93);
@@ -1780,8 +1834,8 @@ function drawFlame(ctx,time,color,roundCup=false) {
 
 // Share the same renderer between static thumbnails and the live overlay.
 const flames = {
-  candle: drawFlame,
-  votive: (ctx,time,color) => drawFlame(ctx,time,color,true),
+  candle: (ctx,time,color,black) => drawFlame(ctx,time,color,false,black),
+  votive: (ctx,time,color,black) => drawFlame(ctx,time,color,true,black),
   fireplace: drawFireplace
 };
 
@@ -1948,7 +2002,7 @@ function drawCinders(c,time) {
   }
 }
 
-function drawFireplace(c,time,color) {
+function drawFireplace(c,time,color,black) {
   const {sin,cos}=Math;
   const [edge]=finishes[color];
   const wind=sin(1.87*time)*.68+sin(3.37*time)*.32;
@@ -1989,7 +2043,7 @@ function drawFireplace(c,time,color) {
   drawAsh(c,time,wind);
   drawCinders(c,time);
   spill(495+wind*38,785,368,53,.46*heat);
-  spill(500+wind*55,968,421,118,.28*heat);
+  if (!black) spill(500+wind*55,968,421,118,.28*heat);
 }
 
 // Source dimensions include clear margins. Fit the measured silhouette
@@ -2112,6 +2166,9 @@ const storageKey = 'webNightLight.language';
 const lampKey = 'webNightLight.lamp';
 const language = el('language');
 const dimmer = el('brightness');
+const blackBackground = el('blackBackground');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const roomColor = themeColor.content;
 const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');
@@ -2176,7 +2233,7 @@ function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
   fire.save();
   fire.scale(flame.width/1000,flame.height/1100);
-  flames[state.model](fire,time,state.color);
+  flames[state.model](fire,time,state.color,state.blackBackground);
   fire.restore();
 }
 
@@ -2264,6 +2321,10 @@ function tick() {
 function paint() {
   const {on, brightness, color, model} = state;
   document.body.classList.toggle('off', !on);
+  document.documentElement.classList.toggle('black', state.blackBackground);
+  blackBackground.setAttribute('aria-checked', String(state.blackBackground));
+  const theme = state.blackBackground ? '#000000' : roomColor;
+  if (themeColor.content !== theme) themeColor.content = theme;
   lamp.setAttribute('aria-pressed', String(on));
   const key = color + model;
   if (painted !== key) {
@@ -2397,6 +2458,10 @@ language.onchange = () => {
 window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => el('info').showModal();
 lamp.onclick = () => setPower(!state.on);
+blackBackground.onclick = () => {
+  state.blackBackground = !state.blackBackground;
+  commit();
+};
 dimmer.oninput = () => {
   state.brightness = dimmer.valueAsNumber;
   if (state.on) paint();

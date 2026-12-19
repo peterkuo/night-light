@@ -5,6 +5,9 @@ const storageKey = 'webNightLight.language';
 const lampKey = 'webNightLight.lamp';
 const language = el('language');
 const dimmer = el('brightness');
+const blackBackground = el('blackBackground');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const roomColor = themeColor.content;
 const lamp = el('lamp');
 const timer = el('timer');
 const sleep = el('sleep');
@@ -69,7 +72,7 @@ function renderFire(time) {
   fire.clearRect(0,0,flame.width,flame.height);
   fire.save();
   fire.scale(flame.width/1000,flame.height/1100);
-  flames[state.model](fire,time,state.color);
+  flames[state.model](fire,time,state.color,state.blackBackground);
   fire.restore();
 }
 
@@ -157,6 +160,10 @@ function tick() {
 function paint() {
   const {on, brightness, color, model} = state;
   document.body.classList.toggle('off', !on);
+  document.documentElement.classList.toggle('black', state.blackBackground);
+  blackBackground.setAttribute('aria-checked', String(state.blackBackground));
+  const theme = state.blackBackground ? '#000000' : roomColor;
+  if (themeColor.content !== theme) themeColor.content = theme;
   lamp.setAttribute('aria-pressed', String(on));
   const key = color + model;
   if (painted !== key) {
@@ -290,6 +297,10 @@ language.onchange = () => {
 window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => el('info').showModal();
 lamp.onclick = () => setPower(!state.on);
+blackBackground.onclick = () => {
+  state.blackBackground = !state.blackBackground;
+  commit();
+};
 dimmer.oninput = () => {
   state.brightness = dimmer.valueAsNumber;
   if (state.on) paint();
