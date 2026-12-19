@@ -6,13 +6,13 @@
 
 Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版、更新失敗保留原版，以及安裝後斷網重開。仍需在 iPhone、iPad 的 Safari 和主畫面實測頂端清晰度及工具列伸縮，Android 手機和平板 Chrome 亦待實機確認。
 
-2026-12-19。本機 main，v002，源自相鄰 webapp-kit 的 tools/new.mjs。使用者要一盞適合手機、平板的實體感小夜燈，重視 KISS、安心與穩定。專案獨立，未改 webTimer 或共用庫。已同步 webapp-kit 的手動更新規則、快取流程、說明與 18 語系。本機已有尚未發布的純黑背景選項。
+2026-12-19。main 分支，源自相鄰 webapp-kit 的 tools/new.mjs。使用者要一盞適合手機、平板的實體感小夜燈，重視 KISS、安心與穩定。專案獨立，未改 webTimer 或共用庫。已同步 webapp-kit 的手動更新規則、快取流程、說明與 18 語系。v003 新增純黑背景選項。
 
 ## 純黑背景（2026-12-19）
 
 - 設定底部的「純黑背景」適用全部燈型。舊設定沒有 blackBackground 時保留原本的桌面和環境光。開啟後背景為 #000，隱藏桌面、周圍光暈和陰影。玻璃杯的動態光限制在杯內，壁爐保留飛灰和餘燼，三款皆停畫桌面反射。換燈或重開保留偏好，切換背景不影響電源或定時。換燭杯素材時需核對 shades.js 的 glassOutline。
 - Edge 無頭模式驗證全部 20 款切換、偏好保存、定時及電源互不干擾。18 語系在 32 組手機與平板模擬尺寸、直橫向及安全區下，開關都在面板內可見。小螢幕保留縮圖捲動。Ctrl+S、Meta+S、說明入口皆下載相同單檔。獨立 file:// 和網頁快取皆已斷網重開，確認背景切換、播放兩款燭火與壁爐、重載。
-- 已刷新 webapp-kit 共用 webApps.html，核對小夜燈的本機及 GitHub Pages 入口皆為 v002，內容有別。公開 webApps 目錄及正式站維持原版，本次未發布，未變更共用規範。
+- 本機 webApps.html 已登記小夜燈。發布驗收後執行 node ../webapp-kit/tools/catalog.mjs --refresh，核對兩端版號及內容。公開目錄沿用既有 18 語系名稱，保存在 tools/directory-names.json。
 
 ## 目前設計
 
@@ -49,5 +49,5 @@ node tools/preview.mjs 4891
 ## 發布
 
 - 使用者已確認建立公開的 [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight)，origin 使用 HTTPS，Pages 來源為 main 根目錄。[正式入口](https://peterkuo.github.io/webNightLight/) 和 GitHub 英文 About 已設定。商標及授權查核見 docs/RIGHTS.md。
-- 首次發布 v001，目前公開版本 v002。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
+- v001 首次發布，v002 加入手動更新，v003 新增純黑背景。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。此版發布工具未內建目錄同步，推送成功後在同一目錄執行 `node ../webapp-kit/tools/public-directory.mjs`，等待 Pages 並更新公開目錄的小夜燈版號。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
 - 已配置自動與 18 語系共 19 個入口、hreflang、依網址語言指定 canonical 及 [sitemap.xml](https://peterkuo.github.io/webNightLight/sitemap.xml)。未配置 GoatCounter、Search Console，未提交網站地圖，未確認收錄。待有此專案的資料再個別設定。
