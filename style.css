@@ -1,3 +1,10 @@
+/* Keep controls clear of the status bar and the translucent upper edge. */
+:root {
+  --clear-top: calc(env(safe-area-inset-top, 0px) + 16px);
+}
+@supports (height: 1svh) {
+  :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(12px, 3.5svh, 32px)) }
+}
 * { box-sizing: border-box }
 :root {
   color-scheme: dark;
@@ -7,7 +14,7 @@
   --tint: 255 170 87;
   --level: .55;
   --intensity: .85;
-  --safe-top: env(safe-area-inset-top);
+  --safe-top: var(--clear-top);
   --safe-bottom: env(safe-area-inset-bottom);
   --safe-left: env(safe-area-inset-left);
   --safe-right: env(safe-area-inset-right);

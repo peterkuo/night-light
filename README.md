@@ -1,6 +1,6 @@
 # webNightLight
 
-[Open webNightLight](https://peterkuo.github.io/webNightLight/) · [Standalone HTML](https://peterkuo.github.io/webNightLight/offline.html)
+[Open webNightLight](https://peterkuo.github.io/webNightLight/) · [Standalone HTML](https://peterkuo.github.io/webNightLight/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap anywhere in the scene to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
@@ -25,7 +25,7 @@ Open the installed app once online to cache its files. For a standalone copy, us
 
 ## Updates
 
-Choose **Settings → ? → Check and update** to check for a new version. The site and Home Screen app keep using the installed version until you request an update. A successful download takes effect on your next opening so it won't interrupt a running timer. If an update fails, the installed copy remains available. Browser storage can be cleared, so download the current HTML before updating if you want to keep it. The downloaded file stays on its original version even when online.
+Choose **Settings → ? → Check for updates and install** to check for a new version. The site and Home Screen app keep using the installed version until you request an update. A successful download takes effect on your next opening so it won't interrupt a running timer. If an update fails, the installed copy remains available. Browser storage can be cleared, so download the current HTML before updating if you want to keep it. The downloaded file stays on its original version even when online.
 
 ## Language and privacy
 
