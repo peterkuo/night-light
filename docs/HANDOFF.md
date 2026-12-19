@@ -10,7 +10,7 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 
 ## 純黑背景（2026-12-19）
 
-- 本機已改為預設純黑，尚未發布。正式站及公開目錄仍為 v003。刷新共用測試清單後，已核對本機、正式站版號相同但內容不同。此變更僅適用於小夜燈。
+- v004 將純黑背景設為小夜燈的預設值，含頁面載入、主畫面啟動色與離線單檔。此變更僅適用於小夜燈。
 - Edge 模擬 390×844、768×1024 及其橫向，驗證首次黑底、切換兩種背景並重載、未設定背景的壁爐偏好、網頁快取斷網重開。三種下載方式與產物一致，獨立單檔斷網開啟也預設純黑，切換後可重載並操作電源。實機待測。
 - 設定底部的「純黑背景」適用全部燈型。首次使用或沒有有效的 blackBackground 設定時預設開啟。v003 啟動就會儲存設定，無法區分自動寫入和手動選擇的 false，兩者都沿用原設定。開啟後背景為 #000，隱藏桌面、周圍光暈和陰影。玻璃杯的動態光限制在杯內，壁爐保留飛灰和餘燼，三款皆停畫桌面反射。換燈或重開保留偏好，切換背景不影響電源或定時。換燭杯素材時需核對 shades.js 的 glassOutline。
 - Edge 無頭模式驗證全部 20 款切換、偏好保存、定時及電源互不干擾。18 語系在 32 組手機與平板模擬尺寸、直橫向及安全區下，開關都在面板內可見。小螢幕保留縮圖捲動。Ctrl+S、Meta+S、說明入口皆下載相同單檔。獨立 file:// 和網頁快取皆已斷網重開，確認背景切換、播放兩款燭火與壁爐、重載。
@@ -51,5 +51,5 @@ node tools/preview.mjs 4892
 ## 發布
 
 - 使用者已確認建立公開的 [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight)，origin 使用 HTTPS，Pages 來源為 main 根目錄。[正式入口](https://peterkuo.github.io/webNightLight/) 和 GitHub 英文 About 已設定。商標及授權查核見 docs/RIGHTS.md。
-- v001 首次發布，v002 加入手動更新，v003 新增純黑背景。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。此版發布工具未內建目錄同步，推送成功後在同一目錄執行 `node ../webapp-kit/tools/public-directory.mjs`，等待 Pages 並更新公開目錄的小夜燈版號。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
+- v001 首次發布，v002 加入手動更新，v003 新增純黑背景，v004 改為預設開啟。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。此版發布工具未內建目錄同步，推送成功後在同一目錄執行 `node ../webapp-kit/tools/public-directory.mjs`，等待 Pages 並更新公開目錄的小夜燈版號。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
 - 已配置自動與 18 語系共 19 個入口、hreflang、依網址語言指定 canonical 及 [sitemap.xml](https://peterkuo.github.io/webNightLight/sitemap.xml)。未配置 GoatCounter、Search Console，未提交網站地圖，未確認收錄。待有此專案的資料再個別設定。
