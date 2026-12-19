@@ -231,6 +231,19 @@ for (const image of document.querySelectorAll('img[id^="art-"]')) {
   image.addEventListener('error',refresh,{once:true});
 }
 
+// Keep the gear's hit area and keyboard focus available when the light stands alone.
+let hideControls;
+function showControls() {
+  clearTimeout(hideControls);
+  document.body.classList.remove('controls-idle');
+  if (!state.blackBackground || panel.open || document.hidden) return;
+  hideControls = setTimeout(() => document.body.classList.add('controls-idle'), 3000);
+}
+for (const type of ['pointerdown', 'pointermove', 'keydown']) {
+  document.addEventListener(type, showControls, {passive:true});
+}
+panel.addEventListener('close', showControls);
+
 el('settings').onclick = () => {
   if (!models.querySelector('canvas')) {
     for (const button of models.children) {
@@ -243,6 +256,7 @@ el('settings').onclick = () => {
     }
   }
   panel.showModal();
+  showControls();
   panel.scrollTop = 0;
   const selected = el(state.model);
   models.scrollTop = selected.offsetTop - (models.clientHeight - selected.offsetHeight) / 2;
@@ -329,6 +343,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 function resume() {
   tick();
+  showControls();
   syncFire();
   keepAwake();
 }
@@ -336,3 +351,4 @@ document.addEventListener('visibilitychange', resume);
 window.addEventListener('pageshow', resume);
 translate();
 commit();
+showControls();

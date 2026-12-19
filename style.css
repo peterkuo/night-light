@@ -47,7 +47,8 @@ button { display: grid; place-items: center; min-width: 44px; min-height: 44px; 
 svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none }
 header {
   position: fixed;
-  inset: calc(var(--safe-top) + clamp(5px,2vh,24px)) calc(var(--safe-right) + 14px) auto calc(var(--safe-left) + 22px);
+  inset: 0 0 auto;
+  padding: calc(var(--safe-top) + clamp(5px,2vh,24px)) calc(var(--safe-right) + 14px) 0 calc(var(--safe-left) + 22px);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   z-index: 1; pointer-events: none;
   color: #ffe9ccbf; text-shadow: 0 1px 5px #140f0d;
@@ -78,7 +79,14 @@ option { color: #f6eadd; background: #27211d }
 #lamp:focus-visible { outline-offset: -5px }
 :root.black, .black body { background: #000 }
 .black #lamp :is(.light, .table, .shadow) { display: none }
+/* Tapping the top edge reveals controls without switching off a timed lamp. */
+.black header { pointer-events: auto }
 .black #version, .black #settings { color: #b9b3ab; text-shadow: none; filter: none }
+.black .controls-idle header:not(:has(:focus-visible)) :is(#version, #settings) {
+  opacity: 0;
+  transition: opacity var(--fade);
+}
+.black .controls-idle :is(#lamp, header, #settings) { cursor: none }
 .stage {
   position: absolute; pointer-events: none;
   width: var(--size); aspect-ratio: 1 / .92;

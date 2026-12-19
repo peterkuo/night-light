@@ -157,6 +157,49 @@ test('retired arch falls back to opal and keeps the saved settings', () => {
   for (const t of Object.values(messages)) assert.ok(!Object.hasOwn(t,'arch'));
 });
 
+test('only black mode hides controls, with a fresh delay after input or closing settings', () => {
+  const app = read('app.js');
+  const code = app.slice(app.indexOf('let hideControls;'), app.indexOf("el('settings').onclick"));
+  const events = {};
+  const listen = (type,fn) => { events[type] = fn; };
+  const panel = {open:false, addEventListener:listen};
+  const classes = new Set();
+  const document = {hidden:false, addEventListener:listen, body:{classList:{
+    add:key=>classes.add(key), remove:key=>classes.delete(key)
+  }}};
+  const state = {blackBackground:true, on:true, end:123456};
+  const timers = new Set();
+  const show = runInNewContext(code+'\nshowControls', {
+    document, panel, state,
+    clearTimeout:id=>timers.delete(id),
+    setTimeout(fn,ms) { assert.equal(ms,3000); timers.add(fn); return fn; }
+  });
+  show();
+  for (const event of ['pointerdown','pointermove','keydown']) {
+    assert.equal(timers.size,1);
+    const [hide] = timers;
+    hide();
+    assert.ok(classes.has('controls-idle'));
+    events[event]();
+    assert.ok(!classes.has('controls-idle'));
+    assert.ok(!timers.has(hide));
+  }
+  panel.open = true;
+  show();
+  assert.equal(timers.size,0);
+  panel.open = false;
+  events.close();
+  assert.equal(timers.size,1);
+  document.hidden = true;
+  show();
+  assert.equal(timers.size,0);
+  document.hidden = false;
+  state.blackBackground = false;
+  events.close();
+  assert.equal(timers.size,0);
+  assert.deepEqual(state,{blackBackground:false,on:true,end:123456});
+});
+
 test('fireplace playback can override reduced motion without enabling other lamps', () => {
   const app = read('app.js');
   const controller = app.slice(app.indexOf("const flame = el("),app.indexOf("function showNotice()"));

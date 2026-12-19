@@ -2,6 +2,7 @@
 
 const messages = {
   "en": {
+    "controlsHelp": "On a black background, the version and gear hide after 3 seconds. Tap the top of the screen to show them again.",
     "blackBackground": "Black background",
     "playFire": "Play flame animation",
     "pauseFire": "Pause flame animation",
@@ -58,6 +59,7 @@ const messages = {
     "bear": "Sleepy bear"
   },
   "zh-TW": {
+    "controlsHelp": "純黑背景下，版號和齒輪會在閒置 3 秒後隱藏。輕點畫面上方即可再次顯示，不會關燈。",
     "blackBackground": "純黑背景",
     "playFire": "播放火焰動畫",
     "pauseFire": "暫停火焰動畫",
@@ -114,6 +116,7 @@ const messages = {
     "bear": "睡臉小熊燈"
   },
   "zh-CN": {
+    "controlsHelp": "纯黑背景下，版本号和齿轮会在闲置 3 秒后隐藏。轻触屏幕上方即可再次显示，不会关灯。",
     "blackBackground": "纯黑背景",
     "playFire": "播放火焰动画",
     "pauseFire": "暂停火焰动画",
@@ -170,6 +173,7 @@ const messages = {
     "bear": "睡脸小熊灯"
   },
   "ja": {
+    "controlsHelp": "黒い背景では、3秒間操作しないとバージョンと歯車が消えます。画面上部をタップすると再表示できます。",
     "blackBackground": "背景を黒にする",
     "playFire": "炎のアニメーションを再生",
     "pauseFire": "炎のアニメーションを一時停止",
@@ -226,6 +230,7 @@ const messages = {
     "bear": "おやすみくま"
   },
   "ko": {
+    "controlsHelp": "검은 배경에서는 3초 동안 조작하지 않으면 버전과 톱니바퀴가 사라집니다. 화면 상단을 누르면 다시 표시됩니다.",
     "blackBackground": "검은색 배경",
     "playFire": "불꽃 애니메이션 재생",
     "pauseFire": "불꽃 애니메이션 일시 정지",
@@ -282,6 +287,7 @@ const messages = {
     "bear": "잠자는 아기 곰"
   },
   "es": {
+    "controlsHelp": "Con el fondo negro, la versión y el engranaje se ocultan tras 3 segundos de inactividad. Toca la parte superior de la pantalla para volver a verlos.",
     "blackBackground": "Fondo negro",
     "playFire": "Animar la llama",
     "pauseFire": "Pausar la animación de la llama",
@@ -338,6 +344,7 @@ const messages = {
     "bear": "Osito dormido"
   },
   "pt": {
+    "controlsHelp": "Com o fundo preto, a versão e a roda dentada desaparecem após 3 segundos de inatividade. Toque na parte superior do ecrã para voltar a vê-las.",
     "blackBackground": "Fundo preto",
     "playFire": "Animar a chama",
     "pauseFire": "Pausar a animação da chama",
@@ -394,6 +401,7 @@ const messages = {
     "bear": "Ursinho dormindo"
   },
   "fr": {
+    "controlsHelp": "Sur fond noir, la version et la roue dentée disparaissent après 3 secondes d’inactivité. Touchez le haut de l’écran pour les afficher à nouveau.",
     "blackBackground": "Fond noir",
     "playFire": "Animer la flamme",
     "pauseFire": "Suspendre l’animation de la flamme",
@@ -450,6 +458,7 @@ const messages = {
     "bear": "Ourson endormi"
   },
   "de": {
+    "controlsHelp": "Bei schwarzem Hintergrund werden Version und Zahnrad nach 3 Sekunden Inaktivität ausgeblendet. Tippe oben auf den Bildschirm, um sie wieder einzublenden.",
     "blackBackground": "Schwarzer Hintergrund",
     "playFire": "Flammenanimation abspielen",
     "pauseFire": "Flammenanimation pausieren",
@@ -506,6 +515,7 @@ const messages = {
     "bear": "Schlafender Bär"
   },
   "it": {
+    "controlsHelp": "Con lo sfondo nero, la versione e l’ingranaggio scompaiono dopo 3 secondi di inattività. Tocca la parte alta dello schermo per rivederli.",
     "blackBackground": "Sfondo nero",
     "playFire": "Avvia animazione della fiamma",
     "pauseFire": "Sospendi animazione della fiamma",
@@ -562,6 +572,7 @@ const messages = {
     "bear": "Orsetto assonnato"
   },
   "ru": {
+    "controlsHelp": "На чёрном фоне номер версии и шестерёнка исчезают через 3 секунды бездействия. Коснитесь верхней части экрана, чтобы увидеть их снова.",
     "blackBackground": "Чёрный фон",
     "playFire": "Включить анимацию пламени",
     "pauseFire": "Приостановить анимацию пламени",
@@ -618,6 +629,7 @@ const messages = {
     "bear": "Сонный мишка"
   },
   "tr": {
+    "controlsHelp": "Siyah arka planda 3 saniye işlem yapmazsanız sürüm numarası ve dişli simgesi gizlenir. Tekrar görmek için ekranın üst kısmına dokunun.",
     "blackBackground": "Siyah arka plan",
     "playFire": "Alev animasyonunu oynat",
     "pauseFire": "Alev animasyonunu duraklat",
@@ -674,6 +686,7 @@ const messages = {
     "bear": "Uykucu ayıcık"
   },
   "ar": {
+    "controlsHelp": "مع الخلفية السوداء، يختفي رقم الإصدار ورمز الترس بعد ٣ ثوانٍ من عدم النشاط. المس أعلى الشاشة لإظهارهما مجددًا.",
     "blackBackground": "خلفية سوداء",
     "playFire": "تشغيل حركة اللهب",
     "pauseFire": "إيقاف حركة اللهب مؤقتًا",
@@ -730,6 +743,7 @@ const messages = {
     "bear": "دب صغير نائم"
   },
   "hi": {
+    "controlsHelp": "काली पृष्ठभूमि पर 3 सेकंड तक कुछ न करने पर वर्शन और गियर आइकन छिप जाते हैं। इन्हें फिर से देखने के लिए स्क्रीन के ऊपरी हिस्से पर टैप करें।",
     "blackBackground": "काली पृष्ठभूमि",
     "playFire": "लौ का ऐनिमेशन चलाएँ",
     "pauseFire": "लौ का ऐनिमेशन रोकें",
@@ -786,6 +800,7 @@ const messages = {
     "bear": "सोता भालू"
   },
   "bn": {
+    "controlsHelp": "কালো পটভূমিতে ৩ সেকেন্ড কিছু না করলে সংস্করণ নম্বর ও গিয়ার আইকন লুকিয়ে যায়। আবার দেখতে স্ক্রিনের উপরে ট্যাপ করুন।",
     "blackBackground": "কালো পটভূমি",
     "playFire": "শিখার অ্যানিমেশন চালান",
     "pauseFire": "শিখার অ্যানিমেশন থামান",
@@ -842,6 +857,7 @@ const messages = {
     "bear": "ঘুমন্ত ভালুকছানা"
   },
   "id": {
+    "controlsHelp": "Pada latar hitam, nomor versi dan ikon roda gigi menghilang setelah 3 detik tanpa aktivitas. Ketuk bagian atas layar untuk menampilkannya kembali.",
     "blackBackground": "Latar hitam",
     "playFire": "Putar animasi api",
     "pauseFire": "Jeda animasi api",
@@ -898,6 +914,7 @@ const messages = {
     "bear": "Beruang mengantuk"
   },
   "vi": {
+    "controlsHelp": "Trên nền đen, số phiên bản và biểu tượng bánh răng sẽ ẩn sau 3 giây không thao tác. Chạm vào phía trên màn hình để hiện lại.",
     "blackBackground": "Nền đen",
     "playFire": "Phát hoạt ảnh ngọn lửa",
     "pauseFire": "Tạm dừng hoạt ảnh ngọn lửa",
@@ -954,6 +971,7 @@ const messages = {
     "bear": "Gấu con ngủ say"
   },
   "th": {
+    "controlsHelp": "เมื่อใช้พื้นหลังสีดำ หมายเลขเวอร์ชันและไอคอนเฟืองจะซ่อนหลังจากไม่มีการใช้งาน 3 วินาที แตะด้านบนของหน้าจอเพื่อแสดงอีกครั้ง",
     "blackBackground": "พื้นหลังสีดำ",
     "playFire": "เล่นภาพเคลื่อนไหวของเปลวไฟ",
     "pauseFire": "หยุดภาพเคลื่อนไหวของเปลวไฟชั่วคราว",
