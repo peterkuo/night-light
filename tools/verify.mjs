@@ -1,3 +1,4 @@
+import { homeFiles } from './home.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -465,4 +466,12 @@ test('pink salt replaces pebbles without resetting an existing lamp or timer', (
   assert.deepEqual(restore(saved,10),saved);
   assert.equal(messages.en.stones,'Pink salt lamp');
   assert.equal(messages['zh-TW'].stones,'玫瑰鹽燈');
+});
+
+test('all localized install files match the directory and are cached', () => {
+  const worker = read('sw.js');
+  for (const [file, contents] of Object.entries(homeFiles())) {
+    assert.equal(read(file), contents, file);
+    assert.ok(worker.includes("'./" + file + "'"), file);
+  }
 });

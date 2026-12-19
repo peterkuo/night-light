@@ -35,6 +35,8 @@ Automatic uses the browser’s primary language, falling back to English. Choose
 
 ## Local development
 
+The suggested Home Screen name follows the current interface language. Run `node tools/offline.mjs` after editing `tools/directory-names.json` or the base manifest. Keep `home-names.js`, all 18 manifests and the offline HTML together.
+
 Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 
 ```sh
