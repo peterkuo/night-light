@@ -9,7 +9,7 @@ const files = [
   './manifest-ru.webmanifest', './manifest-tr.webmanifest', './manifest-ar.webmanifest',
   './manifest-hi.webmanifest', './manifest-bn.webmanifest', './manifest-id.webmanifest',
   './manifest-vi.webmanifest', './manifest-th.webmanifest',
-  './version.js', './locales.js', './site.js', './download.js', './offline.html', './LICENSE',
+  './version.js', './locales.js', './site.js', './download.js', './versions.js', './offline.html', './LICENSE',
   './lamps/opal.webp', './lamps/paper.webp', './lamps/linen.webp', './lamps/mushroom.webp', './lamps/stones.webp',
   './lamps/edison.webp', './lamps/lantern.webp', './lamps/votive.webp', './lamps/candle.webp', './lamps/fireplace.webp',
   './lamps/oldhouse.webp', './lamps/cabin.webp', './lamps/crystal.webp', './lamps/moon.webp', './lamps/crescent.webp',
