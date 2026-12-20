@@ -1,6 +1,6 @@
 # Night light
 
-[Open Night light](https://peterkuo.github.io/night-light/) · [Standalone HTML](https://peterkuo.github.io/night-light/offline.html) · [Browse all apps](https://peterkuo.github.io/apps/)
+[Open Night light](https://peterkuo.github.io/night-light/) · [Standalone HTML](https://peterkuo.github.io/night-light/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap the lamp to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
