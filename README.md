@@ -1,6 +1,6 @@
-# webNightLight
+# Night light
 
-[Open webNightLight](https://peterkuo.github.io/webNightLight/) · [Standalone HTML](https://peterkuo.github.io/webNightLight/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
+[Open Night light](https://peterkuo.github.io/night-light/) · [Standalone HTML](https://peterkuo.github.io/night-light/offline.html) · [Browse all apps](https://peterkuo.github.io/apps/)
 
 A quiet bedside light for iPhone, iPad, Android phones and tablets, and desktop browsers. Tap the lamp to switch the light on or off. Tap the gear to open **Settings**. Close the panel with × or tap outside it to return to the lamp.
 
@@ -20,14 +20,14 @@ The slider changes the light drawn on the page. Use your device settings to adju
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webNightLight/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/night-light/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## Home screen and offline use
 
 - **iPhone and iPad** — In Safari, choose Share → Add to Home Screen → Add.
 - **Android phones and tablets** — In Chrome, open the ⋮ menu, select Install or Add to Home screen and follow the prompts.
 
-Open the installed app once online to cache its files. For a standalone copy, use **Ctrl+S**, **⌘S** or **Settings → ? → Download offline HTML**. Open `webNightLight.html` by itself in a browser that runs JavaScript. Some mobile file viewers only show a preview. The file includes the translations and license. Download a fresh copy for updates.
+Open the installed app once online to cache its files. For a standalone copy, use **Ctrl+S**, **⌘S** or **Settings → ? → Download offline HTML**. Open `night-light.html` by itself in a browser that runs JavaScript. Some mobile file viewers only show a preview. The file includes the translations and license. Download a fresh copy for updates.
 
 ## Updates
 
@@ -53,7 +53,7 @@ node tools/preview.mjs 4893
 
 The 20 transparent WebP images in `lamps/` are included in the web cache and the standalone copy. If you change a lamp, check the silhouette bounds and flame alignment in `shades.js`. Run `node tools/icons.mjs` to redraw the home screen icons after changing the default fluted glass artwork. Commit the generated icons and standalone file with the source. To avoid an old development cache, choose another port.
 
-GitHub Pages serves the root of `main` in [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight). For an authorized release, confirm the GitHub origin and Pages settings first. Run `node tools/publish.mjs` on a clean main branch. It checks the remote revision, sets the release number, rebuilds the standalone page, runs tests, pushes and verifies the remote commit. Verify Pages and the live version separately.
+GitHub Pages serves the root of `main` in [peterkuo/night-light](https://github.com/peterkuo/night-light). For an authorized release, confirm the GitHub origin and Pages settings first. Run `node tools/publish.mjs` on a clean main branch. It checks the remote revision, sets the release number, rebuilds the standalone page, runs tests, pushes and verifies the remote commit. Verify Pages and the live version separately.
 
 ## Author and license
 

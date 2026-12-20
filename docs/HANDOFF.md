@@ -88,3 +88,7 @@ node tools/preview.mjs 4893
 - 使用者已確認建立公開的 [peterkuo/webNightLight](https://github.com/peterkuo/webNightLight)，origin 使用 HTTPS，Pages 來源為 main 根目錄。[正式入口](https://peterkuo.github.io/webNightLight/) 和 GitHub 英文 About 已設定。商標及授權查核見 docs/RIGHTS.md。
 - v001 首次發布，v002 加入手動更新，v003 新增純黑背景，v004 改為預設開啟。明確要求發布時在乾淨 main 執行 `node tools/publish.mjs`。此版發布工具未內建目錄同步，推送成功後在同一目錄執行 `node ../webapp-kit/tools/public-directory.mjs`，等待 Pages 並更新公開目錄的小夜燈版號。用 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main` 及 `gh api repos/peterkuo/webNightLight/pages/builds/latest` 比對提交。另核對網站 version.js、頁面版號、offline.html 與本機內容，附正式入口 QR Code。
 - 已配置自動與 18 語系共 19 個入口、hreflang、依網址語言指定 canonical 及 [sitemap.xml](https://peterkuo.github.io/webNightLight/sitemap.xml)。未配置 GoatCounter、Search Console，未提交網站地圖，未確認收錄。待有此專案的資料再個別設定。
+
+## v011 · 直接更名
+
+- webNightLight 移至 [night-light](https://peterkuo.github.io/night-light/)，保留 Git 歷史、舊版封存與原有偏好儲存鍵。舊圖示可能需要從新網址重新加入主畫面。後續使用新專案名稱，較早的紀錄沿用當時路徑。
