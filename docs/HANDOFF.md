@@ -1,4 +1,26 @@
-# webNightLight 接手紀錄
+# night-light 接手紀錄
+
+## v013 規範檢查與修補（2026-12-25）
+
+- **前版基準**：`v012`（`7205ac5`，已推至 `origin/main` 並更新 `/webApps/` 連結）。
+- **本版修補內容**：
+  - `version.js` 編為 `v013` 並以 `node tools/offline.mjs` 重建 `offline.html`。
+  - **R042 署名與清單連結**：`index.html` 頁首改為 `<span class="build" dir="ltr"><small id="version"></small> <span class="byline">by TaiOne</span></span>`（`style.css` 設 `pointer-events: auto; user-select: text; white-space: nowrap;` 並於純黑閒置時同步淡出，非純黑模式亦可選字複製且不觸發電源）；`<footer>` 末新增 `#moreApps` 連向 `https://peterkuo.github.io/webApps/`（`target="_blank" rel="noopener noreferrer"`，18 語系 `moreApps`／`moreAppsLabel` 均保留 `TaiOne` 並標註另開新分頁，觸控高度 ≥ 44px）；`tools/history.mjs` 與 `tools/verify.mjs` 以單次精準字串白名單放行該單一 `#moreApps` 標籤，其餘外部 `href`/`src` 維持封鎖。
+  - 建立 [docs/KNOWLEDGE.md](KNOWLEDGE.md) 三層專案知識庫。
+  - 核對 `site.js` 的 GoatCounter 固定路徑已為 `/night-light/`（下方 v007 與舊發布段落中 `/webNightLight/` 及「未配置 GoatCounter」敘述已過時，僅留歷史脈絡）。
+- **已測項目與結果**：
+  - `node --test tools/verify.mjs`：**34/34 通過**（含 `history.test.mjs`、R042 署名與清單連結、18 語系、離線單檔、SW 快取與 GoatCounter 隔離）。
+  - 靜態檢查：18 個 JS/MJS 語法、34 筆本地引用與 `tools/preview.mjs` 放行清單全過，`index.html` 與 `offline.html` 均 0 重複 `id`、0 根相對路徑。
+  - 無頭 Edge（CDP）：`1280×800` 完整互動／歷史展開／R042 選字不關燈／`localStorage` 重整還原／過期定時熄燈／純黑閒置 3 秒淡出均 0 筆 `console.error`、`pageerror` 或失敗請求；`1280×800`、`390×844`、`320×568` × `en`/`zh-TW`/`ar` 共 9 組無水平溢位、無重疊且主按鍵與 `#moreApps` ≥ 44px；`file://` 開啟 `offline.html` 0 錯誤、0 失敗請求。
+- **已知限制與實機待測**：
+  - iPhone／iPad Safari 與 Android 手機／平板 Chrome 實機測試未做（含瀏覽器與主畫面模式、安全區、頂端清晰度、觸控長按選字、Wake Lock 與省電中斷、跨版快取更新）。
+  - Mac 原生 `Cmd+S` 快捷鍵與 18 語系新增的 `moreApps`／`moreAppsLabel` 母語校對待補。
+  - 專案例外備註：`#language` 採透明覆蓋於地球圖示的 `<select opacity: 0>`，畫面不直接顯示文字，無截字風險。
+- **下一步（待下次維護討論與排程）**：
+  - **R053 分享按鈕**：本 App 為純個人即時工具，建議置於「？」說明頁頂端（不增加主畫面按鈕），待確認。
+  - **R037 清單入口優先（`from=webApps`）**：`site.js`／`sw.js`／`download.js` 尚未辨識清單來源參數，待確認是否於下次改版接入。
+  - **R034 說明重點粗體**：目前「？」已分段但純用 `textContent` 未加粗關鍵動作，待確認是否調整。
+  - **舊名殘留**：`tools/history.mjs` 下載檔名仍為 `webNightLight-vXXX.html`（偏好鍵 `webNightLight.*` 與 `archive:webNightLight:` 依 v011 決議刻意保留）；另 `docs/RIGHTS.md` 為原 `webNightLight` 商標查核紀錄，是否補查 `night-light` 待確認。
 
 ## v010 更新說明（R030）
 

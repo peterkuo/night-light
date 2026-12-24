@@ -281,6 +281,7 @@ function translate() {
   for (const button of models.children) button.title = t[button.id];
   for (const button of document.querySelectorAll('.close')) button.setAttribute('aria-label', t.close);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   el('durations').replaceChildren();
   for (const minutes of [15, 30, 60, 120]) {
     const button = document.createElement('button');

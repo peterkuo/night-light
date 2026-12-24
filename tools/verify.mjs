@@ -36,12 +36,26 @@ test('Pages language links and sitemap cover every entry and stay out of the dow
 
 test('one portable file with same version and full license', () => {
   const html = read('offline.html');
+  const moreAppsTag = '<a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>';
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
-  assert.doesNotMatch(html, /(?:href|src)\s*=(?!"data:image\/webp;base64,)|goatcounter|google-site-verification/i);
+  assert.ok(read('index.html').includes(moreAppsTag), 'index.html missing R042 #moreApps link');
+  assert.ok(html.includes(moreAppsTag), 'offline.html missing R042 #moreApps link');
+  assert.doesNotMatch(html.replace(moreAppsTag, ''), /(?:href|src)\s*=(?!"data:image\/webp;base64,)|goatcounter|google-site-verification/i);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
+  for (const [lang, t] of Object.entries(messages)) {
+    assert.ok(t.moreApps?.includes('TaiOne'), lang + ' moreApps');
+    assert.ok(t.moreAppsLabel?.includes('TaiOne'), lang + ' moreAppsLabel');
+  }
+});
+
+test('R042 header displays pure-text version and by TaiOne on one line', () => {
+  for (const file of ['index.html', 'offline.html']) {
+    const html = read(file);
+    assert.match(html, /<header\b[^>]*>[\s\S]*?<span class="build" dir="ltr"><small id="version"><\/small> <span class="byline">by TaiOne<\/span><\/span>/);
+  }
 });
 
 test('all selectable lights are embedded and manual updates stay web only', () => {

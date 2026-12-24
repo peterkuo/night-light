@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const index = 'history/index.json';
+const moreAppsTag = '<a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>';
 const git = (...args) => execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 const read = path => readFileSync(path,'utf8').replaceAll('\r\n','\n');
 const blocked = () => JSON.parse(read('tools/blocked-versions.json'));
@@ -26,10 +27,11 @@ function enableDownload() {
 }
 
 export function fixedHTML(html, version, license) {
+  const scrubbed = html.includes(moreAppsTag) ? html.replace(moreAppsTag, '') : html;
   if (!/^v\d{3,}$/.test(version) || !html.includes("const RELEASE = '"+version+"';") ||
       !html.includes('<head>') || !html.includes('</body>') ||
       !license.trim() || !html.includes(license.trim().replaceAll('&','&amp;').replaceAll('<','&lt;')) ||
-      /(?:href|src)\s*=(?!"data:image\/webp;base64,)|serviceWorker|goatcounter|\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/i.test(html))
+      /(?:href|src)\s*=(?!"data:image\/webp;base64,)|serviceWorker|goatcounter|\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/i.test(scrubbed))
     throw Error('Review offline content and license before archiving '+version);
 
   // Support the starter's storage methods. Fail closed for other persistence schemes.

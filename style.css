@@ -59,7 +59,13 @@ header {
   pointer-events: auto; width: 48px; height: 48px; border-radius: 50%;
   filter: drop-shadow(0 1px 4px #120b0488);
 }
-#version { font: 12px ui-monospace,monospace; opacity: .8 }
+.build {
+  display: inline-flex; align-items: baseline; gap: .45em;
+  font: 12px ui-monospace,monospace; white-space: nowrap;
+  pointer-events: auto; user-select: text; -webkit-user-select: text;
+}
+#version { font: inherit; opacity: .8 }
+.byline { font: inherit; opacity: .7 }
 #notice { font-size: 13px; text-align: center }
 #notice:not(:empty) { padding: 4px 10px; background: #110b0790; border-radius: 12px; animation: dismiss 500ms 8s forwards }
 @keyframes dismiss { to { opacity: 0 } }
@@ -81,8 +87,8 @@ option { color: #f6eadd; background: #27211d }
 .black #lamp :is(.light, .table, .shadow) { display: none }
 /* Tapping the top edge reveals controls without switching off a timed lamp. */
 .black header { pointer-events: auto }
-.black #version, .black #settings { color: #b9b3ab; text-shadow: none; filter: none }
-.black .controls-idle header:not(:has(:focus-visible)) :is(#version, #settings) {
+.black .build, .black #settings { color: #b9b3ab; text-shadow: none; filter: none }
+.black .controls-idle header:not(:has(:focus-visible)) :is(.build, #settings) {
   opacity: 0;
   transition: opacity var(--fade);
 }
@@ -198,6 +204,10 @@ h2 { font-size: 20px; margin: 0 }
 p { font-size: 15px; margin: 0 0 16px; color: #ddcbbb }
 h3 { font-size: 16px; margin-bottom: 4px }
 footer { padding-top: 16px; border-top: 1px solid #fff2 }
+#moreApps {
+  display: flex; width: fit-content; max-width: 100%; align-items: center;
+  min-height: 44px; padding-block: 6px; margin-top: 8px;
+}
 a, summary { color: #ffd09d; cursor: pointer }
 pre { white-space: pre-wrap }
 #update { max-width: 100%; background: #ffd59c; color: #281b14; padding: 8px 14px; border-radius: 12px }
