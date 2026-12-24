@@ -58,6 +58,54 @@ test('R042 header displays pure-text version and by TaiOne on one line', () => {
   }
 });
 
+test('R053 share button sits at the top of Help and is localized in all 18 languages', () => {
+  const html = read('index.html');
+  assert.match(html, /<dialog id="info"[\s\S]*?<\/form>[\s\S]*?id="share"[\s\S]*?data-text="usage"/);
+  assert.doesNotMatch(read('offline.html'), /id="share"/);
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const key of ['share', 'shared', 'shareCopied']) assert.ok(t[key]?.trim(), lang + ' ' + key);
+  }
+});
+
+test('R034 Help paragraphs highlight key actions with balanced bold markers across 18 languages', () => {
+  const fields = ['usage', 'controlsHelp', 'limit', 'updates', 'downloadHelp', 'fixedVersion', 'installApple', 'installAndroid'];
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const field of fields) {
+      const text = t[field];
+      const marks = text.match(/\*\*/g) || [];
+      assert.ok(marks.length >= 2 && marks.length % 2 === 0, `${lang}.${field} missing or unbalanced bold: ${text}`);
+    }
+  }
+});
+
+test('R037 from=webApps routes to browser cache without touching installed cache and cleans URL', async () => {
+  const scope = 'https://example.org/app/';
+  const events = {}, state = { manual: 1, browser: 1 };
+  let online = 2;
+  const version = n => new Response("const RELEASE = 'v00" + n + "';");
+  const mode = key => key.split(':').at(-1);
+  const caches = {
+    open: async key => ({
+      match: async () => version(state[mode(key)]),
+      addAll: async () => { state[mode(key)] = online; }
+    }),
+    match: async (file, { cacheName }) => new Response('<head></head><script src="./app.js"></script>' + state[mode(cacheName)])
+  };
+  const self = { registration: { scope }, addEventListener(k, fn) { events[k] = fn; } };
+  runInNewContext(read('sw.js'), { self, caches, Request: class {}, Response, URL, setTimeout, clearTimeout,
+    fetch: async () => version(online) });
+  let result;
+  events.fetch({
+    request: { url: scope + '?from=webApps&lang=zh-TW', mode: 'navigate', method: 'GET' },
+    respondWith(p) { result = p; }
+  });
+  const html = await (await result).text();
+  assert.match(html, /__fromDirectory=true/);
+  assert.match(html, /delete\("from"\)/);
+  assert.match(html, /__assets=browser.*2$/);
+  assert.deepEqual(state, { manual: 1, browser: 2 });
+});
+
 test('all selectable lights are embedded and manual updates stay web only', () => {
   const {bases} = createRequire(import.meta.url)('../lamp.js');
   const html = read('offline.html');

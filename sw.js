@@ -114,7 +114,9 @@ async function openPage(name) {
   // Mark subresources explicitly. A worker can be restarted mid-load and two
   // different releases may be open in neighboring windows.
   const tag = key===browser ? 'browser' : 'installed';
-  const clean = '<script>{const launchURL=new URL(location.href);launchURL.searchParams.delete("__launch");' +
+  const clean = '<script>{const launchURL=new URL(location.href);' +
+    'if(launchURL.searchParams.get("from")==="webApps")window.__fromDirectory=true;' +
+    'launchURL.searchParams.delete("__launch");launchURL.searchParams.delete("from");' +
     'history.replaceState(history.state,"",launchURL.href);}</script>';
   const html = (await page.text()).replace('<head>','<head>'+clean)
     .replace(/(src|href)="(\.\/[^"?]+)"/g,'$1="$2?__assets='+tag+'"');
@@ -127,7 +129,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const file = './'+url.pathname.slice(new URL(self.registration.scope).pathname.length);
   if (request.mode==='navigate' && (file==='./' || file==='./index.html')) {
-    const mode = url.searchParams.get('__launch');
+    const fromDirectory = url.searchParams.get('from') === 'webApps';
+    const mode = fromDirectory ? 'browser' : url.searchParams.get('__launch');
     event.respondWith(mode==='installed' ? openPage(installed) :
       mode==='browser' ? openPage(browser) : launch());
     return;

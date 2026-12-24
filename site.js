@@ -13,9 +13,21 @@ setCanonical();
 document.head.appendChild(canonical);
 document.getElementById('language').addEventListener('change', setCanonical);
 
+// R037: a launch from the public webApps directory always uses browser update mode.
+const fromDirectory = window.__fromDirectory === true ||
+  new URLSearchParams(location.search).get('from') === 'webApps';
+if (location.protocol !== 'file:') {
+  const cleanUrl = new URL(location.href);
+  if (cleanUrl.searchParams.has('from') || cleanUrl.searchParams.has('__launch')) {
+    cleanUrl.searchParams.delete('from');
+    cleanUrl.searchParams.delete('__launch');
+    history.replaceState(history.state, '', cleanUrl.href);
+  }
+}
+
 // Keep a lit lamp and any running timer uninterrupted. Apply on the next launch.
-const installedMode = navigator.standalone === true ||
-  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
+const installedMode = !fromDirectory && (navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches));
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const button = document.getElementById('update');
   const status = document.getElementById('updateStatus');
@@ -36,7 +48,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hint = document.querySelector('[data-text="browserUpdates"]');
   if (installedMode && hint) {
     hint.dataset.text = 'updates';
-    hint.textContent = messages[document.documentElement.lang].updates;
+    renderText(hint, messages[document.documentElement.lang].updates);
   }
   button.hidden = !installedMode;
   button.onclick = async () => {
@@ -67,6 +79,45 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     }
   };
 }
+
+// R053: Share official app URL from the top of Help without private parameters.
+(() => {
+  const shareButton = document.getElementById('share');
+  const shareStatus = document.getElementById('shareStatus');
+  if (!shareButton || !shareStatus) return;
+  let clearTimer;
+  function showShareStatus(text) {
+    clearTimeout(clearTimer);
+    shareStatus.textContent = text;
+    if (text && !text.startsWith('https://')) {
+      clearTimer = setTimeout(() => { shareStatus.textContent = ''; }, 4000);
+    }
+  }
+  shareButton.onclick = async () => {
+    const root = document.querySelector('link[hreflang="x-default"]')?.href;
+    if (!root) return;
+    const lang = document.documentElement.lang;
+    const words = messages[lang] || messages.en;
+    const url = lang && lang !== 'en' ? root + '?lang=' + encodeURIComponent(lang) : root;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, url });
+        showShareStatus(words.shared);
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        showShareStatus(words.shareCopied);
+        return;
+      }
+    } catch {}
+    showShareStatus(url);
+  };
+})();
 
 // Count public page visits only. Keep URL parameters and application data private.
 (() => {

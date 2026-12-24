@@ -265,6 +265,24 @@ el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
 
+function renderText(node, text) {
+  if (!text || !text.includes('**')) {
+    node.textContent = text;
+    return;
+  }
+  node.replaceChildren();
+  text.split(/\*\*([^*]+)\*\*/g).forEach((part, index) => {
+    if (!part) return;
+    if (index % 2 === 1) {
+      const strong = document.createElement('strong');
+      strong.textContent = part;
+      node.append(strong);
+    } else {
+      node.append(part);
+    }
+  });
+}
+
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
@@ -280,7 +298,7 @@ function translate() {
   el('modelName').textContent = t[state.model];
   for (const button of models.children) button.title = t[button.id];
   for (const button of document.querySelectorAll('.close')) button.setAttribute('aria-label', t.close);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of document.querySelectorAll('[data-text]')) renderText(node, t[node.dataset.text]);
   el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   el('durations').replaceChildren();
   for (const minutes of [15, 30, 60, 120]) {

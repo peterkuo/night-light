@@ -1,5 +1,19 @@
 # night-light 接手紀錄
 
+## v014 分享鍵、清單入口、說明重點粗體與封存檔名對齊（2026-12-25）
+
+- **前版基準**：`v013`（`2221737`，已推送至 `origin/main` 並完成 Pages 建置）。
+- **本版內容**：
+  - **R053 分享按鈕**：依純個人即時工具定位，於「？」說明頁頂端新增 `#share`（18 語系 `share`／`shared`／`shareCopied`），由 `site.js` 優先呼叫 `navigator.share` 分享正式網址（非預設語系附 `?lang=`、排除私人參數），取消不報錯，桌面備援剪貼簿複製或顯示可選取網址；離線單檔由 `tools/offline.mjs` 剝除 `<!-- web:share -->`。
+  - **R037 清單入口優先（`from=webApps`）**：`sw.js` 偵測 `from=webApps` 時強制走 `browser` 快取（不觸動 `manual` 安裝快取）、注入 `window.__fromDirectory = true` 並以 `history.replaceState` 移除 `from` 與 `__launch`（保留 `lang`）；`site.js` 同步將該次瀏覽視為非安裝模式（隱藏手動更新鍵、顯示自動查版說明、首次快取預熱走 `browser`）。
+  - **R034 說明重點粗體**：`app.js` 新增純 DOM（零 `innerHTML`）的 `renderText()`，於全部 18 語系「？」段落（`usage`、`controlsHelp`、`limit`、`updates`、`downloadHelp`、`fixedVersion`、`installApple`、`installAndroid`）自動加粗關鍵動作與條件。
+  - **封存下載檔名對齊**：`tools/history.mjs` 未來封存下載檔名改為 `night-light-vXXX.html`（既有 `localStorage` 鍵 `webNightLight.*` 與封存前綴 `archive:webNightLight:` 依 v011 決議持續保留）。
+- **已測項目與結果**：
+  - `node --test tools/verify.mjs`：**37/37 通過**（新增 R053、R034、R037 測試）。
+  - 無頭 Edge（CDP）：`1280×800`、`390×844`、`320×568` × `en`/`zh-TW`/`ar` 驗證 0 筆 `console.error`／`pageerror`／失敗請求、0 水平溢位、`#share` 觸控高度 ≥ 44px 與點擊複製回饋、`from=webApps&lang=zh-TW` 自動清理內部參數且保留 `lang`、「？」段落實際渲染 `<strong>`、以及 `file://` 單檔離線版正常運作且不含 `#share`。
+- **已知限制與下一步**：
+  - 實機待測：iPhone／iPad Safari 與 Android Chrome（含系統分享面板、瀏覽器與主畫面模式、安全區、頂端清晰度、Wake Lock 與跨版快取更新）、Mac 原生 `Cmd+S`、18 語新增文案母語校對。
+
 ## v013 規範檢查與修補（2026-12-25）
 
 - **前版基準**：`v012`（`7205ac5`，已推至 `origin/main` 並更新 `/webApps/` 連結）。

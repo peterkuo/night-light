@@ -1360,3 +1360,197 @@ for (const [code, labels] of Object.entries({
     "moreAppsLabel": "ดูแอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)"
   }
 })) Object.assign(messages[code], labels);
+
+// R053: Share button in Help.
+for (const [code, labels] of Object.entries({
+  "en": { "share": "Share", "shared": "Shared.", "shareCopied": "Link copied." },
+  "zh-TW": { "share": "分享", "shared": "已分享。", "shareCopied": "已複製連結。" },
+  "zh-CN": { "share": "分享", "shared": "已分享。", "shareCopied": "已复制链接。" },
+  "ja": { "share": "共有", "shared": "共有しました。", "shareCopied": "リンクをコピーしました。" },
+  "ko": { "share": "공유", "shared": "공유했습니다.", "shareCopied": "링크를 복사했습니다." },
+  "es": { "share": "Compartir", "shared": "Compartido.", "shareCopied": "Enlace copiado." },
+  "pt": { "share": "Compartilhar", "shared": "Compartilhado.", "shareCopied": "Link copiado." },
+  "fr": { "share": "Partager", "shared": "Partagé.", "shareCopied": "Lien copié." },
+  "de": { "share": "Teilen", "shared": "Geteilt.", "shareCopied": "Link kopiert." },
+  "it": { "share": "Condividi", "shared": "Condiviso.", "shareCopied": "Link copiato." },
+  "ru": { "share": "Поделиться", "shared": "Отправлено.", "shareCopied": "Ссылка скопирована." },
+  "tr": { "share": "Paylaş", "shared": "Paylaşıldı.", "shareCopied": "Bağlantı kopyalandı." },
+  "ar": { "share": "مشاركة", "shared": "تمت المشاركة.", "shareCopied": "تم نسخ الرابط." },
+  "hi": { "share": "शेयर करें", "shared": "शेयर किया गया।", "shareCopied": "लिंक कॉपी किया गया।" },
+  "bn": { "share": "শেয়ার করুন", "shared": "শেয়ার করা হয়েছে।", "shareCopied": "লিঙ্ক কপি করা হয়েছে।" },
+  "id": { "share": "Bagikan", "shared": "Dibagikan.", "shareCopied": "Tautan disalin." },
+  "vi": { "share": "Chia sẻ", "shared": "Đã chia sẻ.", "shareCopied": "Đã sao chép liên kết." },
+  "th": { "share": "แชร์", "shared": "แชร์แล้ว", "shareCopied": "คัดลอกลิงก์แล้ว" }
+})) Object.assign(messages[code], labels);
+
+// R034: Bold key actions and conditions in Help paragraphs without altering wording.
+for (const [code, highlights] of Object.entries({
+  "en": {
+    "usage": ["Tap the screen", "Settings"],
+    "controlsHelp": ["Tap the top of the screen"],
+    "limit": ["Keep the page visible"],
+    "downloadHelp": ["offline HTML"],
+    "fixedVersion": ["never updates itself"],
+    "installApple": ["Share → Add to Home Screen → Add"],
+    "installAndroid": ["Install", "Add to Home screen"]
+  },
+  "zh-TW": {
+    "usage": ["輕點畫面", "點齒輪"],
+    "controlsHelp": ["輕點畫面上方"],
+    "limit": ["請保持畫面開啟"],
+    "downloadHelp": ["離線 HTML"],
+    "fixedVersion": ["即使連網也不會自動更新"],
+    "installApple": ["「分享」→「加入主畫面」→「加入」"],
+    "installAndroid": ["「安裝」", "「加到主畫面」"]
+  },
+  "zh-CN": {
+    "usage": ["轻触屏幕", "点齿轮"],
+    "controlsHelp": ["轻触屏幕上方"],
+    "limit": ["请保持页面可见"],
+    "downloadHelp": ["离线 HTML"],
+    "fixedVersion": ["即使联网也不会自动更新"],
+    "installApple": ["“分享”→“添加到主屏幕”→“添加”"],
+    "installAndroid": ["“安装”", "“添加到主屏幕”"]
+  },
+  "ja": {
+    "usage": ["画面をタップ", "歯車"],
+    "controlsHelp": ["画面上部をタップ"],
+    "limit": ["ページを表示したまま"],
+    "downloadHelp": ["オフライン用 HTML"],
+    "fixedVersion": ["オンラインでも自動更新されません"],
+    "installApple": ["「共有」→「ホーム画面に追加」→「追加」"],
+    "installAndroid": ["「インストール」", "「ホーム画面に追加」"]
+  },
+  "ko": {
+    "usage": ["화면을 탭해", "설정"],
+    "controlsHelp": ["화면 상단을 누르면"],
+    "limit": ["페이지를 계속 열어 두세요"],
+    "downloadHelp": ["오프라인 HTML"],
+    "fixedVersion": ["자동으로 업데이트되지 않습니다"],
+    "installApple": ["공유 → 홈 화면에 추가 → 추가"],
+    "installAndroid": ["설치", "홈 화면에 추가"]
+  },
+  "es": {
+    "usage": ["Toca la pantalla", "Ajustes"],
+    "controlsHelp": ["Toca la parte superior de la pantalla"],
+    "limit": ["Mantén la página visible"],
+    "downloadHelp": ["HTML sin conexión"],
+    "fixedVersion": ["no se actualiza automáticamente"],
+    "installApple": ["Compartir → Añadir a pantalla de inicio → Añadir"],
+    "installAndroid": ["Instalar", "Añadir a la pantalla de inicio"]
+  },
+  "pt": {
+    "usage": ["Toque no ecrã", "Ajustes"],
+    "controlsHelp": ["Toque na parte superior do ecrã"],
+    "limit": ["Mantenha a página visível"],
+    "downloadHelp": ["HTML offline"],
+    "fixedVersion": ["não se atualiza sozinho"],
+    "installApple": ["Compartilhar → Adicionar à Tela de Início → Adicionar"],
+    "installAndroid": ["Instalar", "Adicionar à tela inicial"]
+  },
+  "fr": {
+    "usage": ["Touchez l’écran", "Réglages"],
+    "controlsHelp": ["Touchez le haut de l’écran"],
+    "limit": ["Gardez cette page visible"],
+    "downloadHelp": ["HTML hors ligne"],
+    "fixedVersion": ["ne se met jamais à jour automatiquement"],
+    "installApple": ["Partager → Sur l’écran d’accueil → Ajouter"],
+    "installAndroid": ["Installer", "Ajouter à l’écran d’accueil"]
+  },
+  "de": {
+    "usage": ["auf den Bildschirm", "Einstellungen"],
+    "controlsHelp": ["Tippe oben auf den Bildschirm"],
+    "limit": ["Lass die Seite sichtbar"],
+    "downloadHelp": ["Offline-HTML"],
+    "fixedVersion": ["nicht automatisch aktualisiert"],
+    "installApple": ["Teilen → Zum Home-Bildschirm → Hinzufügen"],
+    "installAndroid": ["„Installieren“", "„Zum Startbildschirm hinzufügen“"]
+  },
+  "it": {
+    "usage": ["Tocca lo schermo", "Impostazioni"],
+    "controlsHelp": ["Tocca la parte alta dello schermo"],
+    "limit": ["Tieni la pagina visibile"],
+    "downloadHelp": ["HTML offline"],
+    "fixedVersion": ["non si aggiorna da solo"],
+    "installApple": ["Condividi → Aggiungi alla schermata Home → Aggiungi"],
+    "installAndroid": ["Installa", "Aggiungi a schermata Home"]
+  },
+  "ru": {
+    "usage": ["Коснитесь экрана", "В настройках"],
+    "controlsHelp": ["Коснитесь верхней части экрана"],
+    "limit": ["Оставьте страницу открытой"],
+    "downloadHelp": ["автономный HTML-файл"],
+    "fixedVersion": ["не обновляется автоматически"],
+    "installApple": ["«Поделиться» → «На экран Домой» → «Добавить»"],
+    "installAndroid": ["«Установить»", "«Добавить на главный экран»"]
+  },
+  "tr": {
+    "usage": ["ekrana dokunun", "Ayarlardan"],
+    "controlsHelp": ["ekranın üst kısmına dokunun"],
+    "limit": ["Sayfayı görünür tutun"],
+    "downloadHelp": ["çevrimdışı HTML"],
+    "fixedVersion": ["otomatik olarak güncellenmez"],
+    "installApple": ["Paylaş → Ana Ekrana Ekle → Ekle"],
+    "installAndroid": ["Yükle", "Ana ekrana ekle"]
+  },
+  "ar": {
+    "usage": ["المس الشاشة", "الإعدادات"],
+    "controlsHelp": ["المس أعلى الشاشة"],
+    "limit": ["أبقِ الصفحة ظاهرة"],
+    "downloadHelp": ["HTML"],
+    "fixedVersion": ["لا يتحدّث ملف HTML تلقائيًا"],
+    "installApple": ["مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة"],
+    "installAndroid": ["«تثبيت»", "«إضافة إلى الشاشة الرئيسية»"]
+  },
+  "hi": {
+    "usage": ["स्क्रीन छुएँ", "सेटिंग"],
+    "controlsHelp": ["स्क्रीन के ऊपरी हिस्से पर टैप करें"],
+    "limit": ["पेज खुला रखें"],
+    "downloadHelp": ["ऑफ़लाइन HTML"],
+    "fixedVersion": ["अपने आप अपडेट नहीं होती"],
+    "installApple": ["शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें"],
+    "installAndroid": ["इंस्टॉल करें", "होम स्क्रीन पर जोड़ें"]
+  },
+  "bn": {
+    "usage": ["স্ক্রিনে ট্যাপ করুন", "সেটিংসে"],
+    "controlsHelp": ["স্ক্রিনের উপরে ট্যাপ করুন"],
+    "limit": ["পেজটি দৃশ্যমান রাখুন"],
+    "downloadHelp": ["অফলাইন HTML"],
+    "fixedVersion": ["নিজে থেকে আপডেট হয় না"],
+    "installApple": ["শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন"],
+    "installAndroid": ["ইনস্টল করুন", "হোম স্ক্রিনে যোগ করুন"]
+  },
+  "id": {
+    "usage": ["Ketuk layar", "Setelan"],
+    "controlsHelp": ["Ketuk bagian atas layar"],
+    "limit": ["Biarkan halaman tetap terlihat"],
+    "downloadHelp": ["HTML luring"],
+    "fixedVersion": ["tidak diperbarui otomatis"],
+    "installApple": ["Bagikan → Tambah ke Layar Utama → Tambah"],
+    "installAndroid": ["Instal", "Tambahkan ke layar utama"]
+  },
+  "vi": {
+    "usage": ["Chạm vào màn hình", "Cài đặt"],
+    "controlsHelp": ["Chạm vào phía trên màn hình"],
+    "limit": ["Giữ trang này hiển thị"],
+    "downloadHelp": ["HTML ngoại tuyến"],
+    "fixedVersion": ["không tự cập nhật"],
+    "installApple": ["Chia sẻ → Thêm vào MH chính → Thêm"],
+    "installAndroid": ["Cài đặt", "Thêm vào màn hình chính"]
+  },
+  "th": {
+    "usage": ["แตะหน้าจอ", "การตั้งค่า"],
+    "controlsHelp": ["แตะด้านบนของหน้าจอ"],
+    "limit": ["เปิดหน้านี้ค้างไว้"],
+    "downloadHelp": ["HTML ออฟไลน์"],
+    "fixedVersion": ["จะไม่อัปเดตอัตโนมัติ"],
+    "installApple": ["แชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม"],
+    "installAndroid": ["ติดตั้ง", "เพิ่มลงในหน้าจอหลัก"]
+  }
+})) {
+  const entry = messages[code];
+  entry.updates = entry.updates.replace(entry.checkUpdate, '**' + entry.checkUpdate + '**');
+  for (const [key, phrases] of Object.entries(highlights)) {
+    for (const phrase of phrases) entry[key] = entry[key].replace(phrase, '**' + phrase + '**');
+  }
+}

@@ -202,6 +202,15 @@ form { display: flex; align-items: center; justify-content: space-between; posit
 h2 { font-size: 20px; margin: 0 }
 .close { font-size: 28px; margin-inline-end: -10px }
 p { font-size: 15px; margin: 0 0 16px; color: #ddcbbb }
+dialog p strong { color: #f7e9d7; font-weight: 600 }
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 16px }
+#share {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 16px; border-radius: 12px;
+  background: #ffffff0d; border: 1px solid #ffdcba45; color: #ffd59c; font-size: 15px;
+}
+#share svg { width: 19px; height: 19px }
+#shareStatus:not(:empty) { font-size: 14px; color: #ffdcaf; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text }
 h3 { font-size: 16px; margin-bottom: 4px }
 footer { padding-top: 16px; border-top: 1px solid #fff2 }
 #moreApps {

@@ -5,10 +5,7 @@
 
 ## ⚠️ 待裁決衝突／待確認是否過時
 
-- **R053 分享按鈕位置**：本 App 目前無分享按鈕；依純個人即時工具特性，建議置於「？」說明頁頂端（不增加主畫面按鈕），待確認。
-- **R037 清單入口優先（`from=webApps`）**：`site.js`／`sw.js`／`download.js` 目前尚未辨識 `from=webApps` 來源參數，待確認是否於下次改版接入。
-- **R034 說明重點粗體**：`index.html`「？」說明已分段，但純用 `textContent` 未對關鍵動作加粗；待確認是否改為支援安全粗體並校對 18 語系。
-- **舊名殘留**：`tools/history.mjs` 下載檔名仍為 `webNightLight-vXXX.html`（`versions.js` 與 `index.html` 已改為 `night-light`），待確認下次封存是否改名；另 `docs/RIGHTS.md` 記錄的是原 `webNightLight` 商標檢索結果，待確認是否需補查 `night-light`。
+（目前無）
 
 ## 🏛️ 第一層：憲法原則（不可動底線）
 
@@ -28,6 +25,7 @@
 - `2026-12-20`｜GoatCounter 固定路徑統計｜限定 `https://peterkuo.github.io/night-light/`（含 `index.html`）頂層可見時送出一次 `/night-light/` 固定路徑與標題，排除參數、片段、預覽與離線檔。
 - `2026-12-21`｜更名遷移至 `/night-light/`（v011–v012）｜保留 Git 歷史與舊版封存，公開目錄連結改指 `/webApps/`。
 - `2026-12-25`｜R042 署名與公開清單連結（v013）｜頁首以 `.build` 包住 `#version` 與 `.byline`（`by TaiOne`，`dir="ltr"`、`pointer-events: auto`、純文字不可點），純黑閒置時同步淡出；「？」footer 末置 `#moreApps` 連向 `https://peterkuo.github.io/webApps/`（18 語系、`aria-label` 註明另開分頁），`tools/history.mjs` 與 `tools/verify.mjs` 採精準單筆白名單放行。
+- `2026-12-25`｜R053／R037／R034 與封存檔名對齊（v014）｜依「純個人即時工具」定位將分享按鈕置於「？」說明頁頂端（原生 `navigator.share` 優先、備援剪貼簿複製／可選取網址，排除私人參數，離線單檔隱藏）；`sw.js`／`site.js` 接入 `from=webApps` 強制走瀏覽器快取並移除內部參數；`app.js` 以零 `innerHTML` 的 `renderText()` 呈現 18 語系說明重點粗體；`tools/history.mjs` 下載檔名改為 `night-light-vXXX.html`（保留既有 `webNightLight.*` 與 `archive:webNightLight:` 儲存鍵）；`docs/RIGHTS.md` 維持歷史查核紀錄不重查。
 - 語言選單 `#language` 採透明覆蓋於地球圖示 `<select opacity: 0>`，畫面不直接顯示文字，無截字風險（屬合規專案例外）。
 
 ### 踩坑與解法（防重踩）
