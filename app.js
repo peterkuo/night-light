@@ -3,6 +3,7 @@
 const el = id => document.getElementById(id);
 const storageKey = 'webNightLight.language';
 const lampKey = 'webNightLight.lamp';
+const STORAGE_SCHEMA_VERSION = 1;
 const language = el('language');
 const dimmer = el('brightness');
 const blackBackground = el('blackBackground');
@@ -22,8 +23,17 @@ let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let saved;
 try {
   choice ||= matchLanguage(localStorage.getItem(storageKey));
-  saved = JSON.parse(localStorage.getItem(lampKey));
 } catch {}
+try {
+  const raw = localStorage.getItem(lampKey);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) saved = parsed;
+    else localStorage.removeItem(lampKey);
+  }
+} catch {
+  try { localStorage.removeItem(lampKey); } catch {}
+}
 
 const state = restore(saved, Date.now());
 let t, interval, sentinel, pending = false, unavailable = false;
@@ -191,7 +201,7 @@ function paint() {
 }
 
 function commit() {
-  try { localStorage.setItem(lampKey, JSON.stringify(state)); } catch {}
+  try { localStorage.setItem(lampKey, JSON.stringify({ schemaVersion: STORAGE_SCHEMA_VERSION, ...state })); } catch {}
   paint();
   clearInterval(interval);
   if (state.end) interval = setInterval(tick, 500);
@@ -369,6 +379,62 @@ function resume() {
 }
 document.addEventListener('visibilitychange', resume);
 window.addEventListener('pageshow', resume);
+
+// Global shortcut: '?' opens Help (Esc closes the topmost native dialog).
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  const tag = event.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable) return;
+  if (event.key === '?' && !el('info').open) {
+    event.preventDefault();
+    el('info').showModal();
+  }
+});
+
+// Defensive escape hatch: offer safe recovery on unexpected runtime errors without clear().
+let errorShown = false;
+function showErrorRecovery() {
+  if (errorShown || !document.body) return;
+  errorShown = true;
+  const words = (typeof t === 'object' && t) || {};
+  const bar = document.createElement('div');
+  bar.id = 'errorBar';
+  bar.className = 'error-bar';
+  bar.setAttribute('role', 'alert');
+  const msg = document.createElement('span');
+  msg.textContent = words.errorMsg || 'Something went wrong. You can reset settings or reload.';
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.textContent = words.errorReset || 'Reset settings';
+  reset.onclick = () => {
+    try { localStorage.removeItem(lampKey); } catch {}
+    try { localStorage.removeItem(storageKey); } catch {}
+    for (const model of Object.keys(flames || {})) {
+      try { localStorage.removeItem(motionKey + model); } catch {}
+    }
+    overrides.clear();
+    Object.assign(state, restore(null, Date.now()));
+    choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+    try { translate(); commit(); showControls(); } catch {}
+    bar.remove();
+    errorShown = false;
+  };
+  const reload = document.createElement('button');
+  reload.type = 'button';
+  reload.className = 'primary';
+  reload.textContent = words.errorReload || 'Reload';
+  reload.onclick = () => location.replace(location.href);
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', words.close || 'Close');
+  dismiss.textContent = '×';
+  dismiss.onclick = () => bar.remove();
+  bar.append(msg, reset, reload, dismiss);
+  document.body.append(bar);
+}
+window.addEventListener('error', showErrorRecovery);
+window.addEventListener('unhandledrejection', showErrorRecovery);
+
 translate();
 commit();
 showControls();

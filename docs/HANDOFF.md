@@ -1,5 +1,21 @@
 # night-light 接手紀錄
 
+## v015 R2 規範升級、UI 打磨、CI 與 v014 封存（2026-12-25）
+
+- **前版基準**：`v014`（`415eb55360150ec3cba5d58768ff8c1d8e4caa90`，已封存至 `history/v014.html` 並登錄 `history/index.json`）。
+- **本版內容**：
+  - **四層 `docs/KNOWLEDGE.md`**：對齊 `webapp-kit` `d6540e5` 四層結構（🎯 願景／憲法／真人原話 → 💡 給人看的技術真相與決策依據 → ⭐ 核心決策與踩坑 → 📥 近期收件區），保留所有既有原則與決策。
+  - **穩健性底線（防禦性前端）**：`app.js` 拆開 `language`／`lamp` 讀取之 `try/catch`，損毀 JSON 安全清除並回退預設值；儲存帶 `schemaVersion: 1`；新增全域 `error`/`unhandledrejection` 逃生出口 `#errorBar`（18 語系 `errorMsg`／`errorReset`／`errorReload`，逐鍵 `localStorage.removeItem(` 原地重設且禁用 `localStorage.clear()`，重載鈕採 `location.replace(location.href)` 避開離線檔禁用 `location.reload` 限制）。
+  - **Open Graph 與共用 Design Tokens**：`index.html` 補齊 `og:type`/`og:title`/`og:description`（另於 `web:head` 內補 `og:url`/`og:image`，不滲入 `offline.html`）；`style.css` 導入 `--bg`/`--surface`/`--ink`/`--accent`/`--line`/`--radius`/`--tap-min: 44px` 與完整 `@media (prefers-reduced-motion: reduce)`。
+  - **微互動與 UI/UX 打磨**：`site.js` 將 R053 `#shareStatus` 升級為固定浮動不擠動版面的 **1.8s 自動淡出 Toast**（複製失敗仍顯示可選取網址 `.fallback`）；`app.js` 補全域 `?` 開啟說明快捷鍵（搭配原生 `Esc` 關彈窗與 `Ctrl/⌘+S` 下載）；修正純黑關燈模式頁首雙重 `opacity` 導致 `.byline` 對比僅 2.96:1 問題（調整為 `#version` 0.9／`.byline` 0.85／`.off header` 0.8，實測 5.42:1／4.91:1 達 WCAG AA）；打磨 `#offline` 膠囊下載鈕、`#update` 主鈕、`.close` 圓形懸停、對話框柔和陰影與微距壓感回饋。
+  - **GitHub Actions CI**：新增 `.github/workflows/verify.yml`（執行 `node --test tools/verify.mjs`、Playwright `tools/smoke.mjs` 與公開 `main` 推送後 `--url` 查核）。
+- **已測項目與結果**：
+  - 全數 JS/MJS `node --check` 語法通過；`node --test tools/verify.mjs`：**38/38 通過**（含 `history.test.mjs`、`v014` 封存驗證與新增 R2 規格測試）。
+  - 無頭 Edge（CDP）**46/46 斷言通過**：`1280×800` 與 `390×844` × `en`/`zh-TW`/`ar` 均 0 重複 `id`、0 水平溢位、主按鍵 ≥ 44px、`ar` 為 `rtl`、關燈純黑頁首對比 5.42/4.91、`schemaVersion: 1` 重整還原、損毀 JSON 安全回退、`?`／`Esc`／`#share` 1.8s 不擠動 Toast、錯誤逃生出口、`file://` 離線單檔 `offline.html` 正常，且 0 筆 `console.error`/`pageerror`/失敗請求。
+- **已知限制與下一步**：
+  - 實機待測：iPhone／iPad Safari 與 Android Chrome（系統分享面板、瀏覽器與主畫面模式、安全區、頂端清晰度、Wake Lock 與跨版快取更新）、Mac 原生 `Cmd+S`、18 語新增錯誤提示文案母語校對。
+  - 公開清單 `webApps` 同步交由協調者統一批次執行。
+
 ## v014 分享鍵、清單入口、說明重點粗體與封存檔名對齊（2026-12-25）
 
 - **前版基準**：`v013`（`2221737`，已推送至 `origin/main` 並完成 Pages 建置）。

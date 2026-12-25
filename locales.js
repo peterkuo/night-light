@@ -1383,6 +1383,28 @@ for (const [code, labels] of Object.entries({
   "th": { "share": "แชร์", "shared": "แชร์แล้ว", "shareCopied": "คัดลอกลิงก์แล้ว" }
 })) Object.assign(messages[code], labels);
 
+// Error recovery escape hatch labels.
+for (const [code, labels] of Object.entries({
+  "en": { "errorMsg": "Something went wrong. You can reset settings or reload.", "errorReset": "Reset settings", "errorReload": "Reload" },
+  "zh-TW": { "errorMsg": "發生未預期的錯誤。你可以重設設定或重新載入。", "errorReset": "重設設定", "errorReload": "重新載入" },
+  "zh-CN": { "errorMsg": "发生意外错误。你可以重置设置或重新加载。", "errorReset": "重置设置", "errorReload": "重新加载" },
+  "ja": { "errorMsg": "問題が発生しました。設定をリセットするか再読み込みしてください。", "errorReset": "設定をリセット", "errorReload": "再読み込み" },
+  "ko": { "errorMsg": "문제가 발생했습니다. 설정을 초기화하거나 새로 고침하세요.", "errorReset": "설정 초기화", "errorReload": "새로 고침" },
+  "es": { "errorMsg": "Algo salió mal. Puedes restablecer los ajustes o recargar.", "errorReset": "Restablecer", "errorReload": "Recargar" },
+  "pt": { "errorMsg": "Algo deu errado. Você pode redefinir as configurações ou recarregar.", "errorReset": "Redefinir", "errorReload": "Recarregar" },
+  "fr": { "errorMsg": "Une erreur s’est produite. Réinitialisez les réglages ou rechargez.", "errorReset": "Réinitialiser", "errorReload": "Recharger" },
+  "de": { "errorMsg": "Etwas ist schiefgelaufen. Einstellungen zurücksetzen oder neu laden.", "errorReset": "Zurücksetzen", "errorReload": "Neu laden" },
+  "it": { "errorMsg": "Si è verificato un errore. Ripristina le impostazioni o ricarica.", "errorReset": "Ripristina", "errorReload": "Ricarica" },
+  "ru": { "errorMsg": "Произошла ошибка. Сбросьте настройки или перезагрузите страницу.", "errorReset": "Сбросить", "errorReload": "Обновить" },
+  "tr": { "errorMsg": "Bir sorun oluştu. Ayarları sıfırlayabilir veya yeniden yükleyebilirsiniz.", "errorReset": "Sıfırla", "errorReload": "Yenile" },
+  "ar": { "errorMsg": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.", "errorReset": "إعادة ضبط", "errorReload": "إعادة تحميل" },
+  "hi": { "errorMsg": "कुछ गड़बड़ हो गई। सेटिंग रीसेट करें या पेज फिर से लोड करें।", "errorReset": "सेटिंग रीसेट करें", "errorReload": "फिर से लोड करें" },
+  "bn": { "errorMsg": "কিছু ভুল হয়েছে। সেটিংস রিসেট করুন বা পুনরায় লোড করুন।", "errorReset": "রিসেট করুন", "errorReload": "পুনরায় লোড" },
+  "id": { "errorMsg": "Terjadi kesalahan. Anda dapat mereset setelan atau memuat ulang.", "errorReset": "Reset setelan", "errorReload": "Muat ulang" },
+  "vi": { "errorMsg": "Đã xảy ra lỗi. Bạn có thể đặt lại cài đặt hoặc tải lại.", "errorReset": "Đặt lại", "errorReload": "Tải lại" },
+  "th": { "errorMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้", "errorReset": "รีเซ็ต", "errorReload": "โหลดใหม่" }
+})) Object.assign(messages[code], labels);
+
 // R034: Bold key actions and conditions in Help paragraphs without altering wording.
 for (const [code, highlights] of Object.entries({
   "en": {

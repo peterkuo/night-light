@@ -85,13 +85,19 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const shareButton = document.getElementById('share');
   const shareStatus = document.getElementById('shareStatus');
   if (!shareButton || !shareStatus) return;
-  let clearTimer;
-  function showShareStatus(text) {
+  let fadeTimer, clearTimer;
+  function showShareStatus(text, isFallback = false) {
+    clearTimeout(fadeTimer);
     clearTimeout(clearTimer);
+    shareStatus.className = isFallback ? 'fallback' : 'toast';
     shareStatus.textContent = text;
-    if (text && !text.startsWith('https://')) {
-      clearTimer = setTimeout(() => { shareStatus.textContent = ''; }, 4000);
-    }
+    if (!text || isFallback) return;
+    shareStatus.classList.add('show');
+    fadeTimer = setTimeout(() => { shareStatus.classList.remove('show'); }, 1800);
+    clearTimer = setTimeout(() => {
+      shareStatus.textContent = '';
+      shareStatus.className = '';
+    }, 2050);
   }
   shareButton.onclick = async () => {
     const root = document.querySelector('link[hreflang="x-default"]')?.href;
@@ -115,7 +121,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         return;
       }
     } catch {}
-    showShareStatus(url);
+    showShareStatus(url, true);
   };
 })();
 

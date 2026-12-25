@@ -614,3 +614,28 @@ test('one public GoatCounter visit, isolated from private URLs and offline use',
   assert.equal(simulate(entry,false).length,0);
   assert.equal(simulate(entry,true,true).length,0);
 });
+
+test('R2 spec: Open Graph tags, design tokens, reduced motion, 1.8s toast, schemaVersion & escape hatch', () => {
+  const index = read('index.html');
+  const offline = read('offline.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const site = read('site.js');
+  for (const prop of ['og:type', 'og:title', 'og:description']) {
+    assert.match(index, new RegExp(`property="${prop}"`), prop);
+  }
+  assert.match(index, /property="og:url" content="https:\/\/peterkuo\.github\.io\/night-light\/"/);
+  assert.match(index, /property="og:image" content="https:\/\/peterkuo\.github\.io\/night-light\/icons\/app-512\.png"/);
+  assert.ok(!offline.includes('og:url') && !offline.includes('og:image'), 'offline.html must exclude hosted OG URLs');
+  for (const token of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min: 44px']) {
+    assert.ok(css.includes(token), 'missing CSS token ' + token);
+  }
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration:\s*0\.01ms !important/);
+  assert.match(site, /fadeTimer = setTimeout\([\s\S]*?,\s*1800\)/, 'share toast should auto-fade around 1.8s');
+  assert.match(css, /#shareStatus\.toast\s*\{[\s\S]*?position:\s*fixed/);
+  assert.match(app, /schemaVersion:\s*STORAGE_SCHEMA_VERSION/);
+  assert.match(app, /event\.key === '\?'/);
+  assert.match(app, /addEventListener\('error',\s*showErrorRecovery\)/);
+  assert.match(app, /addEventListener\('unhandledrejection',\s*showErrorRecovery\)/);
+  assert.doesNotMatch(app, /localStorage\.clear\(/);
+});
