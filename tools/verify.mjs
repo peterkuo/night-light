@@ -639,3 +639,32 @@ test('R2 spec: Open Graph tags, design tokens, reduced motion, 1.8s toast, schem
   assert.match(app, /addEventListener\('unhandledrejection',\s*showErrorRecovery\)/);
   assert.doesNotMatch(app, /localStorage\.clear\(/);
 });
+
+test('v016 REVIEW fixes: smooth flame fadeout, 45s sunset fade, undo cleared timer, inline sleep drawer, drag/keys & compact Help', () => {
+  const index = read('index.html');
+  const offline = read('offline.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  // 1. Flame fadeout keeps canvas visible during CSS fade instead of 0ms hidden flip.
+  assert.match(css, /\.off #flame\s*\{\s*opacity:\s*0/);
+  assert.match(app, /function scheduleHideFlame\(\)/);
+  // 2. 45s sunset fade before timer expiry.
+  assert.match(app, /const FADE_WINDOW = 45000;/);
+  assert.match(app, /function fadeFactor\(now = Date\.now\(\)\)/);
+  // 3. Undo toast when manually turning off a timed lamp.
+  assert.match(index, /id="undoToast"[\s\S]*?id="undoTimer"/);
+  assert.match(offline, /id="undoToast"[\s\S]*?id="undoTimer"/);
+  assert.match(app, /function showUndoToast\(endTime\)/);
+  // 4. Inline sleep drawer replaces nested #sleep dialog; vertical drag & arrow keys present.
+  assert.doesNotMatch(index, /<dialog id="sleep"/);
+  assert.match(index, /id="sleepDrawer"[\s\S]*?id="durations"[\s\S]*?id="cancel"/);
+  assert.match(app, /event\.key === 'ArrowUp' \|\| event\.key === 'ArrowDown'/);
+  assert.match(app, /event\.key === 'ArrowLeft' \|\| event\.key === 'ArrowRight'/);
+  // 5. Animated flame badges on thumbnails, compact Help details, and 18-language keys.
+  assert.match(app, /badge\.setAttribute\('class', 'flame-badge'\)/);
+  assert.match(index, /<details id="offlineDetails">[\s\S]*?data-text="offlineAndVersions"[\s\S]*?id="versions"/);
+  for (const [lang, t] of Object.entries(messages)) {
+    assert.ok(t.timerClearedUndo?.trim(), lang + ' timerClearedUndo');
+    assert.ok(t.offlineAndVersions?.trim(), lang + ' offlineAndVersions');
+  }
+});

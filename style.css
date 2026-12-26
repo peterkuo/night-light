@@ -88,11 +88,40 @@ option { color: #f6eadd; background: #27211d }
 #lamp {
   position: fixed; inset: 0; width: 100%; height: 100%;
   user-select: none; -webkit-user-select: none; overflow: hidden;
+  touch-action: none;
   --room: var(--available);
   --span: var(--width);
   --foot: calc(var(--room) * .153);
   --size: min(var(--span) * .91, var(--room) * .73, 795px);
 }
+.dimming { --fade: 0s }
+.dim-readout {
+  position: fixed; left: 50%; top: calc(var(--safe-top) + 64px);
+  transform: translateX(-50%) translateY(4px); z-index: 5;
+  padding: 6px 14px; border-radius: 999px;
+  background: #1b1410d9; border: 1px solid #ffdaa538; color: var(--ink);
+  font: 500 14px/1.2 ui-monospace, system-ui, monospace; font-variant-numeric: tabular-nums;
+  pointer-events: none; opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.dim-readout.show { opacity: .92; transform: translateX(-50%) translateY(0) }
+.undo-toast {
+  position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 22px);
+  transform: translateX(-50%) translateY(10px); z-index: 30;
+  max-width: min(92vw, 380px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.undo-toast[hidden] { display: none }
+.undo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto }
+#undoTimer {
+  min-height: var(--tap-min); padding: 8px 18px; border-radius: 999px;
+  background: #332922f2; border: 1px solid #ffdaa566; color: var(--accent);
+  font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 30px #000b;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+#undoTimer:active { transform: scale(.97) }
 #lamp:focus-visible { outline-offset: -5px }
 :root.black, .black body { background: var(--bg) }
 .black #lamp :is(.light, .table, .shadow) { display: none }
@@ -110,6 +139,7 @@ option { color: #f6eadd; background: #27211d }
   left: calc(var(--safe-left) + var(--span) / 2);
   top: calc(var(--safe-top) + var(--room) - var(--foot));
   transform: translate(-50%,-100%);
+  transition: width 260ms ease, left 260ms ease, top 260ms ease;
 }
 .light, .table, .shadow, #glass {
   position: absolute;
@@ -148,6 +178,7 @@ option { color: #f6eadd; background: #27211d }
   position: absolute; top: 0; left: 0; width: 100%; height: 119.565217%;
   opacity: var(--intensity); transition: opacity var(--fade);
 }
+.off #flame { opacity: 0; pointer-events: none }
 #glass { top: 0; width: 100%; height: 100%; opacity: var(--intensity) }
 .switch {
   position: absolute; left: 50%; top: 91%; translate: -50% -50%;
@@ -212,7 +243,8 @@ dialog {
 dialog::backdrop { background: #080604ad; backdrop-filter: blur(4px) }
 form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; padding: 12px 0; background: var(--surface) }
 h2 { font-size: 20px; margin: 0 }
-.close { font-size: 28px; margin-inline-end: -10px; border-radius: 50%; transition: background-color 160ms ease }
+.close { margin-inline-end: -10px; border-radius: 50%; transition: background-color 160ms ease }
+.close svg { width: 20px; height: 20px; stroke-width: 1.9 }
 p { font-size: 15px; margin: 0 0 16px; color: var(--muted) }
 dialog p strong { color: var(--ink); font-weight: 600 }
 .share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 16px }
@@ -258,11 +290,19 @@ pre { white-space: pre-wrap }
 }
 #offline small { opacity: .82; font: 12px ui-monospace, monospace }
 #share:active, #offline:active, #update:active, #timer:active, #durations button:active, #cancel:active { transform: scale(.97) }
-#durations { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-#durations button, #cancel { background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 15px; min-height: 54px; transition: background-color 160ms ease, transform 120ms ease }
-#cancel { width: 100%; margin-top: 12px; color: #ffcf98 }
+.sleep-drawer { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ffddb31f; display: grid; gap: 6px }
+.sleep-drawer[hidden] { display: none }
+#durations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+#durations button, #cancel {
+  background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 999px;
+  min-height: var(--tap-min); padding: 0 8px; font-size: 13px;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+#cancel { width: 100%; color: #ffcf98 }
 #cancel[hidden] { display: none }
-#sleep p { margin: 18px 0 0 }
+#offlineDetails { margin-block: 14px 4px; border-top: 1px solid #ffddb31f; padding-top: 4px }
+#offlineDetails > summary { display: list-item; padding-block: 10px; min-height: var(--tap-min); font-weight: 600 }
+#offlineDetails[open] { padding-bottom: 6px }
 @media (hover:hover) {
   #settings:hover, .globe:hover, #help:hover, #timer:hover, dialog button:hover, #offline:hover { background-color: #ffffff14 }
   #update:hover { filter: brightness(1.06) }
@@ -309,12 +349,16 @@ pre { white-space: pre-wrap }
   overflow-y: auto; max-height: calc(var(--sheet) - 219px - var(--background-row));
   overscroll-behavior: contain;
 }
-#models button { grid-column: span 2 }
+#models button { grid-column: span 2; position: relative }
 #models button:focus-visible { outline-offset: -3px }
 #models button {
   background: radial-gradient(ellipse at center,#5a3e28,#181310);
   height: clamp(44px, (var(--sheet) - 237px - var(--background-row)) / 4, 56px); border-radius: 13px;
   border: 1px solid #ffddb315;
+}
+#models .flame-badge {
+  position: absolute; top: 4px; right: 5px; width: 10px; height: 10px;
+  fill: #ffbe6b; stroke: none; opacity: .82; pointer-events: none;
 }
 #models canvas { width: 80%; max-width: clamp(40px, (var(--sheet) - 237px - var(--background-row)) / 4, 54px) }
 #models button[aria-pressed=true] { border-color: #ffcc8c; box-shadow: inset 0 0 0 1px #ffcc8c }
@@ -389,8 +433,9 @@ body:has(#panel[open]) #lamp {
   #panel { padding-bottom: 6px }
 }
 @media (orientation: landscape) and (max-height: 420px), (orientation: portrait) and (max-height: 590px) {
-  .selection { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  #models { max-height: calc(var(--sheet) - 140px - var(--background-row)) }
+  .selection { margin: 0 0 2px; font-size: 12px; justify-content: flex-end }
+  #modelTitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #models { max-height: calc(var(--sheet) - 156px - var(--background-row)) }
   .controls { margin-top: 0 }
   .globe, #help, #colors button, #timer, input { height: 44px }
   #panel { padding-bottom: 6px }

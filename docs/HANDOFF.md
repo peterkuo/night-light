@@ -1,5 +1,20 @@
 # night-light 接手紀錄
 
+## v016 依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕（2026-12-26）
+
+- **前版基準**：`v015`（`86cc784`）。
+- **本版修繕內容**：
+  - **修復火焰 0ms 瞬斷＋45 秒日落漸暗＋誤關定時 4 秒復原（R098/R099）**：`app.js` `syncFire()` 關燈時不再立刻設 `flame.hidden = true`，改由 `.off #flame { opacity: 0 }` 走完 `380ms` 淡出後再透過 `transitionend`／420ms fallback 隱藏；`tick()` 與 `applyLight()` 於定時最後 45 秒線性漸暗 `--level` 與 `--intensity`；手動點擊 `#lamp` 關閉正在倒數的燈時，於底部浮出 4 秒可一鍵恢復原定時的 `#undoToast`（不增加主頁常駐按鈕，維持純黑極簡憲法）。
+  - **垂直滑動直接調光＋桌面快捷鍵＋內聯定時抽屜＋矮螢幕保留燈名**：`#lamp` 支援垂直拖曳調光（> 16px 判定為調光不觸發開關，並於 `#dimReadout` 短暫顯示 `%`），補上桌面鍵盤 `↑/↓` 調光與 `←/→` 換燈；移除雙層嵌套 `<dialog id="sleep">`，改於 `#panel` 內點擊 `#timer` 就地展開 `#sleepDrawer` 膠囊列（2 步完成定時）；矮螢幕改為隱藏 `#modelTitle` 並保留 `#modelName`；`.close` 全面換為統一筆劃 SVG `X`，`.stage` 新增平滑縮放過渡。
+  - **凸顯動態火焰護城河與「？」說明頁瘦身**：`votive`、`candle`、`fireplace` 縮圖右上角加上 10px 暖金單色 SVG 小火苗角標 `.flame-badge`；`#info` 內的更新鈕、自動查版說明、GoatCounter 標註、離線 HTML 下載與 `#versions` 整併為單一 `<details id="offlineDetails">`（安裝版預設展開、一般網頁預設收合）；18 語系補齊 `timerClearedUndo` 與 `offlineAndVersions`；重建 `offline.html`。
+- **已測項目與結果**：
+  - `node tools/offline.mjs` 重建成功；`node --test tools/verify.mjs`：**39/39 通過**（含新增 v016 規格驗證）。
+  - 共用庫靜態檢查 `stability-lint.mjs night-light`：**PASS（0 error, 0 warn）**。
+  - 共用庫無頭瀏覽器混沌煙霧 `stability-smoke.mjs night-light`：**PASS（5/5 gates）**。
+- **已知限制與下一步**：
+  - 實機待測：iPhone／iPad Safari 與 Android Chrome（垂直滑動調光手感、誤關復原 Toast、定時最後 45 秒漸暗與 Wake Lock）。
+  - 公開清單 `webApps` 同步已入隊（或留待總控統一同步 v016）。
+
 ## v015 R2 規範升級、UI 打磨、CI 與 v014 封存（2026-12-25）
 
 - **前版基準**：`v014`（`415eb55360150ec3cba5d58768ff8c1d8e4caa90`，已封存至 `history/v014.html` 並登錄 `history/index.json`）。

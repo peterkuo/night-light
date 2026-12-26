@@ -94,6 +94,10 @@
         </span>
       </span>
     </button>
+    <div id="dimReadout" class="dim-readout" aria-hidden="true"></div>
+    <div id="undoToast" class="undo-toast" role="status" aria-live="polite" hidden>
+      <button type="button" id="undoTimer"></button>
+    </div>
   </main>
   <dialog id="panel" aria-labelledby="panelTitle">
     <form method="dialog">
@@ -112,7 +116,9 @@
       <button type="button" id="help" aria-label="Help" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.3.8-1.7 1.3-1.7 2.4M12 17h.01" stroke-width="1.9"/></svg>
       </button>
-      <button class="close" aria-label="Close" autofocus>×</button>
+      <button class="close" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </form>
     <div class="selection">
       <span id="modelTitle" data-text="models">Lamp style</span>
@@ -132,10 +138,14 @@
           <button id="cream" aria-label="Soft white" aria-pressed="false"></button>
           <button id="cool" aria-label="Cool white" aria-pressed="false"></button>
         </div>
-        <button id="timer" aria-haspopup="dialog">
+        <button type="button" id="timer" aria-expanded="false" aria-controls="sleepDrawer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M9 2h6m-3 0v3.8m6.2 2.3 1.9-1.9M12 14V9.5"/></svg>
           <span dir="auto"></span>
         </button>
+      </div>
+      <div id="sleepDrawer" class="sleep-drawer" hidden>
+        <div id="durations" dir="ltr"></div>
+        <button type="button" id="cancel" data-text="cancel" hidden>Cancel timer</button>
       </div>
     </section>
     <button type="button" id="blackBackground" role="switch" aria-checked="true">
@@ -143,19 +153,12 @@
       <span class="track" aria-hidden="true"></span>
     </button>
   </dialog>
-  <dialog id="sleep" aria-labelledby="sleepTitle">
-    <form method="dialog">
-      <h2 id="sleepTitle" data-text="sleep">Sleep timer</h2>
-      <button class="close" aria-label="Close">×</button>
-    </form>
-    <div id="durations" dir="ltr"></div>
-    <button id="cancel" data-text="cancel">Cancel timer</button>
-    <p data-text="limit"></p>
-  </dialog>
   <dialog id="info" aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
-      <button class="close" aria-label="Close">×</button>
+      <button class="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </form>
     <!-- web:share -->
     <div class="share-bar">
@@ -171,25 +174,28 @@
     <p id="wakeHelp"></p>
     <p data-text="limit"></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="night-light.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
+    <details id="offlineDetails">
+      <summary data-text="offlineAndVersions">Offline copy, updates &amp; versions</summary>
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="night-light.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+    </details>
     <!-- /web:install -->
     <footer>
       <p data-text="author"></p>

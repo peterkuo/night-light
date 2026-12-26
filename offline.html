@@ -105,11 +105,40 @@ option { color: #f6eadd; background: #27211d }
 #lamp {
   position: fixed; inset: 0; width: 100%; height: 100%;
   user-select: none; -webkit-user-select: none; overflow: hidden;
+  touch-action: none;
   --room: var(--available);
   --span: var(--width);
   --foot: calc(var(--room) * .153);
   --size: min(var(--span) * .91, var(--room) * .73, 795px);
 }
+.dimming { --fade: 0s }
+.dim-readout {
+  position: fixed; left: 50%; top: calc(var(--safe-top) + 64px);
+  transform: translateX(-50%) translateY(4px); z-index: 5;
+  padding: 6px 14px; border-radius: 999px;
+  background: #1b1410d9; border: 1px solid #ffdaa538; color: var(--ink);
+  font: 500 14px/1.2 ui-monospace, system-ui, monospace; font-variant-numeric: tabular-nums;
+  pointer-events: none; opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.dim-readout.show { opacity: .92; transform: translateX(-50%) translateY(0) }
+.undo-toast {
+  position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 22px);
+  transform: translateX(-50%) translateY(10px); z-index: 30;
+  max-width: min(92vw, 380px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.undo-toast[hidden] { display: none }
+.undo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto }
+#undoTimer {
+  min-height: var(--tap-min); padding: 8px 18px; border-radius: 999px;
+  background: #332922f2; border: 1px solid #ffdaa566; color: var(--accent);
+  font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 30px #000b;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+#undoTimer:active { transform: scale(.97) }
 #lamp:focus-visible { outline-offset: -5px }
 :root.black, .black body { background: var(--bg) }
 .black #lamp :is(.light, .table, .shadow) { display: none }
@@ -127,6 +156,7 @@ option { color: #f6eadd; background: #27211d }
   left: calc(var(--safe-left) + var(--span) / 2);
   top: calc(var(--safe-top) + var(--room) - var(--foot));
   transform: translate(-50%,-100%);
+  transition: width 260ms ease, left 260ms ease, top 260ms ease;
 }
 .light, .table, .shadow, #glass {
   position: absolute;
@@ -165,6 +195,7 @@ option { color: #f6eadd; background: #27211d }
   position: absolute; top: 0; left: 0; width: 100%; height: 119.565217%;
   opacity: var(--intensity); transition: opacity var(--fade);
 }
+.off #flame { opacity: 0; pointer-events: none }
 #glass { top: 0; width: 100%; height: 100%; opacity: var(--intensity) }
 .switch {
   position: absolute; left: 50%; top: 91%; translate: -50% -50%;
@@ -229,7 +260,8 @@ dialog {
 dialog::backdrop { background: #080604ad; backdrop-filter: blur(4px) }
 form { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; padding: 12px 0; background: var(--surface) }
 h2 { font-size: 20px; margin: 0 }
-.close { font-size: 28px; margin-inline-end: -10px; border-radius: 50%; transition: background-color 160ms ease }
+.close { margin-inline-end: -10px; border-radius: 50%; transition: background-color 160ms ease }
+.close svg { width: 20px; height: 20px; stroke-width: 1.9 }
 p { font-size: 15px; margin: 0 0 16px; color: var(--muted) }
 dialog p strong { color: var(--ink); font-weight: 600 }
 .share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 16px }
@@ -275,11 +307,19 @@ pre { white-space: pre-wrap }
 }
 #offline small { opacity: .82; font: 12px ui-monospace, monospace }
 #share:active, #offline:active, #update:active, #timer:active, #durations button:active, #cancel:active { transform: scale(.97) }
-#durations { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-#durations button, #cancel { background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 15px; min-height: 54px; transition: background-color 160ms ease, transform 120ms ease }
-#cancel { width: 100%; margin-top: 12px; color: #ffcf98 }
+.sleep-drawer { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ffddb31f; display: grid; gap: 6px }
+.sleep-drawer[hidden] { display: none }
+#durations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+#durations button, #cancel {
+  background: #ffffff0d; border: 1px solid #ffdcba45; border-radius: 999px;
+  min-height: var(--tap-min); padding: 0 8px; font-size: 13px;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+#cancel { width: 100%; color: #ffcf98 }
 #cancel[hidden] { display: none }
-#sleep p { margin: 18px 0 0 }
+#offlineDetails { margin-block: 14px 4px; border-top: 1px solid #ffddb31f; padding-top: 4px }
+#offlineDetails > summary { display: list-item; padding-block: 10px; min-height: var(--tap-min); font-weight: 600 }
+#offlineDetails[open] { padding-bottom: 6px }
 @media (hover:hover) {
   #settings:hover, .globe:hover, #help:hover, #timer:hover, dialog button:hover, #offline:hover { background-color: #ffffff14 }
   #update:hover { filter: brightness(1.06) }
@@ -326,12 +366,16 @@ pre { white-space: pre-wrap }
   overflow-y: auto; max-height: calc(var(--sheet) - 219px - var(--background-row));
   overscroll-behavior: contain;
 }
-#models button { grid-column: span 2 }
+#models button { grid-column: span 2; position: relative }
 #models button:focus-visible { outline-offset: -3px }
 #models button {
   background: radial-gradient(ellipse at center,#5a3e28,#181310);
   height: clamp(44px, (var(--sheet) - 237px - var(--background-row)) / 4, 56px); border-radius: 13px;
   border: 1px solid #ffddb315;
+}
+#models .flame-badge {
+  position: absolute; top: 4px; right: 5px; width: 10px; height: 10px;
+  fill: #ffbe6b; stroke: none; opacity: .82; pointer-events: none;
 }
 #models canvas { width: 80%; max-width: clamp(40px, (var(--sheet) - 237px - var(--background-row)) / 4, 54px) }
 #models button[aria-pressed=true] { border-color: #ffcc8c; box-shadow: inset 0 0 0 1px #ffcc8c }
@@ -406,8 +450,9 @@ body:has(#panel[open]) #lamp {
   #panel { padding-bottom: 6px }
 }
 @media (orientation: landscape) and (max-height: 420px), (orientation: portrait) and (max-height: 590px) {
-  .selection { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  #models { max-height: calc(var(--sheet) - 140px - var(--background-row)) }
+  .selection { margin: 0 0 2px; font-size: 12px; justify-content: flex-end }
+  #modelTitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #models { max-height: calc(var(--sheet) - 156px - var(--background-row)) }
   .controls { margin-top: 0 }
   .globe, #help, #colors button, #timer, input { height: 44px }
   #panel { padding-bottom: 6px }
@@ -510,6 +555,10 @@ body:has(#panel[open]) #lamp {
         </span>
       </span>
     </button>
+    <div id="dimReadout" class="dim-readout" aria-hidden="true"></div>
+    <div id="undoToast" class="undo-toast" role="status" aria-live="polite" hidden>
+      <button type="button" id="undoTimer"></button>
+    </div>
   </main>
   <dialog id="panel" aria-labelledby="panelTitle">
     <form method="dialog">
@@ -528,7 +577,9 @@ body:has(#panel[open]) #lamp {
       <button type="button" id="help" aria-label="Help" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.3.8-1.7 1.3-1.7 2.4M12 17h.01" stroke-width="1.9"/></svg>
       </button>
-      <button class="close" aria-label="Close" autofocus>×</button>
+      <button class="close" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </form>
     <div class="selection">
       <span id="modelTitle" data-text="models">Lamp style</span>
@@ -548,10 +599,14 @@ body:has(#panel[open]) #lamp {
           <button id="cream" aria-label="Soft white" aria-pressed="false"></button>
           <button id="cool" aria-label="Cool white" aria-pressed="false"></button>
         </div>
-        <button id="timer" aria-haspopup="dialog">
+        <button type="button" id="timer" aria-expanded="false" aria-controls="sleepDrawer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M9 2h6m-3 0v3.8m6.2 2.3 1.9-1.9M12 14V9.5"/></svg>
           <span dir="auto"></span>
         </button>
+      </div>
+      <div id="sleepDrawer" class="sleep-drawer" hidden>
+        <div id="durations" dir="ltr"></div>
+        <button type="button" id="cancel" data-text="cancel" hidden>Cancel timer</button>
       </div>
     </section>
     <button type="button" id="blackBackground" role="switch" aria-checked="true">
@@ -559,19 +614,12 @@ body:has(#panel[open]) #lamp {
       <span class="track" aria-hidden="true"></span>
     </button>
   </dialog>
-  <dialog id="sleep" aria-labelledby="sleepTitle">
-    <form method="dialog">
-      <h2 id="sleepTitle" data-text="sleep">Sleep timer</h2>
-      <button class="close" aria-label="Close">×</button>
-    </form>
-    <div id="durations" dir="ltr"></div>
-    <button id="cancel" data-text="cancel">Cancel timer</button>
-    <p data-text="limit"></p>
-  </dialog>
   <dialog id="info" aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
-      <button class="close" aria-label="Close">×</button>
+      <button class="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </form>
     <p data-text="usage"></p>
     <p data-text="controlsHelp"></p>
@@ -605,7 +653,7 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v015';
+const RELEASE = 'v016';
 </script>
 <script>
 'use strict';
@@ -2015,6 +2063,28 @@ for (const [code, labels] of Object.entries({
   "th": { "errorMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้", "errorReset": "รีเซ็ต", "errorReload": "โหลดใหม่" }
 })) Object.assign(messages[code], labels);
 
+// v016: Undo cleared timer toast & compact Help details heading.
+for (const [code, labels] of Object.entries({
+  "en": { "timerClearedUndo": "Timer cleared · Undo", "offlineAndVersions": "Offline copy, updates & versions" },
+  "zh-TW": { "timerClearedUndo": "已取消定時 · 點此復原", "offlineAndVersions": "離線單檔、更新與版本紀錄" },
+  "zh-CN": { "timerClearedUndo": "已取消定时 · 点此恢复", "offlineAndVersions": "离线单文件、更新与版本记录" },
+  "ja": { "timerClearedUndo": "タイマーを解除しました · 元に戻す", "offlineAndVersions": "オフライン版・更新・バージョン履歴" },
+  "ko": { "timerClearedUndo": "타이머 취소됨 · 실행 취소", "offlineAndVersions": "오프라인 파일·업데이트·버전 기록" },
+  "es": { "timerClearedUndo": "Temporizador cancelado · Deshacer", "offlineAndVersions": "Copia sin conexión, actualizaciones y versiones" },
+  "pt": { "timerClearedUndo": "Temporizador cancelado · Desfazer", "offlineAndVersions": "Cópia offline, atualizações e versões" },
+  "fr": { "timerClearedUndo": "Minuterie annulée · Annuler", "offlineAndVersions": "Copie hors ligne, mises à jour et versions" },
+  "de": { "timerClearedUndo": "Timer gelöscht · Rückgängig", "offlineAndVersions": "Offline-Kopie, Updates & Versionen" },
+  "it": { "timerClearedUndo": "Timer annullato · Annulla", "offlineAndVersions": "Copia offline, aggiornamenti e versioni" },
+  "ru": { "timerClearedUndo": "Таймер сброшен · Вернуть", "offlineAndVersions": "Автономная копия, обновления и версии" },
+  "tr": { "timerClearedUndo": "Zamanlayıcı kapatıldı · Geri al", "offlineAndVersions": "Çevrimdışı kopya, güncellemeler ve sürümler" },
+  "ar": { "timerClearedUndo": "تم إلغاء المؤقت · تراجع", "offlineAndVersions": "النسخة دون اتصال والتحديثات والإصدارات" },
+  "hi": { "timerClearedUndo": "टाइमर हटाया गया · वापस लाएँ", "offlineAndVersions": "ऑफ़लाइन कॉपी, अपडेट और संस्करण" },
+  "bn": { "timerClearedUndo": "টাইমার বাতিল হয়েছে · ফিরিয়ে আনুন", "offlineAndVersions": "অফলাইন কপি, আপডেট ও সংস্করণ" },
+  "id": { "timerClearedUndo": "Timer dibatalkan · Urungkan", "offlineAndVersions": "Salinan luring, pembaruan & versi" },
+  "vi": { "timerClearedUndo": "Đã hủy hẹn giờ · Hoàn tác", "offlineAndVersions": "Bản ngoại tuyến, cập nhật & phiên bản" },
+  "th": { "timerClearedUndo": "ยกเลิกตัวจับเวลาแล้ว · เลิกทำ", "offlineAndVersions": "ไฟล์ออฟไลน์ อัปเดต และประวัติรุ่น" }
+})) Object.assign(messages[code], labels);
+
 // R034: Bold key actions and conditions in Help paragraphs without altering wording.
 for (const [code, highlights] of Object.entries({
   "en": {
@@ -2860,10 +2930,14 @@ const themeColor = document.querySelector('meta[name="theme-color"]');
 const roomColor = '#191411';
 const lamp = el('lamp');
 const timer = el('timer');
-const sleep = el('sleep');
+const sleepDrawer = el('sleepDrawer');
+const dimReadout = el('dimReadout');
+const undoToast = el('undoToast');
+const undoTimer = el('undoTimer');
 const canvas = el('glass');
 const panel = el('panel');
 const models = el('models');
+const FADE_WINDOW = 45000;
 canvas.width = Math.min(1120, Math.max(840, Math.round(canvas.clientWidth * devicePixelRatio)));
 canvas.height = Math.round(canvas.width * .92);
 drawTable(el('grain'));
@@ -2900,7 +2974,23 @@ for (const model of Object.keys(flames)) {
     if (value === 'play' || value === 'pause') overrides.set(model, value === 'play');
   } catch {}
 }
-let frame = 0, lastPaint = 0, fireTime = 0;
+let frame = 0, lastPaint = 0, fireTime = 0, hideFlameTimer = 0;
+
+function clearHideFlame() {
+  if (hideFlameTimer && typeof clearTimeout === 'function') clearTimeout(hideFlameTimer);
+  hideFlameTimer = 0;
+}
+
+function scheduleHideFlame() {
+  clearHideFlame();
+  const finish = () => {
+    clearHideFlame();
+    if (!state.on) flame.hidden = true;
+  };
+  flame.addEventListener?.('transitionend', finish, {once: true});
+  if (typeof setTimeout === 'function') hideFlameTimer = setTimeout(finish, 420);
+  else finish();
+}
 
 function playing() {
   return overrides.get(state.model) ?? !still.matches;
@@ -2946,19 +3036,32 @@ function animateFire(now) {
 
 function syncFire() {
   const animated = Object.hasOwn(flames,state.model);
-  const active = state.on && animated && el('art-'+state.model).naturalWidth && !document.hidden;
-  flame.hidden = !active;
+  const hasArt = !!el('art-'+state.model).naturalWidth;
+  const active = state.on && animated && hasArt && !document.hidden;
   updateMotionButton();
-  if (!active || !playing()) {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    if (active) renderFire(fireTime);
-  } else {
-    renderFire(fireTime);
-    if (!frame) {
-      lastPaint = performance.now();
-      frame = requestAnimationFrame(animateFire);
+  if (active) {
+    clearHideFlame();
+    flame.hidden = false;
+    if (!playing()) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      renderFire(fireTime);
+    } else {
+      renderFire(fireTime);
+      if (!frame) {
+        lastPaint = performance.now();
+        frame = requestAnimationFrame(animateFire);
+      }
     }
+    return;
+  }
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0;
+  if (animated && hasArt && !document.hidden && !state.on && !still.matches && !flame.hidden) {
+    scheduleHideFlame();
+  } else {
+    clearHideFlame();
+    flame.hidden = true;
   }
 }
 still.addEventListener('change',syncFire);
@@ -3002,12 +3105,70 @@ async function keepAwake() {
   }
 }
 
+function fadeFactor(now = Date.now()) {
+  if (!state.on || !state.end) return 1;
+  const remaining = state.end - now;
+  if (remaining <= 0) return 0;
+  if (remaining >= FADE_WINDOW) return 1;
+  return remaining / FADE_WINDOW;
+}
+
+function applyLight(now = Date.now()) {
+  const {on, brightness} = state;
+  const factor = fadeFactor(now);
+  const eff = on ? (brightness / 100) * factor : 0;
+  document.body.style.setProperty('--level', eff);
+  document.body.style.setProperty('--spread', 1 + Math.max(0, (brightness * factor - 55) / 45) ** 2 * .65);
+  const baseIntensity = on ? .14 + .86 * (1 - (1 - brightness / 100) ** 2.8) : .062;
+  document.body.style.setProperty('--intensity', on ? .062 + (baseIntensity - .062) * factor : .062);
+}
+
+let undoFadeTimer = 0, undoHideTimer = 0, lastClearedEnd = 0;
+function hideUndoToast() {
+  clearTimeout(undoFadeTimer);
+  clearTimeout(undoHideTimer);
+  undoFadeTimer = 0;
+  undoHideTimer = 0;
+  lastClearedEnd = 0;
+  if (!undoToast) return;
+  undoToast.classList.remove('show');
+  undoToast.hidden = true;
+}
+function showUndoToast(endTime) {
+  if (!undoToast || !undoTimer || !endTime || endTime <= Date.now()) return;
+  clearTimeout(undoFadeTimer);
+  clearTimeout(undoHideTimer);
+  lastClearedEnd = endTime;
+  const label = (t.timerClearedUndo || 'Timer cleared · Undo') + ' (' + timeLeft(endTime, Date.now()) + ')';
+  undoTimer.textContent = label;
+  undoToast.hidden = false;
+  requestAnimationFrame(() => undoToast.classList.add('show'));
+  undoFadeTimer = setTimeout(() => undoToast.classList.remove('show'), 4000);
+  undoHideTimer = setTimeout(hideUndoToast, 4260);
+}
+
+let readoutTimer = 0;
+function showReadout(text, duration = 700) {
+  if (!dimReadout) return;
+  clearTimeout(readoutTimer);
+  dimReadout.textContent = text;
+  dimReadout.classList.add('show');
+  if (duration > 0) readoutTimer = setTimeout(() => dimReadout.classList.remove('show'), duration);
+}
+
+function setSleepDrawer(open) {
+  if (!sleepDrawer) return;
+  sleepDrawer.hidden = !open;
+  timer.setAttribute('aria-expanded', String(open));
+}
+
 function tick() {
   const now = Date.now();
   if (state.end && state.end <= now) {
     setPower(false);
     return;
   }
+  if (state.end && state.end - now <= FADE_WINDOW) applyLight(now);
   const text = state.end ? timeLeft(state.end, now) : t.timer;
   const label = timer.querySelector('span');
   if (label.textContent !== text) label.textContent = text;
@@ -3043,9 +3204,7 @@ function paint() {
   syncFire();
   dimmer.value = brightness;
   dimmer.style.setProperty('--position', (brightness - 1) / 99 * 100 + '%');
-  document.body.style.setProperty('--level', on ? brightness / 100 : 0);
-  document.body.style.setProperty('--spread', 1 + Math.max(0, (brightness - 55) / 45) ** 2 * .65);
-  document.body.style.setProperty('--intensity', on ? .14 + .86 * (1 - (1 - brightness / 100) ** 2.8) : .062);
+  applyLight();
   showNotice();
 }
 
@@ -3058,18 +3217,32 @@ function commit() {
   keepAwake();
 }
 
-function setPower(on) {
+function setPower(on, offerUndo = false) {
+  const prevEnd = state.on && state.end > Date.now() ? state.end : 0;
   state.on = on;
   if (!on) {
     state.end = 0;
     for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  } else {
+    hideUndoToast();
   }
   commit();
+  if (!on && offerUndo && prevEnd) showUndoToast(prevEnd);
 }
 
 for (const key of Object.keys(bases)) {
   const button = document.createElement('button');
   button.id = key;
+  if (Object.hasOwn(flames, key)) {
+    const badge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    badge.setAttribute('class', 'flame-badge');
+    badge.setAttribute('viewBox', '0 0 16 16');
+    badge.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M8.6 1.5c.4 2.4-1.6 3.7-1.6 5.6 0 1 .7 1.7 1.6 1.7.9 0 1.5-.7 1.6-1.9 1.6 1.3 2.5 3.1 2.5 4.8A4.7 4.7 0 0 1 8 16a4.7 4.7 0 0 1-4.7-4.7c0-2.6 1.8-4.7 3.7-6.6.7-.7 1.3-1.8 1.6-3.2Z');
+    badge.append(path);
+    button.append(badge);
+  }
   button.onclick = () => {
     state.model = key;
     setPower(true);
@@ -3111,15 +3284,18 @@ el('settings').onclick = () => {
       miniature.height = 132;
       miniature.setAttribute('aria-hidden','true');
       renderLamp(miniature,button.id,'warm');
-      button.append(miniature);
+      button.prepend(miniature);
     }
   }
+  hideUndoToast();
+  setSleepDrawer(false);
   panel.showModal();
   showControls();
   panel.scrollTop = 0;
   const selected = el(state.model);
   models.scrollTop = selected.offsetTop - (models.clientHeight - selected.offsetHeight) / 2;
 };
+panel.addEventListener('close', () => setSleepDrawer(false));
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
@@ -3162,10 +3338,12 @@ function translate() {
   el('durations').replaceChildren();
   for (const minutes of [15, 30, 60, 120]) {
     const button = document.createElement('button');
-    button.textContent = new Intl.NumberFormat(code, {style:'unit',unit:'minute'}).format(minutes);
+    button.type = 'button';
+    button.textContent = new Intl.NumberFormat(code, {style:'unit', unit:'minute', unitDisplay:'narrow'}).format(minutes);
+    button.setAttribute('aria-label', new Intl.NumberFormat(code, {style:'unit', unit:'minute'}).format(minutes));
     button.onclick = () => {
       state.end = Date.now() + minutes * 60000;
-      sleep.close();
+      setSleepDrawer(false);
       setPower(true);
     };
     el('durations').append(button);
@@ -3189,7 +3367,62 @@ language.onchange = () => {
 };
 window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => el('info').showModal();
-lamp.onclick = () => setPower(!state.on);
+if (undoTimer) {
+  undoTimer.onclick = () => {
+    const restoreEnd = lastClearedEnd;
+    hideUndoToast();
+    if (restoreEnd > Date.now()) {
+      state.end = restoreEnd;
+      setPower(true);
+    }
+  };
+}
+
+// Vertical drag on the lamp dims continuously without opening Settings; tap still toggles power.
+let dragPointer = null, dragStartY = 0, dragStartBrightness = 55, dragging = false, suppressClick = false;
+lamp.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  dragPointer = event.pointerId;
+  dragStartY = event.clientY;
+  dragStartBrightness = state.brightness;
+  dragging = false;
+});
+lamp.addEventListener('pointermove', event => {
+  if (event.pointerId !== dragPointer) return;
+  const deltaY = dragStartY - event.clientY;
+  if (!dragging) {
+    if (Math.abs(deltaY) < 16) return;
+    dragging = true;
+    lamp.setPointerCapture?.(event.pointerId);
+    document.body.classList.add('dimming');
+  }
+  const span = Math.max(200, Math.min(360, window.innerHeight * 0.45));
+  const next = Math.max(1, Math.min(100, Math.round(dragStartBrightness + (deltaY / span) * 100)));
+  if (!state.on) state.on = true;
+  if (next !== state.brightness || !state.on) {
+    state.brightness = next;
+    paint();
+  }
+  showReadout(state.brightness + '%', 0);
+});
+function endDrag(event) {
+  if (event.pointerId !== dragPointer) return;
+  dragPointer = null;
+  if (!dragging) return;
+  dragging = false;
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+  document.body.classList.remove('dimming');
+  showReadout(state.brightness + '%', 700);
+  commit();
+}
+lamp.addEventListener('pointerup', endDrag);
+lamp.addEventListener('pointercancel', endDrag);
+
+lamp.onclick = () => {
+  if (suppressClick) return;
+  setPower(!state.on, state.on);
+};
 blackBackground.onclick = () => {
   state.blackBackground = !state.blackBackground;
   commit();
@@ -3206,9 +3439,9 @@ for (const button of el('colors').children) {
     setPower(true);
   };
 }
-timer.onclick = () => sleep.showModal();
+timer.onclick = () => setSleepDrawer(sleepDrawer.hidden);
 el('cancel').onclick = () => {
-  sleep.close();
+  setSleepDrawer(false);
   state.end = 0;
   commit();
 };
@@ -3229,7 +3462,7 @@ function resume() {
 document.addEventListener('visibilitychange', resume);
 window.addEventListener('pageshow', resume);
 
-// Global shortcut: '?' opens Help (Esc closes the topmost native dialog).
+// Global shortcuts: '?' opens Help, ArrowUp/Down dim, ArrowLeft/Right switch lamps.
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
   const tag = event.target?.tagName;
@@ -3237,6 +3470,24 @@ document.addEventListener('keydown', event => {
   if (event.key === '?' && !el('info').open) {
     event.preventDefault();
     el('info').showModal();
+    return;
+  }
+  if (el('info').open) return;
+  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    const step = event.key === 'ArrowUp' ? 5 : -5;
+    state.brightness = Math.max(1, Math.min(100, state.brightness + step));
+    if (step > 0 && !state.on) state.on = true;
+    showReadout(state.brightness + '%', 800);
+    commit();
+  } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !panel.open) {
+    event.preventDefault();
+    const list = Object.keys(bases);
+    const index = list.indexOf(state.model);
+    const delta = event.key === 'ArrowRight' ? 1 : -1;
+    state.model = list[(index + delta + list.length) % list.length];
+    showReadout(t[state.model], 900);
+    setPower(true);
   }
 });
 

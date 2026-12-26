@@ -45,6 +45,7 @@
 - `2026-12-25`｜R042 署名與清單連結（v013）｜頁首 `.build` 包住 `#version` 與 `.byline`（`by TaiOne`，純文字不可點），純黑閒置同步淡出；`footer` 末置 `#moreApps` 連 `/webApps/`（18 語系、`aria-label` 註明另開分頁）。
 - `2026-12-25`｜R053／R037／R034 與封存檔名對齊（v014）｜純個人即時工具，分享鈕置於「？」頂端（`navigator.share` 優先、剪貼簿備援、離線單檔隱藏）；`from=webApps` 走 `browser` 快取並清參數；`renderText()` 零 `innerHTML` 加粗重點；封存下載檔名改為 `night-light-vXXX.html`。
 - `2026-12-25`｜R2 規範升級、UI 打磨與 CI（v015）｜補齊 OG 標籤（含 `og:url`／`og:image` 於 `web:head` 內避免滲入離線檔）、共用 Design Tokens（`--bg`/`--surface`/`--ink`/`--accent`/`--line`/`--radius`/`--tap-min`）、完整 `prefers-reduced-motion`、`?` 開說明與 `Esc` 關彈窗、1.8s 固定浮動不擠動版面的分享 Toast、關燈純黑頁首 AA 對比修正（`#version` 0.9／`.byline` 0.85／`.off header` 0.8）、`schemaVersion: 1` 與獨立 `try/catch` 損毀 JSON 安全清除、全域 `error`/`unhandledrejection` 逃生出口（18 語系）、`.github/workflows/verify.yml`＋`tools/smoke.mjs`、並打磨 `#offline`/`#update`/`.close`/對話框陰影。
+- `2026-12-26`｜依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕（v016）｜修復火焰關燈 0ms 瞬斷（改由 `.off #flame` 380ms 淡出後隱藏）、新增定時末段 45 秒線性漸暗、誤關運行中定時於底部浮出 4 秒一鍵復原 `#undoToast`、`#lamp` 垂直拖曳調光＋桌面 `↑↓←→` 快捷鍵、移除嵌套 `#sleep` 彈窗改為 `#panel` 內聯 `#sleepDrawer`、矮螢幕保留 `#modelName`、3 款動態燈加 SVG 小火苗角標、並將「？」內更新／離線／GoatCounter／版本紀錄收斂進單一 `#offlineDetails` 折疊區（18 語系補齊 `timerClearedUndo`/`offlineAndVersions`）。
 - 語言選單 `#language` 採透明覆蓋於地球圖示 `<select opacity: 0>`，畫面不直接顯示文字（合規專案例外）。
 
 ### 踩坑與解法（防重踩）

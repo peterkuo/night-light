@@ -1405,6 +1405,28 @@ for (const [code, labels] of Object.entries({
   "th": { "errorMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้", "errorReset": "รีเซ็ต", "errorReload": "โหลดใหม่" }
 })) Object.assign(messages[code], labels);
 
+// v016: Undo cleared timer toast & compact Help details heading.
+for (const [code, labels] of Object.entries({
+  "en": { "timerClearedUndo": "Timer cleared · Undo", "offlineAndVersions": "Offline copy, updates & versions" },
+  "zh-TW": { "timerClearedUndo": "已取消定時 · 點此復原", "offlineAndVersions": "離線單檔、更新與版本紀錄" },
+  "zh-CN": { "timerClearedUndo": "已取消定时 · 点此恢复", "offlineAndVersions": "离线单文件、更新与版本记录" },
+  "ja": { "timerClearedUndo": "タイマーを解除しました · 元に戻す", "offlineAndVersions": "オフライン版・更新・バージョン履歴" },
+  "ko": { "timerClearedUndo": "타이머 취소됨 · 실행 취소", "offlineAndVersions": "오프라인 파일·업데이트·버전 기록" },
+  "es": { "timerClearedUndo": "Temporizador cancelado · Deshacer", "offlineAndVersions": "Copia sin conexión, actualizaciones y versiones" },
+  "pt": { "timerClearedUndo": "Temporizador cancelado · Desfazer", "offlineAndVersions": "Cópia offline, atualizações e versões" },
+  "fr": { "timerClearedUndo": "Minuterie annulée · Annuler", "offlineAndVersions": "Copie hors ligne, mises à jour et versions" },
+  "de": { "timerClearedUndo": "Timer gelöscht · Rückgängig", "offlineAndVersions": "Offline-Kopie, Updates & Versionen" },
+  "it": { "timerClearedUndo": "Timer annullato · Annulla", "offlineAndVersions": "Copia offline, aggiornamenti e versioni" },
+  "ru": { "timerClearedUndo": "Таймер сброшен · Вернуть", "offlineAndVersions": "Автономная копия, обновления и версии" },
+  "tr": { "timerClearedUndo": "Zamanlayıcı kapatıldı · Geri al", "offlineAndVersions": "Çevrimdışı kopya, güncellemeler ve sürümler" },
+  "ar": { "timerClearedUndo": "تم إلغاء المؤقت · تراجع", "offlineAndVersions": "النسخة دون اتصال والتحديثات والإصدارات" },
+  "hi": { "timerClearedUndo": "टाइमर हटाया गया · वापस लाएँ", "offlineAndVersions": "ऑफ़लाइन कॉपी, अपडेट और संस्करण" },
+  "bn": { "timerClearedUndo": "টাইমার বাতিল হয়েছে · ফিরিয়ে আনুন", "offlineAndVersions": "অফলাইন কপি, আপডেট ও সংস্করণ" },
+  "id": { "timerClearedUndo": "Timer dibatalkan · Urungkan", "offlineAndVersions": "Salinan luring, pembaruan & versi" },
+  "vi": { "timerClearedUndo": "Đã hủy hẹn giờ · Hoàn tác", "offlineAndVersions": "Bản ngoại tuyến, cập nhật & phiên bản" },
+  "th": { "timerClearedUndo": "ยกเลิกตัวจับเวลาแล้ว · เลิกทำ", "offlineAndVersions": "ไฟล์ออฟไลน์ อัปเดต และประวัติรุ่น" }
+})) Object.assign(messages[code], labels);
+
 // R034: Bold key actions and conditions in Help paragraphs without altering wording.
 for (const [code, highlights] of Object.entries({
   "en": {

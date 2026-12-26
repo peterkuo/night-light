@@ -51,6 +51,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     renderText(hint, messages[document.documentElement.lang].updates);
   }
   button.hidden = !installedMode;
+  const offlineDetails = document.getElementById('offlineDetails');
+  if (installedMode && offlineDetails) offlineDetails.open = true;
   button.onclick = async () => {
     if (button.disabled) return;
     button.disabled = true;
